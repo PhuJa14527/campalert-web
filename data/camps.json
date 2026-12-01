@@ -1,10 +1,10 @@
 {
   "source": "CAMPHUB",
   "sourceUrl": "https://www.camphub.in.th/",
-  "fetchedAt": "2026-11-29T07:31:47.931Z",
+  "fetchedAt": "2026-12-01T11:47:00.354Z",
   "sourcePages": 36,
-  "foundLinks": 348,
-  "keptCamps": 121,
+  "foundLinks": 344,
+  "keptCamps": 117,
   "note": "รวบรวมจากหน้า list สาธารณะของ CAMPHUB (หน้าแรก + หมวดหมู่) เฉพาะค่ายที่ยังเปิดรับสมัคร ข้อมูลเป็นของผู้จัดและ CAMPHUB ควรตรวจสอบกับต้นฉบับก่อนสมัคร",
   "camps": [
     {
@@ -39,67 +39,6 @@
         "doctor"
       ],
       "sourceUrl": "https://www.camphub.in.th/research-and-innovation-in-ai-in-orthopedics-sat3oct26/"
-    },
-    {
-      "startDate": "2026-11-01",
-      "endDate": "2026-11-30",
-      "deadline": "2026-11-30",
-      "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., มหาวิทยาลัย, บุคคลทั่วไป, GED, Homeschool",
-      "levels": [
-        "ม.ต้น",
-        "ม.ปลาย",
-        "ปวช.",
-        "ปวส.",
-        "มหาวิทยาลัย",
-        "บุคคลทั่วไป"
-      ],
-      "location": "หอศิลป์นครสวรรค์ (Fairy Art Space) มีทั้งออนไลน์และออนไซต์ · เปิดแผนที่",
-      "province": "นครสวรรค์",
-      "fee": "เข้าร่วมฟรี",
-      "price": 0,
-      "seats": "ไม่จำกัดจำนวน",
-      "organizer": "Nakhonsawan Movie Club [นครสวรรค์ มูฟวี่คลับ]",
-      "registration": "",
-      "dateText": "1 – 30 พฤศจิกายน 2569",
-      "certificate": true,
-      "overnight": false,
-      "online": true,
-      "id": "thai-short-film-contest-social-issues-10-years",
-      "title": "ประกวดหนังสั้นไทย ประเด็นทางสังคมในรอบ 10 ปี [Nakhonsawan Movie Club]",
-      "type": "ประกวดแข่งขัน",
-      "field": "ทั่วไป",
-      "slugs": [
-        "contest"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/thai-short-film-contest-social-issues-10-years/"
-    },
-    {
-      "startDate": "2026-11-10",
-      "endDate": "2027-02-05",
-      "deadline": "2026-11-30",
-      "level": "ม.ปลาย ปีการศึกษา 2569 · มัธยมปลาย หรือเทียบเท่า",
-      "levels": [
-        "ม.ปลาย"
-      ],
-      "location": "สถาบันเทคโนโลยีไทย-ญี่ปุ่น เปิดแผนที่ · และอีก 1 ที่ ดูทั้งหมด เข้าร่วม MS Teams และทำกิจกรรมออนไลน์",
-      "province": "กรุงเทพฯ",
-      "fee": "เข้าร่วมฟรี",
-      "price": 0,
-      "seats": "10 ทีม",
-      "organizer": "คณะเทคโนโลยีสารสนเทศ สถาบันเทคโนโลยีไทย-ญี่ปุ่น",
-      "registration": "",
-      "dateText": "10 พฤศจิกายน 2569 – 5 กุมภาพันธ์ 2570 ไม่ค้างคืน",
-      "certificate": true,
-      "overnight": true,
-      "online": true,
-      "id": "young-business-it-2026-loginext",
-      "title": "Young Business IT 2026: LogiNext ไอเดียและนวัตกรรมสู่โลจิสติกส์ยุคใหม่",
-      "type": "ประกวดแข่งขัน",
-      "field": "ทั่วไป",
-      "slugs": [
-        "contest"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/young-business-it-2026-loginext/"
     },
     {
       "startDate": "2026-11-10",
@@ -289,69 +228,6 @@
     {
       "startDate": "2026-12-05",
       "endDate": "2026-12-05",
-      "deadline": "2026-11-30",
-      "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวส., มหาวิทยาลัย, บุคคลทั่วไป, GED, Homeschool, ปวช.",
-      "levels": [
-        "ม.ต้น",
-        "ม.ปลาย",
-        "ปวช.",
-        "ปวส.",
-        "มหาวิทยาลัย",
-        "บุคคลทั่วไป"
-      ],
-      "location": "รร.วัดบางหญ้าแพรก อ.เมืองฯ จ.สมุทรสาคร เปิดแผนที่",
-      "province": "สมุทรสาคร",
-      "fee": "690 บาท จ่ายตอนสมัคร",
-      "price": 690,
-      "seats": "20 คน",
-      "organizer": "เพจ ค่ายอาสา อยากลอง ลองเลย : จิตอาสา พัฒนาโรงเรียน ต่างจังหวัด",
-      "registration": "",
-      "dateText": "5 ธันวาคม 2569 สามารถไปอยู่ค่ายอาสาค้างคืนเสริมประสบการณ์ หรือจะไปช่วงจิตอาสาตอนเช้าเลยก็ได้",
-      "certificate": true,
-      "overnight": true,
-      "online": false,
-      "id": "paint-school-volunteer-samutsakhon-5dec69",
-      "title": "ค่ายอาสา ทาสีโรงเรียนน้อง สมุทรสาคร วันพ่อ 5 ธ.ค. 69",
-      "type": "อาสา/อนุรักษ์",
-      "field": "ทั่วไป",
-      "slugs": [
-        "volunteer"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/paint-school-volunteer-samutsakhon-5dec69/"
-    },
-    {
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-12",
-      "deadline": "2026-12-04",
-      "level": "ม.3-ม.6 ปีการศึกษา 2569 · ปวช.",
-      "levels": [
-        "ม.ต้น",
-        "ม.ปลาย",
-        "ปวช."
-      ],
-      "location": "ออนไลน์",
-      "province": "ออนไลน์",
-      "fee": "149 บาท/คน เมื่อมากับเพื่อน 2–5 คน · 199 บาท สมัครคนเดียว ลดเหลือ 149 ถ้ามากับเพื่อน",
-      "price": 149,
-      "seats": "120 ทีม",
-      "organizer": "Passion Seed",
-      "registration": "",
-      "dateText": "5 – 12 ธันวาคม 2569 เปิดงานและปฐมนิเทศ ศุกร์ 4 ธ.ค. 19:00 น. · Demo Day เสาร์ 12 ธ.ค. ที่ตึก CSII จุฬาลงกรณ์มหาวิทยาลัย (เฉพาะทีมที่ได้รับเชิญ ไม่บังคับ)",
-      "certificate": false,
-      "overnight": false,
-      "online": true,
-      "id": "elemental-hackathon",
-      "title": "Elemental Hackathon",
-      "type": "ประกวดแข่งขัน",
-      "field": "ทั่วไป",
-      "slugs": [
-        "contest"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/elemental-hackathon/"
-    },
-    {
-      "startDate": "2026-12-05",
-      "endDate": "2026-12-05",
       "deadline": "2026-12-04",
       "level": "ม.6 ปีการศึกษา 2569 · ปวช., ปวส., มหาวิทยาลัย, บุคคลทั่วไป, GED, Homeschool",
       "levels": [
@@ -382,6 +258,40 @@
         "doctor"
       ],
       "sourceUrl": "https://www.camphub.in.th/sepsis-alert-camp/"
+    },
+    {
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-06",
+      "deadline": "2026-12-04",
+      "level": "ม.1-ม.6 ปีการศึกษา 2570 · ปวช., ปวส., มหาวิทยาลัย, บุคคลทั่วไป, Homeschool",
+      "levels": [
+        "ม.ต้น",
+        "ม.ปลาย",
+        "ปวช.",
+        "ปวส.",
+        "มหาวิทยาลัย",
+        "บุคคลทั่วไป"
+      ],
+      "location": "T-Rux Production เปิดแผนที่",
+      "province": "",
+      "fee": "4,900 – 8,500 บาท แพ็กเกจที่หนึ่ง สำหรับเรียนเบื้องหลัง 4900 · แพ็กเกจที่สองสำหรับเรียนเบื้องหลังและป็นนักแสดงในเรื่อง ได้เรียนการแสดงเพิ่มหนึ่งครั้ง 8500",
+      "price": 4900,
+      "seats": "12 คน",
+      "organizer": "T-Rux Production",
+      "registration": "",
+      "dateText": "5 – 6 ธันวาคม 2569 ไม่ค้างคืน",
+      "certificate": true,
+      "overnight": true,
+      "online": false,
+      "id": "digital-art-camp-7",
+      "title": "ค่ายวาดภาพ Digital Art รุ่นที่ 7",
+      "type": "พัฒนาทักษะ/เวิร์กชอป",
+      "field": "สถาปัตย์/ออกแบบ",
+      "slugs": [
+        "skills-workshop",
+        "architect-design"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/digital-art-camp-7/"
     },
     {
       "startDate": "2026-12-05",
@@ -449,37 +359,33 @@
     },
     {
       "startDate": "2026-12-05",
-      "endDate": "2026-12-06",
+      "endDate": "2026-12-12",
       "deadline": "2026-12-04",
-      "level": "ม.1-ม.6 ปีการศึกษา 2570 · ปวช., ปวส., มหาวิทยาลัย, บุคคลทั่วไป, Homeschool",
+      "level": "ม.3-ม.6 ปีการศึกษา 2569 · ปวช.",
       "levels": [
         "ม.ต้น",
         "ม.ปลาย",
-        "ปวช.",
-        "ปวส.",
-        "มหาวิทยาลัย",
-        "บุคคลทั่วไป"
+        "ปวช."
       ],
-      "location": "T-Rux Production เปิดแผนที่",
-      "province": "",
-      "fee": "4,900 – 8,500 บาท แพ็กเกจที่หนึ่ง สำหรับเรียนเบื้องหลัง 4900 · แพ็กเกจที่สองสำหรับเรียนเบื้องหลังและป็นนักแสดงในเรื่อง ได้เรียนการแสดงเพิ่มหนึ่งครั้ง 8500",
-      "price": 4900,
-      "seats": "12 คน",
-      "organizer": "T-Rux Production",
+      "location": "ออนไลน์",
+      "province": "ออนไลน์",
+      "fee": "149 บาท/คน เมื่อมากับเพื่อน 2–5 คน · 199 บาท สมัครคนเดียว ลดเหลือ 149 ถ้ามากับเพื่อน",
+      "price": 149,
+      "seats": "120 ทีม",
+      "organizer": "Passion Seed",
       "registration": "",
-      "dateText": "5 – 6 ธันวาคม 2569 ไม่ค้างคืน",
-      "certificate": true,
-      "overnight": true,
-      "online": false,
-      "id": "digital-art-camp-7",
-      "title": "ค่ายวาดภาพ Digital Art รุ่นที่ 7",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "สถาปัตย์/ออกแบบ",
+      "dateText": "5 – 12 ธันวาคม 2569 เปิดงานและปฐมนิเทศ ศุกร์ 4 ธ.ค. 19:00 น. · Demo Day เสาร์ 12 ธ.ค. ที่ตึก CSII จุฬาลงกรณ์มหาวิทยาลัย (เฉพาะทีมที่ได้รับเชิญ ไม่บังคับ)",
+      "certificate": false,
+      "overnight": false,
+      "online": true,
+      "id": "elemental-hackathon",
+      "title": "Elemental Hackathon",
+      "type": "ประกวดแข่งขัน",
+      "field": "ทั่วไป",
       "slugs": [
-        "skills-workshop",
-        "architect-design"
+        "contest"
       ],
-      "sourceUrl": "https://www.camphub.in.th/digital-art-camp-7/"
+      "sourceUrl": "https://www.camphub.in.th/elemental-hackathon/"
     },
     {
       "startDate": "2026-12-05",
@@ -516,67 +422,6 @@
     {
       "startDate": "2026-12-06",
       "endDate": "2026-12-06",
-      "deadline": "2026-11-29",
-      "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., เด็กซิ่ว",
-      "levels": [
-        "ม.ต้น",
-        "ม.ปลาย",
-        "ปวช.",
-        "ปวส."
-      ],
-      "location": "(C-asean Samyan Co-op) x KBank (สามย่านมิตรทาวน์) เปิดแผนที่",
-      "province": "กรุงเทพฯ",
-      "fee": "1,400 บาท จ่ายตอนสมัคร",
-      "price": 1400,
-      "seats": "25 คน",
-      "organizer": "ONCEs Thailand วันซ์ ไทยแลนด์ : พื้นที่เรียนรู้สำหรับเยาวชนไทย",
-      "registration": "",
-      "dateText": "6 ธันวาคม 2569",
-      "certificate": true,
-      "overnight": false,
-      "online": false,
-      "id": "game-developer",
-      "title": "ค่ายสานฝันนักพัฒนาเกม GAME Developer",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "คอม/ไอที",
-      "slugs": [
-        "computer",
-        "skills-workshop"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/game-developer/"
-    },
-    {
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-07",
-      "deadline": "2026-11-30",
-      "level": "ม.ปลาย ปีการศึกษา 2569",
-      "levels": [
-        "ม.ปลาย"
-      ],
-      "location": "ออนไลน์",
-      "province": "ออนไลน์",
-      "fee": "100 – 700 บาท วิชาละ 100 · สมัครครบ 7 วิชา 700",
-      "price": 100,
-      "seats": "ไม่จำกัดจำนวน",
-      "organizer": "สมาคมผู้ปกครองและครูเตรียมอุดมศึกษา (สปค.ตอ.)",
-      "registration": "",
-      "dateText": "6 – 7 ธันวาคม 2569",
-      "certificate": false,
-      "overnight": false,
-      "online": true,
-      "id": "triam-pre-a-level-2569",
-      "title": "เตรียมฯ พร้อม Pre-A-Level ม.ปลาย โดยสมาคมผู้ปกครองและครูเตรียมอุดมฯ",
-      "type": "จำลองสนามสอบ",
-      "field": "ทั่วไป",
-      "slugs": [
-        "online",
-        "exam-simulation"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/triam-pre-a-level-2569/"
-    },
-    {
-      "startDate": "2026-12-06",
-      "endDate": "2026-12-06",
       "deadline": "2026-12-05",
       "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., GED, Homeschool, มหาวิทยาลัย",
       "levels": [
@@ -605,35 +450,6 @@
         "contest"
       ],
       "sourceUrl": "https://www.camphub.in.th/english-reading-comprehension-mastery-contest-december-2026/"
-    },
-    {
-      "startDate": "2026-12-06",
-      "endDate": "2027-03-28",
-      "deadline": "2026-11-30",
-      "level": "ม.4-ม.5 ปีการศึกษา 2569",
-      "levels": [
-        "ม.ปลาย"
-      ],
-      "location": "CP. TOWER PHAYATHAI C. BUILDING 5th FLOOR. มีถ่ายทอดออนไลน์ด้วย · เปิดแผนที่",
-      "province": "กรุงเทพฯ",
-      "fee": "28,000 บาท จ่ายตอนสมัคร",
-      "price": 28000,
-      "seats": "5 คน",
-      "organizer": "TREE LEARNING CO., LTD.",
-      "registration": "",
-      "dateText": "6 ธันวาคม 2569 – 28 มีนาคม 2570 ไม่ค้างคืน",
-      "certificate": false,
-      "overnight": true,
-      "online": true,
-      "id": "polypharmacy-medication-safety-smart-prescription-reading",
-      "title": "Polypharmacy, Medication Safety & Smart Prescription Reading",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "เภสัช",
-      "slugs": [
-        "skills-workshop",
-        "pharma"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/polypharmacy-medication-safety-smart-prescription-reading/"
     },
     {
       "startDate": "2026-12-06",
@@ -737,6 +553,35 @@
       "sourceUrl": "https://www.camphub.in.th/tie-dye-volunteer-6dec69/"
     },
     {
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-07",
+      "deadline": "2026-11-30",
+      "level": "ม.ปลาย ปีการศึกษา 2569",
+      "levels": [
+        "ม.ปลาย"
+      ],
+      "location": "ออนไลน์",
+      "province": "ออนไลน์",
+      "fee": "100 – 700 บาท วิชาละ 100 · สมัครครบ 7 วิชา 700",
+      "price": 100,
+      "seats": "ไม่จำกัดจำนวน",
+      "organizer": "สมาคมผู้ปกครองและครูเตรียมอุดมศึกษา (สปค.ตอ.)",
+      "registration": "",
+      "dateText": "6 – 7 ธันวาคม 2569",
+      "certificate": false,
+      "overnight": false,
+      "online": true,
+      "id": "triam-pre-a-level-2569",
+      "title": "เตรียมฯ พร้อม Pre-A-Level ม.ปลาย โดยสมาคมผู้ปกครองและครูเตรียมอุดมฯ",
+      "type": "จำลองสนามสอบ",
+      "field": "ทั่วไป",
+      "slugs": [
+        "online",
+        "exam-simulation"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/triam-pre-a-level-2569/"
+    },
+    {
       "startDate": "2026-12-07",
       "endDate": "2026-12-13",
       "deadline": "2026-12-13",
@@ -802,156 +647,6 @@
     {
       "startDate": "2026-12-12",
       "endDate": "2026-12-12",
-      "deadline": "2026-11-29",
-      "level": "ม.3-ม.6 ปีการศึกษา 2569 · ปวช., GED, Homeschool",
-      "levels": [
-        "ม.ต้น",
-        "ม.ปลาย",
-        "ปวช."
-      ],
-      "location": "KX Knowledge Xchange เปิดแผนที่",
-      "province": "กรุงเทพฯ",
-      "fee": "2,490 บาท จ่ายตอนสมัคร · ค่าสมัครเข้าร่วมกิจกรรม 2,490 บาท/คน รวมอาหารกลางวัน อาหารว่าง เครื่องดื่ม และอุปกรณ์สำหรับทำกิจกรรมภายในค่ายแล้ว",
-      "price": 2490,
-      "seats": "20 คน",
-      "organizer": "LCS | Learning Center Station",
-      "registration": "",
-      "dateText": "12 ธันวาคม 2569",
-      "certificate": true,
-      "overnight": false,
-      "online": false,
-      "id": "smart-systems-camp",
-      "title": "Smart Systems Camp: สร้างเทคให้ทำงาน⚡",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "คอม/ไอที",
-      "slugs": [
-        "computer",
-        "skills-workshop"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/smart-systems-camp/"
-    },
-    {
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-12",
-      "deadline": "2026-11-30",
-      "level": "ม.ปลาย ปีการศึกษา 2569 · GED, Homeschool",
-      "levels": [
-        "ม.ปลาย"
-      ],
-      "location": "Faculty of Political Science, Chulalongkorn University เปิดแผนที่",
-      "province": "",
-      "fee": "เข้าร่วมฟรี",
-      "price": 0,
-      "seats": "60 คน",
-      "organizer": "PGS Student Council",
-      "registration": "",
-      "dateText": "12 ธันวาคม 2569",
-      "certificate": true,
-      "overnight": false,
-      "online": false,
-      "id": "pgs-camp-2027",
-      "title": "PGS CAMP 2027",
-      "type": "แนะแนวเรียนต่อ/อาชีพ",
-      "field": "รัฐศาสตร์",
-      "slugs": [
-        "political",
-        "guidance"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/pgs-camp-2027/"
-    },
-    {
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-13",
-      "deadline": "2026-11-30",
-      "level": "ม.ปลาย ปีการศึกษา 2569",
-      "levels": [
-        "ม.ปลาย"
-      ],
-      "location": "คณะวิศวกรรมศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย เปิดแผนที่",
-      "province": "กรุงเทพฯ",
-      "fee": "2,500 บาท จ่ายหลังประกาศรายชื่อผู้มีสิทธิ์เข้าร่วม · มีส่วนลดสำหรับสมัคร 3 คนพร้อมกัน",
-      "price": 2500,
-      "seats": "40 คน",
-      "organizer": "สถาบันคาร์บอนเพื่อความยั่งยืน ภายใต้มูลนิธิอรุณ สรเทศน์ คณะวิศวกรรมศาสตร์ จุฬาฯ",
-      "registration": "",
-      "dateText": "12 – 13 ธันวาคม 2569 ไม่ค้างคืน",
-      "certificate": true,
-      "overnight": true,
-      "online": false,
-      "id": "bioo-camp-2026-3",
-      "title": "BIOO Camp 2026",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "วิทยาศาสตร์",
-      "slugs": [
-        "skills-workshop",
-        "science"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/bioo-camp-2026-3/"
-    },
-    {
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-13",
-      "deadline": "2026-11-30",
-      "level": "ม.ปลาย ปีการศึกษา 2569",
-      "levels": [
-        "ม.ปลาย"
-      ],
-      "location": "สถาบันวิจัยแสงซินโครตรอน (องค์การมหาชน) เปิดแผนที่",
-      "province": "",
-      "fee": "5,900 บาท จ่ายหลังประกาศรายชื่อผู้มีสิทธิ์เข้าร่วม · ไม่รวมค่าที่พัก และค่าเดินทาง",
-      "price": 5900,
-      "seats": "40 คน",
-      "organizer": "บริษัท ปตท. จำกัด (มหาชน) และ สถาบันวิจัยแสงซินโครตรอน (องค์การมหาชน)",
-      "registration": "",
-      "dateText": "12 – 13 ธันวาคม 2569 ค้างคืน",
-      "certificate": true,
-      "overnight": true,
-      "online": false,
-      "id": "beams-beyond-synchrotron-light-science-camp",
-      "title": "Beams & Beyond: Synchrotron Light Science Camp #2",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "วิทยาศาสตร์",
-      "slugs": [
-        "skills-workshop",
-        "science"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/beams-beyond-synchrotron-light-science-camp/"
-    },
-    {
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-12",
-      "deadline": "2026-11-30",
-      "level": "ม.ปลาย ปีการศึกษา 2569 · ปวช., ปวส., GED, Homeschool, บุคคลทั่วไป",
-      "levels": [
-        "ม.ปลาย",
-        "ปวช.",
-        "ปวส.",
-        "บุคคลทั่วไป"
-      ],
-      "location": "Lsed building เปิดแผนที่",
-      "province": "",
-      "fee": "379 – 399 บาท Bundle (come 3) 379 · Normal 399",
-      "price": 379,
-      "seats": "100 คน",
-      "organizer": "GSSE Ambassador/ School of global sustainability and Social entrepreneurship Thammasat University",
-      "registration": "",
-      "dateText": "12 ธันวาคม 2569",
-      "certificate": false,
-      "overnight": false,
-      "online": false,
-      "id": "changology-17th-to-infinity-and-beyond-social-entrepreneurship",
-      "title": "Changology 17th 🚀 To Infinity and Beyond! 🌌 SOCIAL ENTREPRENEURSHIP",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "สังคมศาสตร์",
-      "slugs": [
-        "skills-workshop",
-        "social"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/changology-17th-to-infinity-and-beyond-social-entrepreneurship/"
-    },
-    {
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-12",
       "deadline": "2026-12-01",
       "level": "ม.1-ม.6 ปีการศึกษา 2569 · บุคคลทั่วไป",
       "levels": [
@@ -983,61 +678,32 @@
     {
       "startDate": "2026-12-12",
       "endDate": "2026-12-12",
-      "deadline": "2026-12-02",
-      "level": "ป.3-ป.6 · ม.1-ม.2 ปีการศึกษา 2569",
+      "deadline": "2026-12-04",
+      "level": "ม.ปลาย ปีการศึกษา 2569 · มหาวิทยาลัย, บุคคลทั่วไป",
       "levels": [
-        "ม.ต้น"
-      ],
-      "location": "โรงเรียนมัธยมวัดนายโรง เปิดแผนที่",
-      "province": "",
-      "fee": "300 บาท",
-      "price": 300,
-      "seats": "ไม่จำกัดจำนวน",
-      "organizer": "สมาคมผู้ปกครองและครูโรงเรียนมัธยมวัดนายโรง",
-      "registration": "",
-      "dateText": "12 ธ.ค. 2569 และ 20 มี.ค. 2570",
-      "certificate": true,
-      "overnight": false,
-      "online": false,
-      "id": "imas-2026",
-      "title": "🏆 การทดสอบวัดความรู้ทางคณิตศาสตร์ระดับนานาชาติ IMAS 2026 🏆",
-      "type": "ประกวดแข่งขัน",
-      "field": "ทั่วไป",
-      "slugs": [
-        "contest"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/imas-2026/"
-    },
-    {
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-12",
-      "deadline": "2026-11-30",
-      "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., GED, Homeschool",
-      "levels": [
-        "ม.ต้น",
         "ม.ปลาย",
-        "ปวช.",
-        "ปวส."
+        "มหาวิทยาลัย",
+        "บุคคลทั่วไป"
       ],
-      "location": "ศูนย์ศึกษาธรรมชาติกองทัพบกบางปู,ศูนย์การเรียนรู้ กฟผ. สำนักงานกลาง เปิดแผนที่",
-      "province": "",
-      "fee": "799 – 879 บาท ค่าสมัครต่อท่าน ในกรณีสมัคร 1-3 ท่าน 879 · สมัครต่อท่าน ในกรณีสมัครพร้อมกัน 4 ท่านขึ้นไป 799",
-      "price": 799,
-      "seats": "70 คน",
-      "organizer": "กลุ่มส่งเสริมการเรียนรู้เพื่อสังคมและสิ่งแวดล้อม",
+      "location": "คณะวิทยาศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย มีถ่ายทอดออนไลน์ด้วย · เปิดแผนที่",
+      "province": "กรุงเทพฯ",
+      "fee": "200 – 470 บาท สนามสุดท้าย วิชา TGAT 200 · สนามสุดท้าย วิชา TPAT1 470 · สนามสุดท้าย วิชา TPAT3 200",
+      "price": 200,
+      "seats": "ไม่จำกัดจำนวน",
+      "organizer": "TCASter",
       "registration": "",
       "dateText": "12 ธันวาคม 2569",
-      "certificate": true,
+      "certificate": false,
       "overnight": false,
-      "online": false,
-      "id": "mangrove-planting-egat-learning-center-19",
-      "title": "โครงการจิตอาสา ปลูกป่าชายเลน x เยี่ยมชมศูนย์การเรียนรู้กฟผ. รุ่นที่19",
-      "type": "อาสา/อนุรักษ์",
+      "online": true,
+      "id": "tgat-tpat-dek70",
+      "title": "กิจกรรม สนามสอบจำลองรอบสุดท้ายวิชา TGAT/TPAT รอบสิ้นปี ของ DEK70",
+      "type": "จำลองสนามสอบ",
       "field": "ทั่วไป",
       "slugs": [
-        "volunteer"
+        "exam-simulation"
       ],
-      "sourceUrl": "https://www.camphub.in.th/mangrove-planting-egat-learning-center-19/"
+      "sourceUrl": "https://www.camphub.in.th/tgat-tpat-dek70/"
     },
     {
       "startDate": "2026-12-12",
@@ -1068,6 +734,34 @@
         "health-other"
       ],
       "sourceUrl": "https://www.camphub.in.th/bme-mini-camp-5/"
+    },
+    {
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "deadline": "2026-12-02",
+      "level": "ป.3-ป.6 · ม.1-ม.2 ปีการศึกษา 2569",
+      "levels": [
+        "ม.ต้น"
+      ],
+      "location": "โรงเรียนมัธยมวัดนายโรง เปิดแผนที่",
+      "province": "",
+      "fee": "300 บาท",
+      "price": 300,
+      "seats": "ไม่จำกัดจำนวน",
+      "organizer": "สมาคมผู้ปกครองและครูโรงเรียนมัธยมวัดนายโรง",
+      "registration": "",
+      "dateText": "12 ธ.ค. 2569 และ 20 มี.ค. 2570",
+      "certificate": true,
+      "overnight": false,
+      "online": false,
+      "id": "imas-2026",
+      "title": "🏆 การทดสอบวัดความรู้ทางคณิตศาสตร์ระดับนานาชาติ IMAS 2026 🏆",
+      "type": "ประกวดแข่งขัน",
+      "field": "ทั่วไป",
+      "slugs": [
+        "contest"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/imas-2026/"
     },
     {
       "startDate": "2026-12-12",
@@ -1239,68 +933,6 @@
     {
       "startDate": "2026-12-12",
       "endDate": "2026-12-12",
-      "deadline": "2026-12-04",
-      "level": "ม.ปลาย ปีการศึกษา 2569 · มหาวิทยาลัย, บุคคลทั่วไป",
-      "levels": [
-        "ม.ปลาย",
-        "มหาวิทยาลัย",
-        "บุคคลทั่วไป"
-      ],
-      "location": "คณะวิทยาศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย มีถ่ายทอดออนไลน์ด้วย · เปิดแผนที่",
-      "province": "กรุงเทพฯ",
-      "fee": "200 – 470 บาท สนามสุดท้าย วิชา TGAT 200 · สนามสุดท้าย วิชา TPAT1 470 · สนามสุดท้าย วิชา TPAT3 200",
-      "price": 200,
-      "seats": "ไม่จำกัดจำนวน",
-      "organizer": "TCASter",
-      "registration": "",
-      "dateText": "12 ธันวาคม 2569",
-      "certificate": false,
-      "overnight": false,
-      "online": true,
-      "id": "tgat-tpat-dek70",
-      "title": "กิจกรรม สนามสอบจำลองรอบสุดท้ายวิชา TGAT/TPAT รอบสิ้นปี ของ DEK70",
-      "type": "จำลองสนามสอบ",
-      "field": "ทั่วไป",
-      "slugs": [
-        "exam-simulation"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/tgat-tpat-dek70/"
-    },
-    {
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-12",
-      "deadline": "2026-12-12",
-      "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., เด็กซิ่ว",
-      "levels": [
-        "ม.ต้น",
-        "ม.ปลาย",
-        "ปวช.",
-        "ปวส."
-      ],
-      "location": "Avani Ratchada Bangkok Hotel เปิดแผนที่",
-      "province": "",
-      "fee": "1,600 บาท จ่ายตอนสมัคร · (มีส่วนลดพิเศษ 5% สำหรับน้องๆที่เคยเข้าร่วมกับ ONCEs Thailand มาก่อน)",
-      "price": 1600,
-      "seats": "30 คน",
-      "organizer": "ONCEs Thailand วันซ์ ไทยแลนด์ : พื้นที่เรียนรู้สำหรับเยาวชนไทย",
-      "registration": "",
-      "dateText": "12 ธันวาคม 2569",
-      "certificate": false,
-      "overnight": false,
-      "online": false,
-      "id": "finance-simulation-camp-season-by-onces-thailand",
-      "title": "Finance Simulation ห้องเรียนสาขาการเงินรุ่น 4 By ONCEs",
-      "type": "แนะแนวเรียนต่อ/อาชีพ",
-      "field": "บัญชี/บริหาร",
-      "slugs": [
-        "account-commerce",
-        "guidance"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/finance-simulation-camp-season-by-onces-thailand/"
-    },
-    {
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-12",
       "deadline": "2026-12-05",
       "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., เด็กซิ่ว",
       "levels": [
@@ -1366,6 +998,70 @@
     },
     {
       "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "deadline": "2026-12-12",
+      "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., เด็กซิ่ว",
+      "levels": [
+        "ม.ต้น",
+        "ม.ปลาย",
+        "ปวช.",
+        "ปวส."
+      ],
+      "location": "Avani Ratchada Bangkok Hotel เปิดแผนที่",
+      "province": "",
+      "fee": "1,600 บาท จ่ายตอนสมัคร · (มีส่วนลดพิเศษ 5% สำหรับน้องๆที่เคยเข้าร่วมกับ ONCEs Thailand มาก่อน)",
+      "price": 1600,
+      "seats": "30 คน",
+      "organizer": "ONCEs Thailand วันซ์ ไทยแลนด์ : พื้นที่เรียนรู้สำหรับเยาวชนไทย",
+      "registration": "",
+      "dateText": "12 ธันวาคม 2569",
+      "certificate": false,
+      "overnight": false,
+      "online": false,
+      "id": "finance-simulation-camp-season-by-onces-thailand",
+      "title": "Finance Simulation ห้องเรียนสาขาการเงินรุ่น 4 By ONCEs",
+      "type": "แนะแนวเรียนต่อ/อาชีพ",
+      "field": "บัญชี/บริหาร",
+      "slugs": [
+        "account-commerce",
+        "guidance"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/finance-simulation-camp-season-by-onces-thailand/"
+    },
+    {
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "deadline": "2026-11-30",
+      "level": "ม.ปลาย ปีการศึกษา 2569 · ปวช., ปวส., GED, Homeschool, บุคคลทั่วไป",
+      "levels": [
+        "ม.ปลาย",
+        "ปวช.",
+        "ปวส.",
+        "บุคคลทั่วไป"
+      ],
+      "location": "Lsed building เปิดแผนที่",
+      "province": "",
+      "fee": "379 – 399 บาท Bundle (come 3) 379 · Normal 399",
+      "price": 379,
+      "seats": "100 คน",
+      "organizer": "GSSE Ambassador/ School of global sustainability and Social entrepreneurship Thammasat University",
+      "registration": "",
+      "dateText": "12 ธันวาคม 2569",
+      "certificate": false,
+      "overnight": false,
+      "online": false,
+      "id": "changology-17th-to-infinity-and-beyond-social-entrepreneurship",
+      "title": "Changology 17th 🚀 To Infinity and Beyond! 🌌 SOCIAL ENTREPRENEURSHIP",
+      "type": "พัฒนาทักษะ/เวิร์กชอป",
+      "field": "สังคมศาสตร์",
+      "slugs": [
+        "skills-workshop",
+        "social"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/changology-17th-to-infinity-and-beyond-social-entrepreneurship/"
+    },
+    {
+      "startDate": "2026-12-12",
       "endDate": "2027-01-03",
       "deadline": "2027-01-02",
       "level": "ม.1-ม.6 ปีการศึกษา 2570 · ปวช., ปวส., มหาวิทยาลัย, บุคคลทั่วไป, Homeschool",
@@ -1397,70 +1093,6 @@
         "skills-workshop"
       ],
       "sourceUrl": "https://www.camphub.in.th/trux-shortfilm-camp-9/"
-    },
-    {
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "deadline": "2026-11-30",
-      "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., GED, Homeschool",
-      "levels": [
-        "ม.ต้น",
-        "ม.ปลาย",
-        "ปวช.",
-        "ปวส."
-      ],
-      "location": "สำนักบริการคอมพิวเตอร์ มหาวิทยาลัยเกษตรศาสตร์ เปิดแผนที่",
-      "province": "กรุงเทพฯ",
-      "fee": "895 บาท จ่ายตอนสมัคร",
-      "price": 895,
-      "seats": "30 คน",
-      "organizer": "กลุ่มส่งเสริมการเรียนรู้เพื่อสังคมและสิ่งแวดล้อม",
-      "registration": "",
-      "dateText": "13 ธันวาคม 2569",
-      "certificate": true,
-      "overnight": false,
-      "online": false,
-      "id": "global-warming-and-pets-6",
-      "title": "กิจกรรม“ภาวะโลกร้อนกับสัตว์เลี้ยง” รุ่น 6 โดย LSE X รพ.สัตว์เทพารักษ์",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "สัตวแพทย์",
-      "slugs": [
-        "skills-workshop",
-        "vet",
-        "guidance"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/global-warming-and-pets-6/"
-    },
-    {
-      "startDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "deadline": "2026-12-09",
-      "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., GED, Homeschool",
-      "levels": [
-        "ม.ต้น",
-        "ม.ปลาย",
-        "ปวช."
-      ],
-      "location": "True Space Asoke เปิดแผนที่",
-      "province": "กรุงเทพฯ",
-      "fee": "2,000 บาท จ่ายตอนสมัคร · สำหรับน้องๆ ที่เคยเข้าร่วมกิจกรรมกับ ONCEs Thailand รับส่วนลด 5% สำหรับค่ายที่สมัคร",
-      "price": 2000,
-      "seats": "25 คน",
-      "organizer": "ONCEs Thailand พื้นที่เรียนรู้สำหรับเยาวชนไทย",
-      "registration": "",
-      "dateText": "13 ธันวาคม 2569",
-      "certificate": true,
-      "overnight": false,
-      "online": false,
-      "id": "10-jipp-by-onces-thailand",
-      "title": "ค่ายจิตวิทยาอินเตอร์ รุ่นที่ 10 (JIPP) by ONCEs Thailand",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "จิตวิทยา",
-      "slugs": [
-        "psychology",
-        "skills-workshop"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/10-jipp-by-onces-thailand/"
     },
     {
       "startDate": "2026-12-13",
@@ -1498,6 +1130,37 @@
       "startDate": "2026-12-13",
       "endDate": "2026-12-13",
       "deadline": "2026-12-09",
+      "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., GED, Homeschool",
+      "levels": [
+        "ม.ต้น",
+        "ม.ปลาย",
+        "ปวช."
+      ],
+      "location": "True Space Asoke เปิดแผนที่",
+      "province": "กรุงเทพฯ",
+      "fee": "2,000 บาท จ่ายตอนสมัคร · สำหรับน้องๆ ที่เคยเข้าร่วมกิจกรรมกับ ONCEs Thailand รับส่วนลด 5% สำหรับค่ายที่สมัคร",
+      "price": 2000,
+      "seats": "25 คน",
+      "organizer": "ONCEs Thailand พื้นที่เรียนรู้สำหรับเยาวชนไทย",
+      "registration": "",
+      "dateText": "13 ธันวาคม 2569",
+      "certificate": true,
+      "overnight": false,
+      "online": false,
+      "id": "10-jipp-by-onces-thailand",
+      "title": "ค่ายจิตวิทยาอินเตอร์ รุ่นที่ 10 (JIPP) by ONCEs Thailand",
+      "type": "พัฒนาทักษะ/เวิร์กชอป",
+      "field": "จิตวิทยา",
+      "slugs": [
+        "psychology",
+        "skills-workshop"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/10-jipp-by-onces-thailand/"
+    },
+    {
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "deadline": "2026-12-09",
       "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., Homeschool",
       "levels": [
         "ม.ต้น",
@@ -1529,33 +1192,6 @@
     },
     {
       "startDate": "2026-12-14",
-      "endDate": "2026-12-18",
-      "deadline": "2026-12-17",
-      "level": "อายุ4-10ปี ปีการศึกษา 2569",
-      "levels": [],
-      "location": "Mind and Potential P23 Asok เปิดแผนที่",
-      "province": "",
-      "fee": "2,800 บาท จ่ายหลังประกาศรายชื่อผู้มีสิทธิ์เข้าร่วม · 1 Week: 12,500 THB (12,500 THB / week)",
-      "price": 2800,
-      "seats": "30 คน",
-      "organizer": "Mind & Potential",
-      "registration": "",
-      "dateText": "14 – 18 ธันวาคม 2569 ไม่ค้างคืน สามารถเลือกลงทะเบียนเป็นรายวันได้",
-      "certificate": false,
-      "overnight": true,
-      "online": false,
-      "id": "mad-scientist-science-camp-asok-2026",
-      "title": "Mad Scientist",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "วิทยาศาสตร์",
-      "slugs": [
-        "skills-workshop",
-        "science"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/mad-scientist-science-camp-asok-2026/"
-    },
-    {
-      "startDate": "2026-12-14",
       "endDate": "2026-12-14",
       "deadline": "2026-12-08",
       "level": "ม.ปลาย ปีการศึกษา 2569",
@@ -1583,33 +1219,59 @@
       "sourceUrl": "https://www.camphub.in.th/ielts-school-cup/"
     },
     {
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-18",
+      "deadline": "2026-12-17",
+      "level": "อายุ4-10ปี ปีการศึกษา 2569",
+      "levels": [],
+      "location": "Mind and Potential P23 Asok เปิดแผนที่",
+      "province": "",
+      "fee": "2,800 บาท จ่ายหลังประกาศรายชื่อผู้มีสิทธิ์เข้าร่วม · 1 Week: 12,500 THB (12,500 THB / week)",
+      "price": 2800,
+      "seats": "30 คน",
+      "organizer": "Mind & Potential",
+      "registration": "",
+      "dateText": "14 – 18 ธันวาคม 2569 ไม่ค้างคืน สามารถเลือกลงทะเบียนเป็นรายวันได้",
+      "certificate": false,
+      "overnight": true,
+      "online": false,
+      "id": "mad-scientist-science-camp-asok-2026",
+      "title": "Mad Scientist",
+      "type": "พัฒนาทักษะ/เวิร์กชอป",
+      "field": "วิทยาศาสตร์",
+      "slugs": [
+        "skills-workshop",
+        "science"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/mad-scientist-science-camp-asok-2026/"
+    },
+    {
       "startDate": "2026-12-18",
-      "endDate": "2026-12-20",
-      "deadline": "2026-11-30",
-      "level": "ม.5-ม.6 ปีการศึกษา 2569",
+      "endDate": "2026-12-18",
+      "deadline": "2026-12-01",
+      "level": "ม.ปลาย ปีการศึกษา 2569",
       "levels": [
         "ม.ปลาย"
       ],
-      "location": "มหาวิทยาลัยวลัยลักษณ์ เปิดแผนที่",
+      "location": "มหาวิทยาลัยอัสสัมชัญ หัวหมาก เปิดแผนที่",
       "province": "",
-      "fee": "500 บาท จ่ายหลังประกาศรายชื่อผู้มีสิทธิ์เข้าร่วม",
-      "price": 500,
-      "seats": "30 คน",
-      "organizer": "สาขาวิชาวิศวกรรมปิโตรเคมีและพอลิเมอร์ มหาวิทยาลัยวลัยลักษณ์",
+      "fee": "เข้าร่วมฟรี",
+      "price": 0,
+      "seats": "ไม่จำกัดจำนวน",
+      "organizer": "Biotech Abac",
       "registration": "",
-      "dateText": "18 – 20 ธันวาคม 2569 ค้างคืน",
+      "dateText": "18 ธันวาคม 2569",
       "certificate": true,
-      "overnight": true,
+      "overnight": false,
       "online": false,
-      "id": "pep-camp-2026",
-      "title": "PEP Camp 2026 สาขาวิศวกรรมปิโตรเคมีและพอลิเมอร์ มหาวิทยาลัยวลัยลักษณ์",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "วิศวกรรม",
+      "id": "abac-junior-sci-conference-2026",
+      "title": "การประชุมวิชาการเยาวชน 2026 “อาหารแห่งอนาคต: เพื่ออายุที่ยืนยาว",
+      "type": "ประกวดแข่งขัน",
+      "field": "ทั่วไป",
       "slugs": [
-        "skills-workshop",
-        "engineer"
+        "contest"
       ],
-      "sourceUrl": "https://www.camphub.in.th/pep-camp-2026/"
+      "sourceUrl": "https://www.camphub.in.th/abac-junior-sci-conference-2026/"
     },
     {
       "startDate": "2026-12-18",
@@ -1643,32 +1305,35 @@
       "sourceUrl": "https://www.camphub.in.th/korrang-sang-kru/"
     },
     {
-      "startDate": "2026-12-18",
-      "endDate": "2026-12-18",
-      "deadline": "2026-12-01",
-      "level": "ม.ปลาย ปีการศึกษา 2569",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-20",
+      "deadline": "2026-12-10",
+      "level": "ม.6 ปีการศึกษา 2569 · นักศึกษา บุคลากร ผู้ฝึกสอนกีฬา นักกีฬา นักกายภาพบำบัด นักวิทยาศาสตร์การกีฬา และบุคคลทั่วไปที่สนใจ",
       "levels": [
-        "ม.ปลาย"
+        "ม.ปลาย",
+        "บุคคลทั่วไป"
       ],
-      "location": "มหาวิทยาลัยอัสสัมชัญ หัวหมาก เปิดแผนที่",
+      "location": "ห้อง 2-416 ห้องปฏิบัติการทางไฟฟ้าบำบัด อาคารศรีสิรินธร มหาวิทยาลัยคริสเตียน เปิดแผนที่",
       "province": "",
-      "fee": "เข้าร่วมฟรี",
-      "price": 0,
-      "seats": "ไม่จำกัดจำนวน",
-      "organizer": "Biotech Abac",
+      "fee": "4,500 บาท จ่ายตอนสมัคร",
+      "price": 4500,
+      "seats": "40 คน",
+      "organizer": "สาขาวิชาวิทยาศาสตร์การกีฬาและการออกกำลังกาย ร่วมกับสาขาวิชากายภาพบำบัด คณะวิทยาศาสตร์สุขภาพ มหาวิทยาลัยคริสเตียน",
       "registration": "",
-      "dateText": "18 ธันวาคม 2569",
+      "dateText": "19 – 20 ธันวาคม 2569 ค้างคืน",
       "certificate": true,
-      "overnight": false,
+      "overnight": true,
       "online": false,
-      "id": "abac-junior-sci-conference-2026",
-      "title": "การประชุมวิชาการเยาวชน 2026 “อาหารแห่งอนาคต: เพื่ออายุที่ยืนยาว",
-      "type": "ประกวดแข่งขัน",
-      "field": "ทั่วไป",
+      "id": "christian-u-sports-massage-kinesio-taping-2026",
+      "title": "การนวดทางการกีฬาและการประยุกต์ใช้ผ้าเทปคิเนซิโอ",
+      "type": "พัฒนาทักษะ/เวิร์กชอป",
+      "field": "เทคนิคการแพทย์",
       "slugs": [
-        "contest"
+        "skills-workshop",
+        "health-other",
+        "allied-health-sciences"
       ],
-      "sourceUrl": "https://www.camphub.in.th/abac-junior-sci-conference-2026/"
+      "sourceUrl": "https://www.camphub.in.th/christian-u-sports-massage-kinesio-taping-2026/"
     },
     {
       "startDate": "2026-12-19",
@@ -1735,37 +1400,6 @@
         "guidance"
       ],
       "sourceUrl": "https://www.camphub.in.th/psychologist-ss-36/"
-    },
-    {
-      "startDate": "2026-12-19",
-      "endDate": "2026-12-20",
-      "deadline": "2026-12-10",
-      "level": "ม.6 ปีการศึกษา 2569 · นักศึกษา บุคลากร ผู้ฝึกสอนกีฬา นักกีฬา นักกายภาพบำบัด นักวิทยาศาสตร์การกีฬา และบุคคลทั่วไปที่สนใจ",
-      "levels": [
-        "ม.ปลาย",
-        "บุคคลทั่วไป"
-      ],
-      "location": "ห้อง 2-416 ห้องปฏิบัติการทางไฟฟ้าบำบัด อาคารศรีสิรินธร มหาวิทยาลัยคริสเตียน เปิดแผนที่",
-      "province": "",
-      "fee": "4,500 บาท จ่ายตอนสมัคร",
-      "price": 4500,
-      "seats": "40 คน",
-      "organizer": "สาขาวิชาวิทยาศาสตร์การกีฬาและการออกกำลังกาย ร่วมกับสาขาวิชากายภาพบำบัด คณะวิทยาศาสตร์สุขภาพ มหาวิทยาลัยคริสเตียน",
-      "registration": "",
-      "dateText": "19 – 20 ธันวาคม 2569 ค้างคืน",
-      "certificate": true,
-      "overnight": true,
-      "online": false,
-      "id": "christian-u-sports-massage-kinesio-taping-2026",
-      "title": "การนวดทางการกีฬาและการประยุกต์ใช้ผ้าเทปคิเนซิโอ",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "เทคนิคการแพทย์",
-      "slugs": [
-        "skills-workshop",
-        "health-other",
-        "allied-health-sciences"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/christian-u-sports-massage-kinesio-taping-2026/"
     },
     {
       "startDate": "2026-12-19",
@@ -1867,6 +1501,38 @@
     {
       "startDate": "2026-12-19",
       "endDate": "2026-12-19",
+      "deadline": "2026-12-17",
+      "level": "ม.6 ปีการศึกษา 2569 · ปวส., ปวช., มหาวิทยาลัย, GED, Homeschool",
+      "levels": [
+        "ม.ปลาย",
+        "ปวช.",
+        "ปวส.",
+        "มหาวิทยาลัย"
+      ],
+      "location": "สถาบันพัฒนาบุคลากรการบิน APDI เปิดแผนที่",
+      "province": "",
+      "fee": "590 บาท จ่ายตอนสมัคร",
+      "price": 590,
+      "seats": "50 คน",
+      "organizer": "สถาบันพัฒนาบุคลากรการบิน",
+      "registration": "",
+      "dateText": "19 ธันวาคม 2569",
+      "certificate": true,
+      "overnight": false,
+      "online": false,
+      "id": "apdi-camp-5-aviation-pov",
+      "title": "ค่ายการบินปีที่ 5 ครั้งที่ 1 Aviation POV หนึ่งเที่ยวบิน หลายมุมมอง",
+      "type": "แนะแนวเรียนต่อ/อาชีพ",
+      "field": "การบิน",
+      "slugs": [
+        "aviation",
+        "guidance"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/apdi-camp-5-aviation-pov/"
+    },
+    {
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
       "deadline": "2026-12-09",
       "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., GED, Homeschool",
       "levels": [
@@ -1894,6 +1560,39 @@
         "volunteer"
       ],
       "sourceUrl": "https://www.camphub.in.th/save-animals-save-forest-volunteer-1/"
+    },
+    {
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-19",
+      "deadline": "2026-12-18",
+      "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., มหาวิทยาลัย, บุคคลทั่วไป, GED, Homeschool",
+      "levels": [
+        "ม.ต้น",
+        "ม.ปลาย",
+        "ปวช.",
+        "ปวส.",
+        "มหาวิทยาลัย",
+        "บุคคลทั่วไป"
+      ],
+      "location": "ศูนย์ศึกษาธรรมชาติ กองทัพบก เปิดแผนที่",
+      "province": "",
+      "fee": "270 บาท จ่ายตอนสมัคร",
+      "price": 270,
+      "seats": "50 คน",
+      "organizer": "ชมรม จิตอาสา ประเทศไทย",
+      "registration": "",
+      "dateText": "19 ธันวาคม 2569",
+      "certificate": true,
+      "overnight": false,
+      "online": false,
+      "id": "jitarsa-bangpu-mangrove-19-dec-2569",
+      "title": "จิตอาสา เก็บขยะ ปลูกป่าชายเลน บางปู 19 ธันวาคม 2569",
+      "type": "อาสา/อนุรักษ์",
+      "field": "ทั่วไป",
+      "slugs": [
+        "volunteer"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/jitarsa-bangpu-mangrove-19-dec-2569/"
     },
     {
       "startDate": "2026-12-19",
@@ -2501,6 +2200,66 @@
       "sourceUrl": "https://www.camphub.in.th/saturday-school-expansion-season-9/"
     },
     {
+      "startDate": "2027-01-14",
+      "endDate": "2027-01-17",
+      "deadline": "2026-12-10",
+      "level": "ม.1-ม.6 ปีการศึกษา 2569 · 13-25 Years Old, มหาวิทยาลัย, บุคคลทั่วไป",
+      "levels": [
+        "ม.ต้น",
+        "ม.ปลาย",
+        "มหาวิทยาลัย",
+        "บุคคลทั่วไป"
+      ],
+      "location": "Lancaster Bangkok เปิดแผนที่ · และอีก 1 ที่ ดูทั้งหมด United Nation Conference Center, Bangkok",
+      "province": "",
+      "fee": "เดี่ยว 4,299 บาท · ทีม 1,500 บาท Observer - 3999฿, Delegate - 4299฿, Delegation Team - 1500฿",
+      "price": 4299,
+      "seats": "ประเภทเดี่ยว 190 คน ประเภททีม 10 ทีม",
+      "organizer": "ชุมนุมเยาวชนผู้นำเยาวชนสหประชาชาติ มหาวิทยาลัยธรรมศาสตร์ (Thammasat University Model United Nations Club: TUMUN)",
+      "registration": "",
+      "dateText": "14 – 17 มกราคม 2570 ไม่ค้างคืน",
+      "certificate": true,
+      "overnight": true,
+      "online": false,
+      "id": "thailand-national-model-united-nation-2027",
+      "title": "Thailand National Model United Nation 2027",
+      "type": "ประกวดแข่งขัน",
+      "field": "ทั่วไป",
+      "slugs": [
+        "contest"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/thailand-national-model-united-nation-2027/"
+    },
+    {
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-18",
+      "deadline": "2026-12-06",
+      "level": "ม.ปลาย ปีการศึกษา 2569",
+      "levels": [
+        "ม.ปลาย"
+      ],
+      "location": "จังหวัด กำแพงเพชร เปิดแผนที่",
+      "province": "กำแพงเพชร",
+      "fee": "975 บาท จ่ายหลังประกาศรายชื่อผู้มีสิทธิ์เข้าร่วม · จ่ายตอนยืนยันสิทธิ์",
+      "price": 975,
+      "seats": "40 คน",
+      "organizer": "ชมรมอนุรักษ์ศิลปะ โบราณคดี และวัฒนธรรมพื้นบ้าน มหาวิทยาลัยศิลปากร",
+      "registration": "",
+      "dateText": "16 – 18 มกราคม 2570 ค้างคืน",
+      "certificate": true,
+      "overnight": true,
+      "online": false,
+      "id": "silpakorn-archaeology-bigcamp-20-kamphaeng-phet",
+      "title": "ค่ายใหญ่ โบราณคดี ครั้งที่ 20 จังหวัดกำแพงเพชร",
+      "type": "แนะแนวเรียนต่อ/อาชีพ",
+      "field": "ภาษา/มนุษย์",
+      "slugs": [
+        "lang-human",
+        "guidance"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/silpakorn-archaeology-bigcamp-20-kamphaeng-phet/"
+    },
+    {
       "startDate": "2027-01-16",
       "endDate": "2027-01-16",
       "deadline": "2027-01-15",
@@ -2822,6 +2581,35 @@
     },
     {
       "startDate": "2027-01-22",
+      "endDate": "2027-01-22",
+      "deadline": "2026-12-09",
+      "level": "ม.ปลาย ปีการศึกษา 2569 · ปวช., GED",
+      "levels": [
+        "ม.ปลาย",
+        "ปวช."
+      ],
+      "location": "โรงเรียนเลิร์นสาธิตพัฒนา มีทั้งออนไลน์และออนไซต์ · เปิดแผนที่",
+      "province": "",
+      "fee": "เข้าร่วมฟรี",
+      "price": 0,
+      "seats": "ไม่จำกัดจำนวน",
+      "organizer": "ชมรม LSP Case club",
+      "registration": "",
+      "dateText": "22 มกราคม 2570",
+      "certificate": true,
+      "overnight": false,
+      "online": true,
+      "id": "lsp-case-competition-2026",
+      "title": "LSP Case Competition 2026",
+      "type": "ประกวดแข่งขัน",
+      "field": "ทั่วไป",
+      "slugs": [
+        "contest"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/lsp-case-competition-2026/"
+    },
+    {
+      "startDate": "2027-01-22",
       "endDate": "2027-01-24",
       "deadline": "2027-01-08",
       "level": "ม.ปลาย ปีการศึกษา 2570",
@@ -2851,32 +2639,33 @@
     },
     {
       "startDate": "2027-01-22",
-      "endDate": "2027-01-22",
-      "deadline": "2026-12-09",
-      "level": "ม.ปลาย ปีการศึกษา 2569 · ปวช., GED",
+      "endDate": "2027-01-25",
+      "deadline": "2026-12-18",
+      "level": "ม.ปลาย ปีการศึกษา 2569 · GED, Homeschool, ปวช.",
       "levels": [
         "ม.ปลาย",
         "ปวช."
       ],
-      "location": "โรงเรียนเลิร์นสาธิตพัฒนา มีทั้งออนไลน์และออนไซต์ · เปิดแผนที่",
-      "province": "",
-      "fee": "เข้าร่วมฟรี",
-      "price": 0,
-      "seats": "ไม่จำกัดจำนวน",
-      "organizer": "ชมรม LSP Case club",
+      "location": "วิทยาลัยการปกครอง เปิดแผนที่",
+      "province": "กรุงเทพฯ",
+      "fee": "350 บาท จ่ายหลังประกาศรายชื่อผู้มีสิทธิ์เข้าร่วม",
+      "price": 350,
+      "seats": "80 คน",
+      "organizer": "คณะรัฐศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย",
       "registration": "",
-      "dateText": "22 มกราคม 2570",
+      "dateText": "22 – 25 มกราคม 2570 ค้างคืน",
       "certificate": true,
-      "overnight": false,
-      "online": true,
-      "id": "lsp-case-competition-2026",
-      "title": "LSP Case Competition 2026",
-      "type": "ประกวดแข่งขัน",
-      "field": "ทั่วไป",
+      "overnight": true,
+      "online": false,
+      "id": "young-political-scientist-camp-chula-24",
+      "title": "ค่ายเยาวชนนักรัฐศาสตร์ จุฬาฯ ครั้งที่ 24",
+      "type": "แนะแนวเรียนต่อ/อาชีพ",
+      "field": "รัฐศาสตร์",
       "slugs": [
-        "contest"
+        "political",
+        "guidance"
       ],
-      "sourceUrl": "https://www.camphub.in.th/lsp-case-competition-2026/"
+      "sourceUrl": "https://www.camphub.in.th/young-political-scientist-camp-chula-24/"
     },
     {
       "startDate": "2027-01-23",
@@ -2938,6 +2727,66 @@
         "science"
       ],
       "sourceUrl": "https://www.camphub.in.th/cosmetic-science-lab-fragrance-lip-4/"
+    },
+    {
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "deadline": "2027-01-21",
+      "level": "ม.1-ม.6 ปีการศึกษา 2569 · ปวช., ปวส., Homeschool, GED",
+      "levels": [
+        "ม.ต้น",
+        "ม.ปลาย",
+        "ปวช.",
+        "ปวส."
+      ],
+      "location": "KX Knowledge Exchange Center เปิดแผนที่",
+      "province": "กรุงเทพฯ",
+      "fee": "1,790 บาท จ่ายตอนสมัคร",
+      "price": 1790,
+      "seats": "30 คน",
+      "organizer": "Ascend Dream",
+      "registration": "",
+      "dateText": "23 มกราคม 2570",
+      "certificate": true,
+      "overnight": false,
+      "online": false,
+      "id": "dream-guide-architecture-camp",
+      "title": "DREAM GUIDE : Architecture Camp – ค่ายแนะแนวอาชีพสถาปัตยกรรม",
+      "type": "แนะแนวเรียนต่อ/อาชีพ",
+      "field": "สถาปัตย์/ออกแบบ",
+      "slugs": [
+        "architect-design",
+        "guidance"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/dream-guide-architecture-camp/"
+    },
+    {
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-23",
+      "deadline": "2026-12-10",
+      "level": "ม.ปลาย ปีการศึกษา 2569",
+      "levels": [
+        "ม.ปลาย"
+      ],
+      "location": "มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตบางเขน เปิดแผนที่",
+      "province": "กรุงเทพฯ",
+      "fee": "500 บาท เป็นราคาต่อทีม",
+      "price": 500,
+      "seats": "ไม่จำกัดจำนวน",
+      "organizer": "ภาควิชาวิทยาศาสตร์พื้นพิภพ มหาวิทยาลัยเกษตรศาสตร์",
+      "registration": "",
+      "dateText": "23 มกราคม 2570",
+      "certificate": true,
+      "overnight": false,
+      "online": false,
+      "id": "ku-earth-science-quiz-contest-6",
+      "title": "การแข่งขันการตอบปัญหาวิทยาศาสตร์พื้นพิภพ ครั้งที่ 6",
+      "type": "ประกวดแข่งขัน",
+      "field": "ทั่วไป",
+      "slugs": [
+        "contest"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/ku-earth-science-quiz-contest-6/"
     },
     {
       "startDate": "2027-01-23",
@@ -3032,6 +2881,37 @@
         "science"
       ],
       "sourceUrl": "https://www.camphub.in.th/kyc3-khon-kaen-astronomy-dinosaur-camp/"
+    },
+    {
+      "startDate": "2027-01-30",
+      "endDate": "2027-01-31",
+      "deadline": "2026-12-07",
+      "level": "ม.3-ม.6 ปีการศึกษา 2569 · ปวช., GED, Homeschool",
+      "levels": [
+        "ม.ต้น",
+        "ม.ปลาย",
+        "ปวช."
+      ],
+      "location": "ภาควิชาวัสดุศาสตร์ คณะวิทยาศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย เปิดแผนที่",
+      "province": "กรุงเทพฯ",
+      "fee": "1,600 – 1,800 บาท มาเดี่ยว 1 คน 1800 · มาเป็นกลุ่ม ตั้งแต่ 3 คนขึ้นไป 1600",
+      "price": 1600,
+      "seats": "60 คน",
+      "organizer": "ภาควิชาวัสดุศาสตร์ คณะวิทยาศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย",
+      "registration": "",
+      "dateText": "30 – 31 มกราคม 2570 ค้างคืน",
+      "certificate": true,
+      "overnight": true,
+      "online": false,
+      "id": "matsci-youth-camp-mystery-in-wonderland",
+      "title": "Matsci Youth Camp Mystery in Wonderland: ปริศนาดินแดนวัสดุ",
+      "type": "แนะแนวเรียนต่อ/อาชีพ",
+      "field": "วิทยาศาสตร์",
+      "slugs": [
+        "science",
+        "guidance"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/matsci-youth-camp-mystery-in-wonderland/"
     },
     {
       "startDate": "2027-01-30",
@@ -3247,6 +3127,36 @@
       "sourceUrl": "https://www.camphub.in.th/medicine-box-volunteer-1/"
     },
     {
+      "startDate": "2027-02-12",
+      "endDate": "2027-02-15",
+      "deadline": "2026-12-25",
+      "level": "ม.3-ม.6 ปีการศึกษา 2569 · GED",
+      "levels": [
+        "ม.ต้น",
+        "ม.ปลาย"
+      ],
+      "location": "มหาวิทยาลัยธรรมศาสตร์ ศูนย์รังสิต เปิดแผนที่ · และอีก 1 ที่ ดูทั้งหมด มหาวิทยาลัยธรรมศาสตร์ ท่าพระจันทร์",
+      "province": "ปทุมธานี",
+      "fee": "699 บาท จ่ายหลังประกาศรายชื่อผู้มีสิทธิ์เข้าร่วม",
+      "price": 699,
+      "seats": "60 คน",
+      "organizer": "ค่ายนักรัฐศาสตร์รุ่นเยาว์ (YPSC) คณะรัฐศาสตร์ มหาวิทยาลัยธรรมศาสตร์",
+      "registration": "",
+      "dateText": "12 – 15 กุมภาพันธ์ 2570 ค้างคืน",
+      "certificate": true,
+      "overnight": true,
+      "online": false,
+      "id": "ypsc-20",
+      "title": "ค่ายนักรัฐศาสตร์รุ่นเยาว์ (YPSC) ครั้งที่ 20",
+      "type": "แนะแนวเรียนต่อ/อาชีพ",
+      "field": "รัฐศาสตร์",
+      "slugs": [
+        "political",
+        "guidance"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/ypsc-20/"
+    },
+    {
       "startDate": "2027-02-13",
       "endDate": "2027-02-14",
       "deadline": "2026-12-31",
@@ -3338,35 +3248,6 @@
         "science"
       ],
       "sourceUrl": "https://www.camphub.in.th/forensic-science-8-by-onces/"
-    },
-    {
-      "startDate": "2027-02-27",
-      "endDate": "2027-02-28",
-      "deadline": "2026-11-30",
-      "level": "ม.ปลาย ปีการศึกษา 2569",
-      "levels": [
-        "ม.ปลาย"
-      ],
-      "location": "ศูนย์แพทยศาสตร์ชั้นคลินิก โรงพยาบาลราชบุรี เปิดแผนที่",
-      "province": "ราชบุรี",
-      "fee": "เข้าร่วมฟรี",
-      "price": 0,
-      "seats": "48 คน",
-      "organizer": "นักศึกษาเเพทย์ชั้นปีที่ 1 สถาบันพระบรมราชชนก",
-      "registration": "",
-      "dateText": "27 – 28 กุมภาพันธ์ 2570 ค้างคืน",
-      "certificate": true,
-      "overnight": true,
-      "online": false,
-      "id": "pi-ratchaburi-sanfun-12th",
-      "title": "ค่ายสานฝันวันเป็นหมอ ครั้งที่ 12",
-      "type": "แนะแนวเรียนต่อ/อาชีพ",
-      "field": "แพทย์",
-      "slugs": [
-        "guidance",
-        "doctor"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/pi-ratchaburi-sanfun-12th/"
     },
     {
       "startDate": "2027-03-06",
@@ -3555,38 +3436,6 @@
     },
     {
       "startDate": "2027-03-27",
-      "endDate": "2027-09-05",
-      "deadline": "2026-11-30",
-      "level": "ปวส., ปวช., มหาวิทยาลัย, บุคคลทั่วไป, GED, Homeschool ปีการศึกษา 2569",
-      "levels": [
-        "ปวช.",
-        "ปวส.",
-        "มหาวิทยาลัย",
-        "บุคคลทั่วไป"
-      ],
-      "location": "Premier Corporate Park อาคารพรีเมียร์คอร์เปอเรทปาร์ค มีถ่ายทอดออนไลน์ด้วย · เปิดแผนที่",
-      "province": "",
-      "fee": "เข้าร่วมฟรี",
-      "price": 0,
-      "seats": "45 คน",
-      "organizer": "SOL:School Of Leadership",
-      "registration": "",
-      "dateText": "27 มีนาคม – 5 กันยายน 2570 ไม่ค้างคืน",
-      "certificate": true,
-      "overnight": true,
-      "online": true,
-      "id": "impact-leaders-program",
-      "title": "Impact Leaders Program รุ่น 3",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "สังคมศาสตร์",
-      "slugs": [
-        "skills-workshop",
-        "social"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/impact-leaders-program/"
-    },
-    {
-      "startDate": "2027-03-27",
       "endDate": "2027-03-27",
       "deadline": "2027-03-26",
       "level": "ม.1-ม.6 ปีการศึกษา 2570 · ปวช., ปวส., GED, Homeschool",
@@ -3618,6 +3467,38 @@
         "doctor"
       ],
       "sourceUrl": "https://www.camphub.in.th/medical-innovation-project-camp-tutorpearmai-2027/"
+    },
+    {
+      "startDate": "2027-03-27",
+      "endDate": "2027-09-05",
+      "deadline": "2026-11-30",
+      "level": "ปวส., ปวช., มหาวิทยาลัย, บุคคลทั่วไป, GED, Homeschool ปีการศึกษา 2569",
+      "levels": [
+        "ปวช.",
+        "ปวส.",
+        "มหาวิทยาลัย",
+        "บุคคลทั่วไป"
+      ],
+      "location": "Premier Corporate Park อาคารพรีเมียร์คอร์เปอเรทปาร์ค มีถ่ายทอดออนไลน์ด้วย · เปิดแผนที่",
+      "province": "",
+      "fee": "เข้าร่วมฟรี",
+      "price": 0,
+      "seats": "45 คน",
+      "organizer": "SOL:School Of Leadership",
+      "registration": "",
+      "dateText": "27 มีนาคม – 5 กันยายน 2570 ไม่ค้างคืน",
+      "certificate": true,
+      "overnight": true,
+      "online": true,
+      "id": "impact-leaders-program",
+      "title": "Impact Leaders Program รุ่น 3",
+      "type": "พัฒนาทักษะ/เวิร์กชอป",
+      "field": "สังคมศาสตร์",
+      "slugs": [
+        "skills-workshop",
+        "social"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/impact-leaders-program/"
     },
     {
       "startDate": "2027-04-03",
@@ -3746,34 +3627,6 @@
     {
       "startDate": null,
       "endDate": null,
-      "deadline": "2026-11-30",
-      "level": "มหาวิทยาลัย",
-      "levels": [
-        "มหาวิทยาลัย"
-      ],
-      "location": "",
-      "province": "",
-      "fee": "เข้าร่วมฟรี",
-      "price": 0,
-      "seats": "",
-      "organizer": "สำนักงานนโยบายและแผนพลังงาน (สนพ.) กระทรวงพลังงาน",
-      "registration": "",
-      "dateText": "",
-      "certificate": true,
-      "overnight": false,
-      "online": false,
-      "id": "newgen-energy-research-showcase-2026",
-      "title": "โครงการประกวดโครงร่างวิจัยพลังงาน (Pitching) ระดับอุดมศึกษา ปีที่ 3 : NEW GEN ENERGY RESEARCH SHOWCASE",
-      "type": "ประกวดแข่งขัน",
-      "field": "ทั่วไป",
-      "slugs": [
-        "contest"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/newgen-energy-research-showcase-2026/"
-    },
-    {
-      "startDate": null,
-      "endDate": null,
       "deadline": "2026-12-03",
       "level": "ม.ปลาย ปีการศึกษา 2569 · ปวช., มหาวิทยาลัย (ปริญญาตรี)",
       "levels": [
@@ -3800,6 +3653,35 @@
         "contest"
       ],
       "sourceUrl": "https://www.camphub.in.th/the-grid-game-design-contest-2026-led/"
+    },
+    {
+      "startDate": null,
+      "endDate": null,
+      "deadline": "2026-12-11",
+      "level": "ป.1-ป.6 · ม.1-ม.6 ปีการศึกษา 2569",
+      "levels": [
+        "ม.ต้น",
+        "ม.ปลาย"
+      ],
+      "location": "",
+      "province": "",
+      "fee": "เข้าร่วมฟรี",
+      "price": 0,
+      "seats": "ไม่จำกัดจำนวน",
+      "organizer": "โครงการศูนย์การเรียนรู้ดิจิทัลเพื่อการพัฒนาทักษะ AI",
+      "registration": "",
+      "dateText": "",
+      "certificate": true,
+      "overnight": false,
+      "online": false,
+      "id": "yrc-coding-contest-2026",
+      "title": "YRC Coding Contest 2026",
+      "type": "ประกวดแข่งขัน",
+      "field": "ทั่วไป",
+      "slugs": [
+        "contest"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/yrc-coding-contest-2026/"
     }
   ]
 }
