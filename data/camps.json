@@ -1,10 +1,10 @@
 {
   "source": "CAMPHUB",
   "sourceUrl": "https://www.camphub.in.th/",
-  "fetchedAt": "2026-12-01T14:29:53.025Z",
+  "fetchedAt": "2026-12-02T09:30:35.676Z",
   "sourcePages": 36,
   "foundLinks": 345,
-  "keptCamps": 114,
+  "keptCamps": 113,
   "note": "รวบรวมจากหน้า list สาธารณะของ CAMPHUB (หน้าแรก + หมวดหมู่) เฉพาะค่ายที่ยังเปิดรับสมัคร ข้อมูลเป็นของผู้จัดและ CAMPHUB ควรตรวจสอบกับต้นฉบับก่อนสมัคร",
   "camps": [
     {
@@ -1037,37 +1037,6 @@
         "skills-workshop"
       ],
       "sourceUrl": "https://www.camphub.in.th/trux-shortfilm-camp-9/"
-    },
-    {
-      "startDate": "2026-12-12",
-      "endDate": "2026-12-12",
-      "deadline": "2026-12-01",
-      "level": "ม.1-ม.6 ปีการศึกษา 2569 · บุคคลทั่วไป",
-      "levels": [
-        "ม.ต้น",
-        "ม.ปลาย",
-        "บุคคลทั่วไป"
-      ],
-      "location": "อาคารสิริพีรศิลป์ มหาวิทยาลัยศิลปากร ซิตี้ แคมปัส เมืองทองธานี เปิดแผนที่",
-      "province": "",
-      "fee": "900 บาท จ่ายหลังประกาศรายชื่อผู้มีสิทธิ์เข้าร่วม",
-      "price": 900,
-      "seats": "ไม่จำกัดจำนวน",
-      "organizer": "Franco-Thai Hotel & Tourism Prep School - โรงเรียนเตรียมการโรงแรมและการท่องเที่ยวไทย-ฝรั่งเศส ดำเนินการโดย วิทยาลัยนานาชาติ มหาวิทยาลัยศิลปากร และ Bizlab Camp",
-      "registration": "",
-      "dateText": "12 ธันวาคม 2569 จัด 2 รอบ: 12 ธ.ค. 69 (แคมป์การโรงแรม) และ 27 ก.พ. 70 (แคมป์การท่องเที่ยว) สมัครครั้งเดียวเข้าร่วมได้ทั้ง 2 รอบ",
-      "certificate": true,
-      "overnight": false,
-      "online": false,
-      "id": "young-hospitality-talent-camps",
-      "title": "Young Hospitality Talent Camps",
-      "type": "พัฒนาทักษะ/เวิร์กชอป",
-      "field": "การโรงแรม/ท่องเที่ยว",
-      "slugs": [
-        "hospitality",
-        "skills-workshop"
-      ],
-      "sourceUrl": "https://www.camphub.in.th/young-hospitality-talent-camps/"
     },
     {
       "startDate": "2026-12-13",
