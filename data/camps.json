@@ -1,10 +1,10 @@
 {
   "source": "CAMPHUB",
   "sourceUrl": "https://www.camphub.in.th/",
-  "fetchedAt": "2026-12-02T09:30:35.676Z",
+  "fetchedAt": "2026-12-02T15:33:59.508Z",
   "sourcePages": 36,
   "foundLinks": 345,
-  "keptCamps": 113,
+  "keptCamps": 114,
   "note": "รวบรวมจากหน้า list สาธารณะของ CAMPHUB (หน้าแรก + หมวดหมู่) เฉพาะค่ายที่ยังเปิดรับสมัคร ข้อมูลเป็นของผู้จัดและ CAMPHUB ควรตรวจสอบกับต้นฉบับก่อนสมัคร",
   "camps": [
     {
@@ -1188,6 +1188,35 @@
         "science"
       ],
       "sourceUrl": "https://www.camphub.in.th/mad-scientist-science-camp-asok-2026/"
+    },
+    {
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-19",
+      "deadline": "2026-12-10",
+      "level": "ม.ปลาย ปีการศึกษา 2569 · มหาวิทยาลัย",
+      "levels": [
+        "ม.ปลาย",
+        "มหาวิทยาลัย"
+      ],
+      "location": "กาญจนบุรี",
+      "province": "กาญจนบุรี",
+      "fee": "399 บาท จ่ายหลังประกาศรายชื่อผู้มีสิทธิ์เข้าร่วม · โอนเมื่อยืนยัน สิทธิ์",
+      "price": 399,
+      "seats": "10 คน",
+      "organizer": "เพจลองดี",
+      "registration": "",
+      "dateText": "18 – 19 ธันวาคม 2569 ค้างคืน",
+      "certificate": true,
+      "overnight": true,
+      "online": false,
+      "id": "longd-staff-tak-bat-kanchanaburi",
+      "title": "ลองดี อาสาเป็นStaff ตักบาตรกาญจนบุรี",
+      "type": "อาสา/อนุรักษ์",
+      "field": "ทั่วไป",
+      "slugs": [
+        "volunteer"
+      ],
+      "sourceUrl": "https://www.camphub.in.th/longd-staff-tak-bat-kanchanaburi/"
     },
     {
       "startDate": "2026-12-19",
