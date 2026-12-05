@@ -56,18 +56,25 @@ async function userIdForDiscord(discordId) {
   return rows?.[0]?.id ?? null;
 }
 
-// คืนค่าเป็น { [discordId]: { mode, field, advance } }
+// อ่านการตั้งค่า ถ้ายังไม่ได้รัน migration ของ LINE (ไม่มีคอลัมน์ discord_enabled / line_enabled)
+// จะอ่านแบบเดิมแทน บอทจะได้ไม่หยุดส่ง Discord
+async function loadSettingsRows(filter) {
+  const base = "notification_settings?select=user_id,mode,field,advance";
+  try {
+    return await restAll(`${base},discord_enabled,line_enabled${filter}`, "user_id");
+  } catch (error) {
+    if (!/discord_enabled|line_enabled/.test(error.message)) throw error;
+    return restAll(`${base}${filter}`, "user_id");
+  }
+}
+
+// คืนค่าเป็น { [discordId]: { mode, field, advance, discordEnabled } }
 export async function loadDbUsers(discordId) {
   if (!hasDb()) return {};
 
   const profiles = await loadProfiles(discordId);
   if (discordId && profiles.length === 0) return {};
-  const settings = await restAll(
-    `notification_settings?select=user_id,mode,field,advance${
-      discordId ? `&${userFilter(profiles)}` : ""
-    }`,
-    "user_id",
-  );
+  const settings = await loadSettingsRows(discordId ? `&${userFilter(profiles)}` : "");
 
   const discordById = new Map((profiles ?? []).map((row) => [row.id, row.discord_id]));
   const users = {};
@@ -79,6 +86,7 @@ export async function loadDbUsers(discordId) {
       mode: row.mode,
       field: row.field,
       advance: row.advance,
+      discordEnabled: row.discord_enabled !== false,
       source: "db",
     };
   }
@@ -137,4 +145,61 @@ export async function deleteDbUser(discordId) {
 
   await rest(`notification_settings?user_id=eq.${userId}`, { method: "DELETE" });
   return true;
+}
+
+// ผู้ใช้ที่เชื่อม LINE ไว้ พร้อมการตั้งค่าและค่ายที่มาร์ก
+// คืนค่าเป็น [{ userId, lineUserId, isFriend, mode, field, advance, bookmarks }]
+export async function loadDbLineUsers() {
+  if (!hasDb()) return [];
+
+  let links;
+  try {
+    links = await restAll("line_links?select=user_id,line_user_id,is_friend", "user_id");
+  } catch (error) {
+    // ยังไม่ได้รัน migration ของ LINE
+    if (/line_links/.test(error.message)) return [];
+    throw error;
+  }
+  if (links.length === 0) return [];
+
+  const filter = `&user_id=in.(${links.map((row) => row.user_id).join(",")})`;
+  const [settings, bookmarks] = await Promise.all([
+    loadSettingsRows(filter),
+    restAll(`bookmarks?select=user_id,camp_id${filter}`, "user_id,camp_id"),
+  ]);
+  const settingsById = new Map(settings.map((row) => [row.user_id, row]));
+  const bookmarksById = new Map();
+  for (const row of bookmarks) {
+    if (!bookmarksById.has(row.user_id)) bookmarksById.set(row.user_id, []);
+    bookmarksById.get(row.user_id).push(row.camp_id);
+  }
+
+  const out = [];
+  for (const link of links) {
+    const config = settingsById.get(link.user_id);
+    const campIds = bookmarksById.get(link.user_id) ?? [];
+    // ไม่ได้ตั้งค่าและไม่ได้มาร์กค่ายไว้ = ยังไม่ได้ขอให้แจ้งอะไร
+    if (!config && campIds.length === 0) continue;
+    if (config?.line_enabled === false) continue;
+    out.push({
+      userId: link.user_id,
+      lineUserId: link.line_user_id,
+      isFriend: link.is_friend,
+      // มีแค่ค่ายที่มาร์ก ไม่ได้ตั้งโหมด: ใช้ค่าเริ่มต้นเดียวกับ Discord
+      mode: config?.mode ?? "new",
+      field: config?.field ?? "ทั้งหมด",
+      advance: config?.advance ?? 3,
+      bookmarks: campIds,
+    });
+  }
+  return out;
+}
+
+export async function setDbLineFriend(userId, isFriend) {
+  if (!hasDb()) return;
+  await rest(`line_links?user_id=eq.${userId}`, {
+    method: "PATCH",
+    headers: { Prefer: "return=minimal" },
+    body: JSON.stringify({ is_friend: isFriend }),
+  });
 }

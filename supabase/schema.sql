@@ -99,3 +99,5 @@ alter table public.notification_settings
   drop constraint if exists notification_settings_field_len;
 alter table public.notification_settings
   add constraint notification_settings_field_len check (char_length(field) <= 100);
+
+-- 7) แจ้งเตือนผ่าน LINE: ดู supabase/migrations/20261205_line_alerts.sql

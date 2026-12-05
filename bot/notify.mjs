@@ -98,12 +98,12 @@ const thaiDate = new Intl.DateTimeFormat("th-TH", {
   timeZone: "Asia/Bangkok",
 });
 
-function formatDay(iso) {
+export function formatDay(iso) {
   const [year, month, day] = iso.split("-").map(Number);
   return thaiDate.format(new Date(Date.UTC(year, month - 1, day, 12)));
 }
 
-function campDates(camp) {
+export function campDates(camp) {
   if (!camp.startDate || !camp.endDate) return "ยังไม่ระบุวันจัด";
   return camp.startDate === camp.endDate
     ? formatDay(camp.startDate)
@@ -158,13 +158,13 @@ export const EMBED_COLOR = 0x27935d;
 // ถ้าตั้ง SITE_URL (เช่น https://campalert.vercel.app) จะมีปุ่ม "เปิดบนเว็บ" ใต้ข้อความ
 const SITE_URL = process.env.SITE_URL;
 
-function cut(text, max) {
+export function cut(text, max) {
   const value = String(text ?? "");
   return value.length > max ? `${value.slice(0, max - 1)}…` : value;
 }
 
 // Discord ไม่ยอมส่งข้อความทั้งก้อนถ้า URL ของปุ่มไม่ถูกต้อง เลยกรองไว้ก่อน
-function validUrl(url) {
+export function validUrl(url) {
   try {
     const parsed = new URL(url);
     return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : null;

@@ -15,7 +15,15 @@ import {
   siteButton,
   todayISO,
 } from "./notify.mjs";
-import { deleteDbUser, loadDbBookmarks, loadDbUsers, saveDbUser } from "./db.mjs";
+import {
+  deleteDbUser,
+  loadDbBookmarks,
+  loadDbLineUsers,
+  loadDbUsers,
+  saveDbUser,
+  setDbLineFriend,
+} from "./db.mjs";
+import { LineQuotaError, flexMessages, hasLine, lineFriendStatus, pushCamps } from "./line.mjs";
 import {
   getUserSettings,
   loadSettings,
@@ -123,6 +131,8 @@ async function runNotifications() {
   const today = todayISO();
 
   for (const [userId, user] of Object.entries(users)) {
+    // ปิดช่องทาง Discord ไว้ในหน้าตั้งค่าบนเว็บ
+    if (user.discordEnabled === false) continue;
     const pending = pendingFor(user, camps, newbieIds, today);
     if (pending.length === 0) continue;
 
@@ -142,6 +152,49 @@ async function runNotifications() {
     // เก็บสถานะ "แจ้งไปแล้ว" ไว้ในเครื่อง ส่วนค่าตั้งอ่านจากฐานข้อมูลทุกครั้ง
     settings.users[userId] = { ...(settings.users[userId] ?? {}), sent: user.sent };
     await saveSettings(settings);
+  }
+
+  await runLineNotifications(camps, newbieIds, today, settings).catch((error) =>
+    console.log("ส่ง LINE รอบนี้ไม่สำเร็จ:", error.message),
+  );
+}
+
+// LINE: เงื่อนไขเดียวกับ Discord แต่รวมทุกค่ายของคนหนึ่งเป็นข้อความเดียว (ประหยัดโควต้า)
+// สถานะ "แจ้งไปแล้ว" เก็บแยกจาก Discord ที่ settings.line[user id ของเว็บ]
+async function runLineNotifications(camps, newbieIds, today, settings) {
+  if (!hasLine()) return;
+  const lineUsers = await loadDbLineUsers();
+  settings.line ??= {};
+
+  for (const user of lineUsers) {
+    const state = settings.line[user.userId] ?? {};
+    const pending = pendingFor({ ...user, sent: state.sent }, camps, newbieIds, today);
+    if (pending.length === 0) continue;
+
+    // ยังไม่เป็นเพื่อนกับ OA = ส่งไม่ถึง เช็คก่อนจะได้ไม่เปลืองโควต้า และอัปเดตสถานะให้หน้าเว็บ
+    const friend = await lineFriendStatus(user.lineUserId).catch(() => null);
+    if (friend !== null && friend !== user.isFriend) {
+      await setDbLineFriend(user.userId, friend).catch(() => {});
+    }
+    if (friend === false) {
+      console.log(`ข้าม LINE ${user.userId}: ยังไม่ได้เพิ่ม CampAlert เป็นเพื่อน`);
+      continue;
+    }
+
+    try {
+      await pushCamps(user.lineUserId, pending);
+    } catch (error) {
+      console.log(`ส่ง LINE ให้ ${user.userId} ไม่ได้: ${error.message}`);
+      if (error instanceof LineQuotaError) return;
+      continue;
+    }
+
+    const now = new Date().toISOString();
+    const sent = { ...(state.sent ?? {}) };
+    for (const item of pending) sent[item.key] = now;
+    settings.line[user.userId] = { sent: pruneSent(sent, camps) };
+    await saveSettings(settings);
+    console.log(`แจ้ง LINE ${user.userId}: ${pending.length} ค่าย`);
   }
 }
 
@@ -301,6 +354,12 @@ async function main() {
     console.log(messageBody(camps[camps.length - 1], "new", 0));
     console.log("\n--- payload ที่ส่งจริง (embed + ปุ่ม) ---");
     console.log(JSON.stringify(messagePayload(camps[camps.length - 1], "new", 0), null, 2));
+    console.log("\n--- ข้อความ LINE (Flex Message) ---");
+    const lineSample = [
+      { camp: camps[camps.length - 1], reason: "new", advance: 0 },
+      ...deadlineCamps(camps, 7, today).slice(0, 2).map((camp) => ({ camp, reason: "deadline", advance: 7 })),
+    ];
+    console.log(JSON.stringify(flexMessages(lineSample), null, 2));
     return;
   }
 
