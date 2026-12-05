@@ -60,7 +60,7 @@ const STEPS: Step[] = [
   {
     id: "intro",
     title: "เว็บนี้คืออะไร",
-    body: "ค่ายไหนดี รวมค่ายที่ยังเปิดรับสมัครจาก CAMPHUB ไว้ที่เดียว แต่ละค่ายมีลิงก์กลับไปหน้าต้นฉบับให้กดสมัครเอง\n\nเว็บมีสามระบบหลัก ตัวกรองแบบเดียวกับหน้า search ของ CAMPHUB ที่เราเพิ่มผู้จัดเข้ามาว่าเป็นมหาวิทยาลัยหรือมูลนิธิ, ปฏิทินที่โชว์วันจัดจริงและเตือนวันที่ค่ายชนกัน, กับการแจ้งเตือนผ่าน Discord\n\nเดี๋ยวพาไล่กดทีละอัน ปุ่มที่ให้กดจะมีวงสีเขียว ๆ ส่วนอื่นล็อกไว้ก่อน ถ้ายังไม่สะดวกกด ✕ ปิดไว้ก่อนได้ กลับมาทำต่อทีหลังได้ตลอด",
+    body: "ค่ายไหนดี รวมค่ายที่ยังเปิดรับสมัครจาก CAMPHUB ไว้ที่เดียว แต่ละค่ายมีลิงก์กลับไปหน้าต้นฉบับให้กดสมัครเอง\n\nเว็บมีสามระบบหลัก ตัวกรองแบบเดียวกับหน้า search ของ CAMPHUB ที่เราเพิ่มผู้จัดเข้ามาว่าเป็นมหาวิทยาลัยหรือมูลนิธิ, ปฏิทินที่โชว์วันจัดจริงและเตือนวันที่ค่ายชนกัน, กับการแจ้งเตือนผ่าน Discord\n\nเดี๋ยวพาไล่กดทีละอัน ปุ่มที่ให้กดจะมีวงสีเขียว ๆ ส่วนอื่นล็อกไว้ก่อน ขั้นไหนไม่อยากลองกด ไปขั้นถัดไป ได้เลย หรือจะกด จบการแนะนำ ก็ได้ ถ้ายังไม่สะดวกกด ✕ พักไว้ก่อน กลับมาทำต่อทีหลังได้ตลอด",
     manualLabel: "เริ่มเลย",
   },
   {
@@ -127,6 +127,8 @@ const STEPS: Step[] = [
     manualLabel: "จบการแนะนำ",
   },
 ];
+
+const CLASH_INDEX = STEPS.findIndex((item) => item.id === "clash");
 
 type Saved = { step: number; done: boolean; closed: boolean };
 
@@ -304,27 +306,52 @@ export default function Tutorial({
     writeSaved({ step: nextStep, done, closed });
   }, []);
 
+  // คืนค่ายตัวอย่างที่ผู้ใช้มาร์กระหว่างทัวร์
+  const clearDemo = useCallback(() => {
+    const demo = [...demoIdsRef.current];
+    demoIdsRef.current.clear();
+    if (demo.length > 0) onRemoveBookmarks(demo);
+  }, [onRemoveBookmarks]);
+
+  // ใช้ทั้งตอนทำขั้นนี้สำเร็จและตอนกดข้ามขั้น
   const advance = useCallback(() => {
     setClickedStep(null);
 
-    // ออกจากขั้นวันชนกันแล้วคืนค่ายตัวอย่างให้ผู้ใช้
-    if (STEPS[step]?.id === "clash") {
-      const demo = [...demoIdsRef.current];
-      demoIdsRef.current.clear();
-      if (demo.length > 0) onRemoveBookmarks(demo);
+    let next = step + 1;
+
+    // ขั้นวันชนกันต้องมีค่ายตัวอย่างมาร์กครบสองใบ ถ้าข้ามขั้นมาร์กมาก็ข้ามขั้นนี้ไปด้วย
+    if (STEPS[next]?.id === "clash") {
+      const bothSaved = Boolean(
+        sample &&
+          bookmarkedIds.includes(sample.first.id) &&
+          bookmarkedIds.includes(sample.second.id),
+      );
+      if (!bothSaved) next += 1;
     }
 
-    if (step >= STEPS.length - 1) {
+    // เลยขั้นวันชนกันไปแล้ว คืนค่ายตัวอย่างให้ผู้ใช้
+    if (next > CLASH_INDEX) clearDemo();
+
+    if (next >= STEPS.length) {
       setFinished(true);
       setStep(STEPS.length);
       save(STEPS.length, true, false);
       return;
     }
 
-    const next = step + 1;
     setStep(next);
     save(next, false, false);
-  }, [step, save, onRemoveBookmarks]);
+  }, [step, sample, bookmarkedIds, save, clearDemo]);
+
+  // ข้ามทั้งหมด: ถือว่าจบทัวร์ ไม่เด้งถามอีก แต่ยังเปิดดูใหม่ได้จากปุ่มมุมขวาล่าง
+  const skipAll = useCallback(() => {
+    clearDemo();
+    setClickedStep(null);
+    setFinished(true);
+    setStep(STEPS.length);
+    setOpen(false);
+    save(STEPS.length, true, true);
+  }, [save, clearDemo]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -332,16 +359,14 @@ export default function Tutorial({
   }, [save, step, finished]);
 
   const restart = useCallback(() => {
-    const demo = [...demoIdsRef.current];
-    demoIdsRef.current.clear();
-    if (demo.length > 0) onRemoveBookmarks(demo);
+    clearDemo();
     preparedRef.current = null;
     setStep(0);
     setFinished(false);
     setClickedStep(null);
     setOpen(true);
     save(0, false, false);
-  }, [save, onRemoveBookmarks]);
+  }, [save, clearDemo]);
 
   // เริ่มดูคำแนะนำ (ทั้งจากปุ่มถามครั้งแรกและปุ่มมุมขวาล่าง)
   const startTutorial = useCallback(() => {
@@ -373,6 +398,8 @@ export default function Tutorial({
       onSetShowFilters(true);
     }
     if (id === "bookmark") {
+      // เผื่อข้ามขั้นดูผลลัพธ์มา แผงตัวกรองยังกางอยู่
+      onSetShowFilters(false);
       onResetFilters();
       onSetView("list");
     }
@@ -652,14 +679,26 @@ export default function Tutorial({
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={close}
-              aria-label="ปิดการแนะนำ"
-              className="rounded-full p-1 text-zinc-400 dark:text-zinc-400 transition hover:bg-zinc-100 dark:hover:bg-night-raised hover:text-zinc-700 dark:hover:text-zinc-200"
-            >
-              ✕
-            </button>
+            <div className="flex shrink-0 items-center gap-1">
+              {!finished && step < STEPS.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={skipAll}
+                  className="rounded-full px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 transition hover:bg-emerald-100 dark:hover:bg-emerald-900/50"
+                >
+                  จบการแนะนำ
+                </button>
+              ) : null}
+              <button
+                type="button"
+                onClick={close}
+                aria-label="พักการแนะนำไว้ก่อน"
+                title="พักไว้ก่อน กลับมาทำต่อได้"
+                className="rounded-full p-1 text-zinc-400 dark:text-zinc-400 transition hover:bg-zinc-100 dark:hover:bg-night-raised hover:text-zinc-700 dark:hover:text-zinc-200"
+              >
+                ✕
+              </button>
+            </div>
           </div>
 
           <div className="mt-3 flex gap-1.5">
@@ -732,9 +771,16 @@ export default function Tutorial({
             ) : (
               <div className="flex items-center gap-2">
                 <span className="size-1.5 shrink-0 animate-hint rounded-full bg-emerald-500" />
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="min-w-0 flex-1 text-xs text-zinc-500 dark:text-zinc-400">
                   กดปุ่มที่วงสีเขียวไว้ แล้วติ๊กถูกจะขึ้นเอง
                 </p>
+                <button
+                  type="button"
+                  onClick={advance}
+                  className="shrink-0 rounded-full border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-night-card px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 active:scale-[0.98]"
+                >
+                  ไปขั้นถัดไป ›
+                </button>
               </div>
             )}
           </div>
