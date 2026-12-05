@@ -4,11 +4,15 @@ import {
   bookmarkCamps,
   daysUntil,
   deadlineCamps,
+  infoEmbed,
+  linkRow,
   loadCamps,
   matchesField,
   messageBody,
+  messagePayload,
   newCamps,
   notificationKey,
+  siteButton,
   todayISO,
 } from "./notify.mjs";
 import { deleteDbUser, loadDbBookmarks, loadDbUsers, saveDbUser } from "./db.mjs";
@@ -28,17 +32,20 @@ const DRY_RUN = process.argv.includes("--dry-run");
 
 const modeLabel = { new: "ค่ายใหม่", deadline: "ใกล้ปิดรับสมัคร", both: "ค่ายใหม่ + ใกล้ปิดรับสมัคร" };
 
-function summary(settings) {
+function summaryLines(settings) {
   const lines = [
-    `โหมด: ${modeLabel[settings.mode] ?? settings.mode}`,
-    `สายที่สนใจ: ${settings.field ?? "ทั้งหมด"}`,
-    `แจ้งล่วงหน้า: ${settings.advance ?? 3} วัน ก่อนปิดรับ`,
+    `🔔 โหมด: ${modeLabel[settings.mode] ?? settings.mode}`,
+    `🏷️ สายที่สนใจ: ${settings.field ?? "ทั้งหมด"}`,
+    `⏰ แจ้งล่วงหน้า: ${settings.advance ?? 3} วัน ก่อนปิดรับ`,
   ];
   if (settings.bookmarks?.length) {
-    lines.push(`ค่ายที่มาร์กไว้: ${settings.bookmarks.length} ค่าย (จะเตือนก่อนถึงวันจัดด้วย)`);
+    lines.push(`⭐ ค่ายที่มาร์กไว้: ${settings.bookmarks.length} ค่าย (จะเตือนก่อนถึงวันจัดด้วย)`);
   }
-  return lines.join("\n");
+  return lines;
 }
+
+// ปุ่ม "ตั้งค่าบนเว็บ" ใต้ข้อความตอบคำสั่ง (มีเฉพาะเมื่อตั้ง SITE_URL)
+const siteRow = () => linkRow([siteButton("ตั้งค่าบนเว็บ")]);
 
 async function refreshData() {
   if (REFRESH_HOURS <= 0) return;
@@ -120,10 +127,10 @@ async function runNotifications() {
     if (pending.length === 0) continue;
 
     for (const item of pending) {
-      const text = messageBody(item.camp, item.reason, item.advance);
+      const payload = messagePayload(item.camp, item.reason, item.advance);
       try {
         const discordUser = await client.users.fetch(userId);
-        await discordUser.send({ content: text });
+        await discordUser.send(payload);
         user.sent = { ...(user.sent ?? {}), [item.key]: new Date().toISOString() };
         console.log(`แจ้ง ${userId}: ${item.camp.title} (${item.reason})`);
       } catch (error) {
@@ -206,20 +213,37 @@ async function handleCommand(interaction) {
           sent: settings.users[interaction.user.id]?.sent ?? {},
         });
 
-    let dmNote = "\n\nส่งข้อความทดสอบไปใน DM แล้ว";
+    let dmNote = "📨 ส่งตัวอย่างการแจ้งเตือนไปใน DM แล้ว";
     try {
-      await interaction.user.send({
-        content: `ตั้งค่าการแจ้งเตือน CampAlert แล้ว ✅\n${summary(user)}\n\nข้อความนี้คือตัวอย่าง ว่ารูปแบบการแจ้งเตือนหน้าตาเป็นแบบไหน`,
-      });
+      // ตัวอย่างจากค่ายจริงที่ตรงกับสายที่เลือก ให้เห็นว่าการแจ้งเตือนหน้าตาแบบไหน
+      const camps = await loadCamps().catch(() => []);
+      const sample =
+        camps.find((camp) => camp.deadline && matchesField(camp, field)) ?? camps[0];
+      const embeds = [
+        infoEmbed("✅ ตั้งค่าการแจ้งเตือน CampAlert แล้ว", [
+          ...summaryLines(user),
+          "",
+          sample ? "👇 การแจ้งเตือนจะหน้าตาแบบนี้" : "บอทจะส่งการแจ้งเตือนมาใน DM นี้",
+        ]),
+      ];
+      const sampleReason = mode === "deadline" ? "deadline" : "new";
+      const sampleMessage = sample ? messagePayload(sample, sampleReason, advance) : null;
+      if (sampleMessage) embeds.push(...sampleMessage.embeds);
+      await interaction.user.send({ embeds, components: sampleMessage?.components ?? [] });
     } catch {
       dmNote =
-        "\n\n⚠️ ส่ง DM ไม่ได้ ลองเปิด Privacy Settings → Direct Messages ของเซิร์ฟเวอร์นี้ให้อนุญาต";
+        "⚠️ ส่ง DM ไม่ได้ ลองเปิด Privacy Settings → Direct Messages ของเซิร์ฟเวอร์นี้ให้อนุญาต";
     }
 
     await interaction.reply({
-      content: `ตั้งค่าแล้ว ✅\n${summary(user)}${dmNote}${
-        savedToDb ? "\n\n(บันทึกในบัญชีเว็บแล้ว ดูได้ที่หน้า ตั้งค่าการแจ้งเตือน)" : ""
-      }`,
+      embeds: [
+        infoEmbed(
+          "✅ ตั้งค่าแล้ว",
+          [...summaryLines(user), "", dmNote],
+          savedToDb ? "บันทึกในบัญชีเว็บแล้ว ดูได้ที่หน้า ตั้งค่าการแจ้งเตือน" : undefined,
+        ),
+      ],
+      components: siteRow(),
       flags: MessageFlags.Ephemeral,
     });
     return;
@@ -232,9 +256,12 @@ async function handleCommand(interaction) {
     const base = dbUsers[interaction.user.id] ?? getUserSettings(settings, interaction.user.id);
     const user = base ? { ...base, bookmarks } : null;
     await interaction.reply({
-      content: user
-        ? `การตั้งค่าของคุณ\n${summary(user)}`
-        : "ยังไม่ได้ตั้งค่า พิมพ์ /notify เพื่อเลือกว่าจะให้แจ้งเรื่องอะไร",
+      embeds: [
+        user
+          ? infoEmbed("⚙️ การตั้งค่าของคุณ", summaryLines(user), "เปลี่ยนได้ด้วย /notify")
+          : infoEmbed("⚙️ ยังไม่ได้ตั้งค่า", ["พิมพ์ /notify เพื่อเลือกว่าจะให้แจ้งเรื่องอะไร"]),
+      ],
+      components: siteRow(),
       flags: MessageFlags.Ephemeral,
     });
     return;
@@ -245,9 +272,13 @@ async function handleCommand(interaction) {
     const savedToDb = await deleteDbUser(interaction.user.id).catch(() => false);
     await removeUser(settings, interaction.user.id);
     await interaction.reply({
-      content: `ปิดการแจ้งเตือนทั้งหมดแล้ว พิมพ์ /notify เมื่ออยากเปิดอีกครั้ง${
-        savedToDb ? "\n\n(ลบการตั้งค่าที่ผูกกับบัญชีเว็บแล้ว)" : ""
-      }`,
+      embeds: [
+        infoEmbed(
+          "🔕 ปิดการแจ้งเตือนทั้งหมดแล้ว",
+          ["พิมพ์ /notify เมื่ออยากเปิดอีกครั้ง"],
+          savedToDb ? "ลบการตั้งค่าที่ผูกกับบัญชีเว็บแล้ว" : undefined,
+        ),
+      ],
       flags: MessageFlags.Ephemeral,
     });
   }
@@ -266,6 +297,8 @@ async function main() {
     }
     console.log("\n--- ตัวอย่างค่ายใหม่ ---");
     console.log(messageBody(camps[camps.length - 1], "new", 0));
+    console.log("\n--- payload ที่ส่งจริง (embed + ปุ่ม) ---");
+    console.log(JSON.stringify(messagePayload(camps[camps.length - 1], "new", 0), null, 2));
     return;
   }
 
