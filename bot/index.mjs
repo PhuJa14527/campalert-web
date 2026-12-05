@@ -226,8 +226,9 @@ async function handleCommand(interaction) {
   }
 
   if (interaction.commandName === "settings") {
-    const dbUsers = await loadDbUsers().catch(() => ({}));
-    const bookmarks = (await loadDbBookmarks().catch(() => ({})))[interaction.user.id] ?? [];
+    const dbUsers = await loadDbUsers(interaction.user.id).catch(() => ({}));
+    const bookmarks =
+      (await loadDbBookmarks(interaction.user.id).catch(() => ({})))[interaction.user.id] ?? [];
     const base = dbUsers[interaction.user.id] ?? getUserSettings(settings, interaction.user.id);
     const user = base ? { ...base, bookmarks } : null;
     await interaction.reply({
