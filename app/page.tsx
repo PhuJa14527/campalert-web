@@ -1,3 +1,4 @@
+import Link from "next/link";
 import CampExplorer from "@/app/camp-explorer";
 import SiteHeader, { CampMark } from "@/app/site-header";
 import { BotInvitePopup } from "@/app/settings/bot-invite";
@@ -119,6 +120,14 @@ export default function Home() {
                 CAMPHUB
               </a>{" "}
               · มีค่ายที่ยังไม่เปิดรับจะขึ้นเองในรอบถัดไป
+            </p>
+            <p className="mt-1">
+              <Link
+                className="font-medium text-white underline underline-offset-2 hover:text-emerald-200"
+                href="/privacy"
+              >
+                นโยบายความเป็นส่วนตัว
+              </Link>
             </p>
           </div>
         </div>

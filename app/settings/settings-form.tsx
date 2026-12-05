@@ -371,7 +371,10 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
           <>
             <p className="mt-1">
               กดเชื่อมแล้วยืนยันในหน้า LINE ระบบจะชวนเพิ่มบัญชี CampAlert เป็นเพื่อนด้วย
-              เพิ่มเพื่อนไว้ถึงจะได้รับข้อความ เราได้แค่ชื่อกับรหัสผู้ใช้ LINE ไม่เห็นแชตหรือรายชื่อเพื่อน
+              เพิ่มเพื่อนไว้ถึงจะได้รับข้อความ เราได้แค่ชื่อกับรหัสผู้ใช้ LINE ไม่เห็นแชตหรือรายชื่อเพื่อน{" "}
+              <Link href="/privacy" className="text-emerald-700 dark:text-emerald-300 underline underline-offset-2">
+                อ่านนโยบายความเป็นส่วนตัว
+              </Link>
             </p>
             <button
               type="button"
