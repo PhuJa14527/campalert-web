@@ -191,6 +191,9 @@ async function startScheduler() {
 }
 
 async function handleCommand(interaction) {
+  // Discord ให้เวลาตอบแค่ 3 วินาที แต่คำสั่งต้องอ่าน Supabase / ไฟล์ค่ายก่อน
+  // เลยรับคำสั่งไว้ก่อน (ขึ้น "กำลังคิด...") แล้วค่อยส่งผลตามด้วย editReply
+  await interaction.deferReply({ flags: MessageFlags.Ephemeral });
   const settings = await loadSettings();
 
   if (interaction.commandName === "notify") {
@@ -235,7 +238,7 @@ async function handleCommand(interaction) {
         "⚠️ ส่ง DM ไม่ได้ ลองเปิด Privacy Settings → Direct Messages ของเซิร์ฟเวอร์นี้ให้อนุญาต";
     }
 
-    await interaction.reply({
+    await interaction.editReply({
       embeds: [
         infoEmbed(
           "✅ ตั้งค่าแล้ว",
@@ -244,25 +247,25 @@ async function handleCommand(interaction) {
         ),
       ],
       components: siteRow(),
-      flags: MessageFlags.Ephemeral,
     });
     return;
   }
 
   if (interaction.commandName === "settings") {
-    const dbUsers = await loadDbUsers(interaction.user.id).catch(() => ({}));
-    const bookmarks =
-      (await loadDbBookmarks(interaction.user.id).catch(() => ({})))[interaction.user.id] ?? [];
+    const [dbUsers, dbBookmarks] = await Promise.all([
+      loadDbUsers(interaction.user.id).catch(() => ({})),
+      loadDbBookmarks(interaction.user.id).catch(() => ({})),
+    ]);
+    const bookmarks = dbBookmarks[interaction.user.id] ?? [];
     const base = dbUsers[interaction.user.id] ?? getUserSettings(settings, interaction.user.id);
     const user = base ? { ...base, bookmarks } : null;
-    await interaction.reply({
+    await interaction.editReply({
       embeds: [
         user
           ? infoEmbed("⚙️ การตั้งค่าของคุณ", summaryLines(user), "เปลี่ยนได้ด้วย /notify")
           : infoEmbed("⚙️ ยังไม่ได้ตั้งค่า", ["พิมพ์ /notify เพื่อเลือกว่าจะให้แจ้งเรื่องอะไร"]),
       ],
       components: siteRow(),
-      flags: MessageFlags.Ephemeral,
     });
     return;
   }
@@ -271,7 +274,7 @@ async function handleCommand(interaction) {
     // ลบค่าที่ตั้งบนเว็บด้วย จะได้ไม่มี DM ตามมาอีก
     const savedToDb = await deleteDbUser(interaction.user.id).catch(() => false);
     await removeUser(settings, interaction.user.id);
-    await interaction.reply({
+    await interaction.editReply({
       embeds: [
         infoEmbed(
           "🔕 ปิดการแจ้งเตือนทั้งหมดแล้ว",
@@ -279,7 +282,6 @@ async function handleCommand(interaction) {
           savedToDb ? "ลบการตั้งค่าที่ผูกกับบัญชีเว็บแล้ว" : undefined,
         ),
       ],
-      flags: MessageFlags.Ephemeral,
     });
   }
 }
@@ -320,11 +322,12 @@ async function main() {
     if (!interaction.isChatInputCommand()) return;
     handleCommand(interaction).catch((error) => {
       console.log("จัดการคำสั่งไม่สำเร็จ:", error.message);
-      if (interaction.isRepliable() && !interaction.replied) {
-        interaction
-          .reply({ content: "เกิดข้อผิดพลาด ลองอีกครั้ง", flags: MessageFlags.Ephemeral })
-          .catch(() => {});
-      }
+      if (!interaction.isRepliable()) return;
+      const reply = { content: "เกิดข้อผิดพลาด ลองอีกครั้ง" };
+      const send = interaction.deferred || interaction.replied
+        ? interaction.editReply(reply)
+        : interaction.reply({ ...reply, flags: MessageFlags.Ephemeral });
+      send.catch(() => {});
     });
   });
 
