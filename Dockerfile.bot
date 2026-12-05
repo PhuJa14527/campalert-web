@@ -1,0 +1,26 @@
+# อิมเมจสำหรับรันบอท Discord บน host (เช่น Railway) ไม่ได้ใช้ build เว็บ
+# เว็บยัง deploy บน Vercel เหมือนเดิม
+
+FROM node:22-slim
+
+WORKDIR /app
+ENV NODE_ENV=production
+
+# ติดตั้งเฉพาะ dependencies ที่ใช้ตอนรัน (ใช้ lockfile เดียวกับเว็บ เวอร์ชันจะตรงกัน)
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
+
+# โค้ดบอท + ไฟล์ข้อมูลค่ายสำรอง (ใช้เมื่อดึง CAMPS_URL ไม่ได้)
+COPY bot/ ./bot/
+COPY data/ ./data/
+
+# ค่าเริ่มต้นสำหรับ host:
+# - REFRESH_HOURS=0 เพราะ CAMPHUB บล็อก IP ดาต้าเซ็นเตอร์ ให้คอมเครื่องหลักดึงแล้ว push แทน
+# - อ่านข้อมูลค่ายล่าสุดจาก GitHub ทุกรอบ
+# - เก็บสถานะบอทใน /data (ผูก volume ไว้ที่ path นี้)
+ENV REFRESH_HOURS=0 \
+    CAMPS_URL=https://raw.githubusercontent.com/PhuJa14527/campalert-web/master/data/camps.json \
+    BOT_DATA_DIR=/data
+
+# รันเป็น root เพราะ volume ของ Railway mount เป็นของ root ถ้าใช้ user อื่นจะเขียนไฟล์ไม่ได้
+CMD ["node", "bot/index.mjs"]

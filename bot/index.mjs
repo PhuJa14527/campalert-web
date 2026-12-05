@@ -270,7 +270,7 @@ async function main() {
 
   if (!token) {
     console.error(
-      "ยังไม่ได้ใส่ DISCORD_BOT_TOKEN ใน .env.local\nสร้างบอทที่ https://discord.com/developers/applications แล้วคัดลอก token มาใส่เอง",
+      "ยังไม่ได้ใส่ DISCORD_BOT_TOKEN (ในเครื่องใส่ใน .env.local ถ้ารันบน host ใส่ใน Variables ของ host)\nสร้างบอทที่ https://discord.com/developers/applications แล้วคัดลอก token มาใส่เอง",
     );
     process.exit(1);
   }
@@ -293,6 +293,14 @@ async function main() {
       }
     });
   });
+
+  // host จะส่ง SIGTERM ตอน deploy ใหม่หรือหยุดบอท ปิดการเชื่อมต่อ Discord ให้เรียบร้อยก่อนออก
+  for (const signal of ["SIGTERM", "SIGINT"]) {
+    process.once(signal, () => {
+      console.log(`ได้รับ ${signal} กำลังปิดบอท`);
+      client.destroy().finally(() => process.exit(0));
+    });
+  }
 
   await client.login(token);
 }
