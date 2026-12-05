@@ -80,6 +80,7 @@ Railway แผน Free ให้เครดิต $5 ต่อเดือน �
 | `NEXT_PUBLIC_SUPABASE_URL` | ควรใส่ | URL ของ Supabase (ค่าเดียวกับใน `.env.local`) ถ้าไม่ใส่บอทจะไม่เห็นการตั้งค่าและค่ายที่มาร์กบนเว็บ |
 | `SUPABASE_SERVICE_ROLE_KEY` | ควรใส่ | service_role key ของ Supabase (ค่าเดียวกับใน `.env.local`) |
 | `SITE_URL` | ไม่บังคับ | URL ของเว็บ CampAlert (เช่น `https://ชื่อเว็บ.vercel.app`) ถ้าใส่ ข้อความแจ้งเตือนจะมีปุ่ม 🌐 เปิดบนเว็บ เพิ่มจากปุ่ม 🔗 ดูบน CAMPHUB |
+| `LINE_CHANNEL_ACCESS_TOKEN` | ไม่บังคับ | Channel access token (long-lived) ของ Messaging API channel ใน LINE Developers Console ถ้าใส่ บอทจะส่งแจ้งเตือนเข้า LINE ให้คนที่เชื่อม LINE ในหน้าตั้งค่าบนเว็บด้วย |
 
 ค่าที่ตั้งไว้ให้แล้วใน `Dockerfile.bot` (ไม่ต้องใส่ เว้นแต่อยากเปลี่ยน):
 
@@ -110,3 +111,22 @@ docker run --rm --env-file .env.local -v campalert-bot-data:/data campalert-bot
 - ข้อมูลค่ายยังถูกดึงวันละครั้งด้วย Windows Task Scheduler ในคอมเครื่องหลัก (`scripts/daily-refresh.ps1`) เพราะ CAMPHUB บล็อก IP คลาวด์
   วันที่คอมปิด ข้อมูลจะไม่อัปเดต บอทบน Railway ยังทำงานและเตือนเรื่องวันปิดรับ/ค่ายที่มาร์กจากข้อมูลล่าสุดที่มี แต่จะไม่เห็นค่ายใหม่จนกว่าคอมจะ push รอบถัดไป
 - รันในคอม: บอทตั้ง `REFRESH_HOURS=0` ไว้ใน `.env.local` ไม่ดึง CAMPHUB ซ้ำ ให้ `git pull` เอาข้อมูลล่าสุดก่อนเปิดบอท
+
+## แจ้งเตือนทาง LINE
+
+บอทตัวเดียวกันส่งเข้า LINE ได้ด้วย ผ่าน LINE Official Account CampAlert (Messaging API แบบ push) ไม่ใช้ LINE Notify ที่ปิดบริการแล้ว
+
+- ผู้ใช้กด "เชื่อม LINE" ในหน้า `/settings` → ยืนยันใน LINE Login → ระบบชวนเพิ่ม OA เป็นเพื่อน → เว็บเก็บ LINE userId ในตาราง `line_links`
+- เงื่อนไขเดียวกับ Discord (โหมด สาย วันแจ้งล่วงหน้า ค่ายที่มาร์ก) เปิด/ปิดแต่ละช่องทางได้ในหน้าตั้งค่า
+- ทุกรอบ (30 นาที) รวมค่ายของแต่ละคนเป็นการ์ดเลื่อนข้างข้อความเดียว เพราะแพ็กเกจฟรีส่งได้ 300 ข้อความต่อเดือน (นับต่อคนต่อการส่ง)
+- ก่อนส่งเช็คว่าเป็นเพื่อนกับ OA อยู่ไหม ถ้าไม่เป็น (ยังไม่เพิ่มหรือบล็อก) จะข้ามไม่เปลืองโควต้า
+- สถานะ "แจ้งไปแล้ว" ของ LINE เก็บแยกจาก Discord ใน `settings.json` หัวข้อ `line`
+- ถ้าโควต้าเดือนนั้นหมด LINE ตอบ 429 บอทจะหยุดส่ง LINE รอบนั้นแล้วลองใหม่รอบถัดไป ค่ายที่ยังไม่ได้ส่งจะไม่ถูกจำว่าส่งแล้ว
+
+ตั้งค่า (ทำครั้งเดียว ห้ามวางคีย์ในแชต)
+
+1. LINE Official Account Manager: สร้าง OA → Settings → Messaging API → Enable (สร้าง Provider) และปิด Auto-response / Greeting
+2. LINE Developers Console (Provider เดียวกัน): ออก Channel access token (long-lived) ใส่ Railway เป็น `LINE_CHANNEL_ACCESS_TOKEN`
+3. สร้าง channel แบบ LINE Login (Web app) ใน Provider เดียวกัน → Callback URL `https://<เว็บ>/api/line/callback` → Linked LINE Official Account เลือก OA → Publish
+4. Vercel: `LINE_LOGIN_CHANNEL_ID`, `LINE_LOGIN_CHANNEL_SECRET`, `SUPABASE_SERVICE_ROLE_KEY` (และ `NEXT_PUBLIC_LINE_OA_ID` ถ้า OA ไม่ใช่ `@437igild`)
+5. Supabase: รัน `supabase/migrations/20261205_line_alerts.sql`
