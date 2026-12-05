@@ -103,17 +103,33 @@ function formatDay(iso) {
   return thaiDate.format(new Date(Date.UTC(year, month - 1, day, 12)));
 }
 
+function campDates(camp) {
+  if (!camp.startDate || !camp.endDate) return "ยังไม่ระบุวันจัด";
+  return camp.startDate === camp.endDate
+    ? formatDay(camp.startDate)
+    : `${formatDay(camp.startDate)} - ${formatDay(camp.endDate)}`;
+}
+
+// บรรทัดหัวข้อของแต่ละเหตุผลที่แจ้ง
+function reasonLine(camp, reason, advance) {
+  if (reason === "deadline") {
+    const day = camp.deadline ? ` (${formatDay(camp.deadline)})` : "";
+    return `⏰ **ปิดรับสมัครในอีก ${advance} วัน**${day}`;
+  }
+  if (reason === "bookmark") {
+    return advance <= 0
+      ? "⭐ **ค่ายที่คุณมาร์กไว้ เริ่มจัดวันนี้**"
+      : `⭐ **ค่ายที่คุณมาร์กไว้ เริ่มจัดอีก ${advance} วัน**`;
+  }
+  return "🆕 **ค่ายใหม่เพิ่งเปิดรับสมัคร**";
+}
+
+// ข้อความแบบตัวอักษรล้วน ใช้ตอน --dry-run
 export function messageBody(camp, reason, advance) {
-  const dates =
-    !camp.startDate || !camp.endDate
-      ? "ยังไม่ระบุวันจัด"
-      : camp.startDate === camp.endDate
-        ? formatDay(camp.startDate)
-        : `${formatDay(camp.startDate)} - ${formatDay(camp.endDate)}`;
   const lines = [
     `**${camp.title}**`,
     `${camp.type} · ${camp.field}`,
-    `จัด ${dates} · ${camp.location || "ไม่ระบุสถานที่"}`,
+    `จัด ${campDates(camp)} · ${camp.location || "ไม่ระบุสถานที่"}`,
     `ค่าใช้จ่าย ${camp.fee || "ไม่ระบุ"}`,
   ];
   if (camp.deadline) {
@@ -132,6 +148,83 @@ export function messageBody(camp, reason, advance) {
   }
   lines.push(`ข้อมูลจาก CAMPHUB: ${camp.sourceUrl}`);
   return lines.join("\n");
+}
+
+// ---------- ข้อความแบบ embed (กรอบมีแถบสีเขียว + ปุ่มลิงก์) ----------
+
+// สีเขียวเดียวกับธีมเว็บ (emerald-500)
+export const EMBED_COLOR = 0x27935d;
+
+// ถ้าตั้ง SITE_URL (เช่น https://campalert.vercel.app) จะมีปุ่ม "เปิดบนเว็บ" ใต้ข้อความ
+const SITE_URL = process.env.SITE_URL;
+
+function cut(text, max) {
+  const value = String(text ?? "");
+  return value.length > max ? `${value.slice(0, max - 1)}…` : value;
+}
+
+// Discord ไม่ยอมส่งข้อความทั้งก้อนถ้า URL ของปุ่มไม่ถูกต้อง เลยกรองไว้ก่อน
+function validUrl(url) {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function linkButton(label, emoji, url) {
+  const href = validUrl(url);
+  return href ? { type: 2, style: 5, label, emoji: { name: emoji }, url: href } : null;
+}
+
+// แถวปุ่มลิงก์ (ไม่ใส่ปุ่มที่ไม่มี URL) คืน [] ถ้าไม่มีปุ่มเลย
+export function linkRow(buttons) {
+  const list = buttons.filter(Boolean);
+  return list.length ? [{ type: 1, components: list }] : [];
+}
+
+export function siteButton(label = "เปิดบนเว็บ") {
+  return SITE_URL ? linkButton(label, "🌐", SITE_URL) : null;
+}
+
+export function campEmbed(camp, reason, advance) {
+  const lines = [
+    reasonLine(camp, reason, advance),
+    "",
+    `🏷️ ${camp.type} · ${camp.field}`,
+    `📅 ${campDates(camp)}`,
+    `📍 ${cut(camp.location || "ไม่ระบุสถานที่", 120)}`,
+    `💰 ${cut(camp.fee || "ไม่ระบุค่าใช้จ่าย", 80)}`,
+  ];
+  if (camp.deadline && reason !== "deadline") {
+    lines.push(`📝 ปิดรับสมัคร ${formatDay(camp.deadline)}`);
+  }
+  return {
+    color: EMBED_COLOR,
+    title: cut(`🏕️ ${camp.title}`, 256),
+    url: validUrl(camp.sourceUrl) ?? undefined,
+    description: lines.join("\n"),
+    footer: { text: "CampAlert · ข้อมูลจาก CAMPHUB ตรวจสอบกับผู้จัดก่อนสมัคร" },
+  };
+}
+
+// payload สำหรับ user.send() : embed 1 อัน + ปุ่ม เปิดบนเว็บ / ดูบน CAMPHUB
+export function messagePayload(camp, reason, advance) {
+  return {
+    embeds: [campEmbed(camp, reason, advance)],
+    components: linkRow([siteButton(), linkButton("ดูบน CAMPHUB", "🔗", camp.sourceUrl)]),
+  };
+}
+
+// embed สั้นๆ สำหรับตอบคำสั่ง
+export function infoEmbed(title, lines, footer) {
+  return {
+    color: EMBED_COLOR,
+    title: cut(title, 256),
+    description: lines.join("\n"),
+    ...(footer ? { footer: { text: footer } } : {}),
+  };
 }
 
 export function botDataDir() {

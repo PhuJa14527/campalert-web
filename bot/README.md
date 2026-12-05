@@ -79,6 +79,7 @@ Railway แผน Free ให้เครดิต $5 ต่อเดือน �
 | `DISCORD_BOT_TOKEN` | ต้องใส่ | token ของบอท (ค่าเดียวกับใน `.env.local`) |
 | `NEXT_PUBLIC_SUPABASE_URL` | ควรใส่ | URL ของ Supabase (ค่าเดียวกับใน `.env.local`) ถ้าไม่ใส่บอทจะไม่เห็นการตั้งค่าและค่ายที่มาร์กบนเว็บ |
 | `SUPABASE_SERVICE_ROLE_KEY` | ควรใส่ | service_role key ของ Supabase (ค่าเดียวกับใน `.env.local`) |
+| `SITE_URL` | ไม่บังคับ | URL ของเว็บ CampAlert (เช่น `https://ชื่อเว็บ.vercel.app`) ถ้าใส่ ข้อความแจ้งเตือนจะมีปุ่ม 🌐 เปิดบนเว็บ เพิ่มจากปุ่ม 🔗 ดูบน CAMPHUB |
 
 ค่าที่ตั้งไว้ให้แล้วใน `Dockerfile.bot` (ไม่ต้องใส่ เว้นแต่อยากเปลี่ยน):
 
