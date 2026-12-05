@@ -111,7 +111,7 @@ export default function DisplaySettings() {
         aria-expanded={open}
         aria-label="ปรับธีมและขนาดตัวอักษร"
         title="ปรับธีมและขนาดตัวอักษร"
-        className="flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-[#3b352d] dark:bg-[#1c1a17] dark:text-zinc-300 dark:hover:border-emerald-500 dark:hover:text-emerald-300"
+        className="flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 transition hover:border-emerald-400 hover:text-emerald-700 dark:border-night-line-strong dark:bg-night-card dark:text-zinc-300 dark:hover:border-emerald-500 dark:hover:text-emerald-300"
       >
         <span aria-hidden="true" className="text-base font-semibold leading-none">
           Aa
@@ -120,7 +120,7 @@ export default function DisplaySettings() {
       </button>
 
       {open ? (
-        <div className="animate-panel absolute left-4 right-4 top-full z-50 mt-2 w-auto rounded-2xl border border-[#e7ddcd] bg-white p-4 text-left shadow-[0_18px_45px_-15px_rgba(0,0,0,0.35)] sm:left-auto sm:right-0 sm:w-64 dark:border-[#332e27] dark:bg-[#1c1a17]">
+        <div className="animate-panel absolute left-4 right-4 top-full z-50 mt-2 w-auto rounded-2xl border border-line bg-white p-4 text-left shadow-[0_18px_45px_-15px_rgba(11,40,24,0.28)] sm:left-auto sm:right-0 sm:w-64 dark:border-night-line dark:bg-night-card">
           <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">การแสดงผล</p>
 
           <p className="mt-3 text-xs font-medium text-zinc-500 dark:text-zinc-400">ธีม</p>
@@ -135,7 +135,7 @@ export default function DisplaySettings() {
                 className={`rounded-xl border px-2 py-2 text-xs font-medium transition ${
                   theme === item.id
                     ? "border-emerald-600 bg-emerald-600 text-white"
-                    : "border-zinc-300 bg-white text-zinc-700 hover:border-emerald-400 dark:border-[#3b352d] dark:bg-[#1c1a17] dark:text-zinc-300 dark:hover:border-emerald-500"
+                    : "border-zinc-300 bg-white text-zinc-700 hover:border-emerald-400 dark:border-night-line-strong dark:bg-night-card dark:text-zinc-300 dark:hover:border-emerald-500"
                 }`}
               >
                 {item.label}
@@ -154,7 +154,7 @@ export default function DisplaySettings() {
                 className={`rounded-xl border px-2 py-2 font-medium transition ${
                   size === item.id
                     ? "border-emerald-600 bg-emerald-600 text-white"
-                    : "border-zinc-300 bg-white text-zinc-700 hover:border-emerald-400 dark:border-[#3b352d] dark:bg-[#1c1a17] dark:text-zinc-300 dark:hover:border-emerald-500"
+                    : "border-zinc-300 bg-white text-zinc-700 hover:border-emerald-400 dark:border-night-line-strong dark:bg-night-card dark:text-zinc-300 dark:hover:border-emerald-500"
                 } ${item.id === "sm" ? "text-xs" : item.id === "lg" ? "text-base" : "text-sm"}`}
               >
                 {item.label}
@@ -162,7 +162,7 @@ export default function DisplaySettings() {
             ))}
           </div>
 
-          <p className="mt-3 text-[11px] leading-4 text-zinc-400 dark:text-zinc-500">
+          <p className="mt-3 text-[11px] leading-4 text-zinc-400 dark:text-zinc-400">
             จำค่าไว้ในเครื่องนี้ เปิดครั้งต่อไปจะใช้ค่าที่เลือกไว้ทันที
           </p>
         </div>
