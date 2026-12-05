@@ -1,7 +1,12 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const SETTINGS_FILE = new URL("./data/settings.json", import.meta.url);
-const SNAPSHOT_FILE = new URL("./data/snapshot.json", import.meta.url);
+// BOT_DATA_DIR ใช้ชี้ไปที่ volume ของ host (เช่น /data บน Railway) ให้ข้อมูลอยู่รอดตอน deploy ใหม่
+// ถ้าไม่ตั้ง ใช้ bot/data/ ในเครื่องเหมือนเดิม
+const DATA_DIR = process.env.BOT_DATA_DIR || fileURLToPath(new URL("./data/", import.meta.url));
+const SETTINGS_FILE = join(DATA_DIR, "settings.json");
+const SNAPSHOT_FILE = join(DATA_DIR, "snapshot.json");
 
 async function readJson(file, fallback) {
   try {
@@ -12,7 +17,7 @@ async function readJson(file, fallback) {
 }
 
 async function writeJson(file, value) {
-  await mkdir(new URL("./data/", import.meta.url), { recursive: true });
+  await mkdir(DATA_DIR, { recursive: true });
   await writeFile(file, JSON.stringify(value, null, 2) + "\n", "utf8");
 }
 

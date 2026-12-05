@@ -3,7 +3,30 @@ import { fileURLToPath } from "node:url";
 
 const CAMPS_FILE = new URL("../data/camps.json", import.meta.url);
 
+// ถ้าตั้ง CAMPS_URL บอทจะอ่านข้อมูลค่ายจาก URL นี้ทุกรอบ (เช่นไฟล์ data/camps.json บน GitHub)
+// บอทบน host จะได้ข้อมูลล่าสุดที่คอมเครื่องหลัก push ขึ้นไปทุกวัน โดยไม่ต้อง deploy ใหม่
+// ถ้าดึงไม่ได้ จะใช้ไฟล์ในเครื่องแทน
+const CAMPS_URL = process.env.CAMPS_URL;
+
+async function fetchRemoteCamps() {
+  const res = await fetch(CAMPS_URL, {
+    headers: { "Cache-Control": "no-cache" },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const raw = await res.json();
+  if (!Array.isArray(raw.camps)) throw new Error("ไม่มีรายการ camps ในไฟล์");
+  return raw.camps;
+}
+
 export async function loadCamps() {
+  if (CAMPS_URL) {
+    try {
+      return await fetchRemoteCamps();
+    } catch (error) {
+      console.log(`ดึงข้อมูลค่ายจาก CAMPS_URL ไม่ได้ (${error.message}) ใช้ไฟล์ในเครื่องแทน`);
+    }
+  }
   const raw = JSON.parse(await readFile(CAMPS_FILE, "utf8"));
   return raw.camps ?? [];
 }
