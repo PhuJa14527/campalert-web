@@ -4,6 +4,44 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  /* โทนเขียว-ขาว: ใช้ชื่อ emerald/zinc เดิมของ Tailwind แต่เปลี่ยนค่าทั้งชุด
+     ทุกคอมโพเนนต์จึงเปลี่ยนสีตามโดยไม่ต้องไล่แก้ทีละคลาส
+     emerald = เขียวป่าสน (600 บนขาว 5.3:1, ตัวหนังสือขาวบน 600 5.3:1)
+     zinc = เทาอมเขียวอ่อน ๆ ให้ข้อความรองกลืนกับสีหลัก */
+  --color-emerald-50: #effaf3;
+  --color-emerald-100: #d9f2e1;
+  --color-emerald-200: #b3e3c4;
+  --color-emerald-300: #80cc9f;
+  --color-emerald-400: #4cb07a;
+  --color-emerald-500: #27935d;
+  --color-emerald-600: #1a7a4b;
+  --color-emerald-700: #15633e;
+  --color-emerald-800: #134f33;
+  --color-emerald-900: #11412b;
+  --color-emerald-950: #072416;
+
+  --color-zinc-50: #f6f8f7;
+  --color-zinc-100: #eef2ef;
+  --color-zinc-200: #dfe6e1;
+  --color-zinc-300: #c5cfc8;
+  --color-zinc-400: #7f8c84;
+  --color-zinc-500: #5f6c64;
+  --color-zinc-600: #46524a;
+  --color-zinc-700: #343e37;
+  --color-zinc-800: #222a25;
+  --color-zinc-900: #141a16;
+  --color-zinc-950: #0b100d;
+
+  /* พื้นผิวและเส้นขอบของโหมดสว่าง/มืด */
+  --color-paper: #f7faf8;
+  --color-line: #e2eae4;
+  --color-line-strong: #cfdbd3;
+  --color-night: #0b120e;
+  --color-night-card: #121a15;
+  --color-night-raised: #18231c;
+  --color-night-line: #223028;
+  --color-night-line-strong: #2d3f33;
+
   --animate-fade: fade 0.4s ease-out both;
   --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-panel: panel 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -98,16 +136,16 @@
 @keyframes tour-glow {
   0%,
   100% {
-    border-color: rgba(52, 211, 153, 0.8);
+    border-color: rgba(76, 176, 122, 0.85);
     box-shadow:
-      inset 0 0 0 1px rgba(52, 211, 153, 0.4),
-      inset 0 0 16px 2px rgba(16, 185, 129, 0.16);
+      inset 0 0 0 1px rgba(76, 176, 122, 0.4),
+      inset 0 0 16px 2px rgba(26, 122, 75, 0.16);
   }
   50% {
-    border-color: rgba(167, 243, 208, 1);
+    border-color: rgba(179, 227, 196, 1);
     box-shadow:
-      inset 0 0 0 2px rgba(110, 231, 183, 0.75),
-      inset 0 0 34px 8px rgba(16, 185, 129, 0.4);
+      inset 0 0 0 2px rgba(128, 204, 159, 0.75),
+      inset 0 0 34px 8px rgba(26, 122, 75, 0.4);
   }
 }
 
@@ -135,14 +173,14 @@
 }
 
 :root {
-  --background: #fbf8f2;
-  --foreground: #18181b;
+  --background: #f7faf8;
+  --foreground: #141a16;
   color-scheme: light;
 }
 
 html.dark {
-  --background: #12100e;
-  --foreground: #f4f4f5;
+  --background: #0b120e;
+  --foreground: #eef2ef;
   color-scheme: dark;
 }
 
@@ -162,12 +200,22 @@ html[data-size="lg"] {
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plex-thai), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "kern";
+}
+
+::selection {
+  background: var(--color-emerald-200);
+  color: var(--color-emerald-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-emerald-500);
+  outline-offset: 2px;
 }

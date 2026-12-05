@@ -66,7 +66,7 @@ export default function AccountBar() {
   if (!enabled) return null;
 
   if (!ready) {
-    return <span className="text-xs text-zinc-400 dark:text-zinc-500">กำลังเช็กบัญชี…</span>;
+    return <span className="text-xs text-zinc-400 dark:text-zinc-400">กำลังเช็กบัญชี…</span>;
   }
 
   if (!account) {
@@ -77,7 +77,7 @@ export default function AccountBar() {
     <div className="flex items-center gap-2">
       <Link
         href="/settings"
-        className="flex items-center gap-2 rounded-full border border-zinc-200 dark:border-[#332e27] bg-white dark:bg-[#1c1a17] px-2 py-1.5 text-sm hover:border-zinc-400 dark:hover:border-zinc-500"
+        className="flex items-center gap-2 rounded-full border border-zinc-200 dark:border-night-line bg-white dark:bg-night-card px-2 py-1.5 text-sm hover:border-zinc-400 dark:hover:border-emerald-500"
       >
         {account.avatar ? (
           // eslint-disable-next-line @next/next/no-img-element

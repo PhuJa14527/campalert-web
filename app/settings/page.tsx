@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function SettingsPage() {
   return (
-    <div className="flex flex-1 flex-col bg-[#fbf8f2] dark:bg-[#12100e] text-zinc-900 dark:text-zinc-100">
+    <div className="flex flex-1 flex-col bg-paper dark:bg-night text-zinc-900 dark:text-zinc-100">
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16">
@@ -18,7 +18,7 @@ export default function SettingsPage() {
         <div className="pt-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-300 dark:border-[#3b352d] bg-white dark:bg-[#1c1a17] px-5 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-400 hover:text-emerald-700 dark:hover:border-emerald-500 dark:hover:text-emerald-300 hover:shadow-md active:translate-y-0 active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-full border border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card px-5 py-3 text-sm font-semibold text-zinc-700 dark:text-zinc-300 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-400 hover:text-emerald-700 dark:hover:border-emerald-500 dark:hover:text-emerald-300 active:translate-y-0 active:scale-[0.98]"
           >
             <span aria-hidden="true" className="text-base leading-none">
               ←

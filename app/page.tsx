@@ -1,5 +1,5 @@
 import CampExplorer from "@/app/camp-explorer";
-import SiteHeader from "@/app/site-header";
+import SiteHeader, { CampMark } from "@/app/site-header";
 import { BotInvitePopup } from "@/app/settings/bot-invite";
 import {
   campFields,
@@ -25,35 +25,36 @@ const fetchedLabel = new Intl.DateTimeFormat("th-TH", {
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col bg-[#fbf8f2] dark:bg-[#12100e] text-zinc-900 dark:text-zinc-100">
+    <div className="flex flex-1 flex-col bg-paper dark:bg-night text-zinc-900 dark:text-zinc-100">
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-5 pb-16">
-        <section className="pt-10 pb-8">
-          <p className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-            CampAlert
-            <span className="mx-1.5 font-normal text-zinc-300 dark:text-zinc-600">·</span>
-            <span className="font-medium text-zinc-500 dark:text-zinc-400">ค่ายไหนดี</span>
-          </p>
-          <h1 className="mt-2.5 max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-            เจอค่ายที่ใช่ ก่อนปิดรับสมัคร
+        <section className="pt-12 pb-10 sm:pt-16">
+          <h1 className="max-w-2xl text-[2rem] font-bold leading-[1.25] tracking-tight text-zinc-900 sm:text-5xl sm:leading-[1.2] dark:text-zinc-50">
+            เจอค่ายที่ใช่ <span className="whitespace-nowrap">ก่อนปิดรับสมัคร</span>
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-300">
-            CampAlert รวมค่ายและกิจกรรมจาก CAMPHUB ที่ยังเปิดรับสมัครไว้ในที่เดียว
+          <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8 dark:text-zinc-300">
+            รวมค่ายและกิจกรรมจาก CAMPHUB ที่ยังเปิดรับสมัครไว้ในที่เดียว
             พร้อมวันจัด สถานที่ ค่าใช้จ่าย และกำหนดปิดรับสมัคร
             ตรวจสอบรายละเอียดจากต้นฉบับแล้วสมัครได้ทันที
           </p>
-          <div className="mt-5 flex flex-wrap gap-2 text-sm text-zinc-600 dark:text-zinc-300">
-            <span className="rounded-full border border-[#e7ddcd] dark:border-[#332e27] bg-white dark:bg-[#1c1a17] px-3 py-1">
-              {camps.length} ค่ายที่ยังเปิดรับ
-            </span>
-            <span className="rounded-full border border-[#e7ddcd] dark:border-[#332e27] bg-white dark:bg-[#1c1a17] px-3 py-1">
-              ข้อมูลจาก CAMPHUB
-            </span>
-            <span className="rounded-full border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 text-emerald-700 dark:text-emerald-300">
-              อัปเดต {fetchedLabel}
-            </span>
-          </div>
+          <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+            <div>
+              <dt className="text-zinc-500 dark:text-zinc-400">ยังเปิดรับ</dt>
+              <dd className="mt-0.5 font-semibold text-zinc-900 dark:text-zinc-100">{camps.length} ค่าย</dd>
+            </div>
+            <div>
+              <dt className="text-zinc-500 dark:text-zinc-400">แหล่งข้อมูล</dt>
+              <dd className="mt-0.5 font-semibold text-zinc-900 dark:text-zinc-100">CAMPHUB</dd>
+            </div>
+            <div>
+              <dt className="text-zinc-500 dark:text-zinc-400">อัปเดตล่าสุด</dt>
+              <dd className="mt-0.5 inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-300">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
+                {fetchedLabel}
+              </dd>
+            </div>
+          </dl>
         </section>
 
         <CampExplorer
@@ -70,9 +71,9 @@ export default function Home() {
           stats={dataStats}
         />
 
-        <section className="mt-10 rounded-2xl border border-[#e7ddcd] dark:border-[#332e27] bg-white dark:bg-[#1c1a17] p-5 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
-          <p className="font-semibold text-zinc-900 dark:text-zinc-100">ข้อมูลนี้มาจากไหน</p>
-          <p className="mt-1">
+        <section className="mt-14 border-t border-line pt-8 text-sm leading-7 text-zinc-600 dark:border-night-line dark:text-zinc-300">
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">ข้อมูลนี้มาจากไหน</h2>
+          <p className="mt-2 max-w-2xl">
             เว็บนี้ดึงข้อมูลจากหน้าเว็บสาธารณะของ{" "}
             <a
               className="font-medium text-emerald-700 dark:text-emerald-300 underline underline-offset-2 hover:text-emerald-800 dark:hover:text-emerald-200"
@@ -86,7 +87,7 @@ export default function Home() {
             ไม่ได้คัดลอกบทความหรือรูปภาพมาเก็บไว้ และทุกการ์ดมีลิงก์กลับไปยังต้นฉบับ
             ข้อมูลเป็นของผู้จัดแต่ละราย ควรตรวจสอบรายละเอียดกับต้นฉบับก่อนสมัครเสมอ
           </p>
-          <p className="mt-3">
+          <p className="mt-3 max-w-2xl">
             ความสดของข้อมูล: CAMPHUB ไม่มี API สาธารณะให้ดึงแบบวินาทีต่อวินาที
             เราจึงดึงหน้าเว็บใหม่วันละครั้ง แล้วแสดงวันที่ดึงล่าสุดไว้บนหน้านี้
             รายละเอียดที่อาจเปลี่ยนภายหลังให้ยึดหน้าต้นฉบับเป็นหลัก
@@ -94,22 +95,23 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="bg-[#2b2a28] text-zinc-300">
+      <footer className="bg-emerald-900 text-emerald-50 dark:bg-emerald-950">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-lg font-bold text-white">
-              CampAlert<span className="text-emerald-500">.</span>
+            <p className="flex items-center gap-2 text-lg font-bold text-white">
+              <CampMark className="size-5 text-emerald-300" />
+              CampAlert
             </p>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="mt-1 text-sm text-emerald-100/80">
               ค่ายไหนดี · ทำโดยนักเรียน เพื่อน ๆ โรงเรียนเดียวกัน
             </p>
           </div>
-          <div className="max-w-md text-sm leading-6 text-zinc-400">
+          <div className="max-w-md text-sm leading-6 text-emerald-100/80">
             <p>ข้อมูลเป็นของผู้จัดแต่ละราย ควรตรวจสอบรายละเอียดกับต้นฉบับก่อนสมัคร</p>
             <p className="mt-1">
               ดึงข้อมูลวันละครั้งจาก{" "}
               <a
-                className="font-medium text-emerald-400 underline underline-offset-2 hover:text-emerald-300"
+                className="font-medium text-white underline underline-offset-2 hover:text-emerald-200"
                 href={dataSource}
                 target="_blank"
                 rel="noreferrer noopener"

@@ -18,7 +18,7 @@ const COMMANDS = [
 /** วิธีใช้บอท ท้ายหน้าตั้งค่าการแจ้งเตือน (เนื้อหาล้วน ไม่ใส่การ์ดหรือไอคอน) */
 export function BotInviteSection() {
   return (
-    <section id="bot" className="mt-8 scroll-mt-6 border-t border-zinc-200 dark:border-[#332e27] pt-6">
+    <section id="bot" className="mt-8 scroll-mt-6 border-t border-zinc-200 dark:border-night-line pt-6">
       <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">เพิ่มบอทเข้า Discord</h2>
       <p className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
         บอท CampAlert เป็นตัวส่งข้อความส่วนตัว (DM) หาคุณ เว็บอย่างเดียวส่งหาไม่ได้
@@ -123,7 +123,7 @@ export function BotInvitePopup() {
   return (
     <div
       role="status"
-      className="animate-rise fixed bottom-16 left-3 z-40 rounded-full border border-emerald-200 bg-white px-3 py-1.5 shadow-[0_18px_45px_-15px_rgba(0,0,0,0.35)] dark:border-emerald-900 dark:bg-[#1c1a17] sm:bottom-4 sm:left-4 sm:w-[calc(100vw-2rem)] sm:max-w-xs sm:rounded-2xl sm:p-4"
+      className="animate-rise fixed bottom-16 left-3 z-40 rounded-full border border-emerald-200 bg-white px-3 py-1.5 shadow-[0_18px_45px_-15px_rgba(11,40,24,0.28)] dark:border-emerald-900 dark:bg-night-card sm:bottom-4 sm:left-4 sm:w-[calc(100vw-2rem)] sm:max-w-xs sm:rounded-2xl sm:p-4"
     >
       {/* มือถือ: เป็นแถบเล็กบรรทัดเดียว ไม่บังปุ่มเลื่อนหน้าด้านบน */}
       <Link
@@ -150,7 +150,7 @@ export function BotInvitePopup() {
             type="button"
             onClick={dismiss}
             aria-label="ปิดข้อความ"
-            className="rounded-full p-1 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 dark:text-zinc-500 dark:hover:bg-[#2a2620] dark:hover:text-zinc-200"
+            className="rounded-full p-1 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 dark:text-zinc-400 dark:hover:bg-night-raised dark:hover:text-zinc-200"
           >
             ✕
           </button>
@@ -164,7 +164,7 @@ export function BotInvitePopup() {
         <Link
           href="/settings#bot"
           onClick={dismiss}
-          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 active:scale-[0.98]"
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 active:scale-[0.98]"
         >
           ไปตั้งค่าการแจ้งเตือน
           <span aria-hidden="true">→</span>

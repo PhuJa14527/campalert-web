@@ -524,10 +524,10 @@ export default function Tutorial({
   if (!open) {
     if (ask) {
       return (
-        <div className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm animate-rise rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-[#1c1a17] p-4 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.35)]">
+        <div className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm animate-rise rounded-2xl border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-night-card p-4 shadow-[0_24px_70px_-20px_rgba(11,40,24,0.28)]">
           <div className="flex items-start justify-between gap-3">
             <span className="flex items-center gap-2.5">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-base text-white shadow-sm shadow-emerald-600/20">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-base text-white">
                 🎓
               </span>
               <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -538,7 +538,7 @@ export default function Tutorial({
               type="button"
               onClick={skipTutorial}
               aria-label="ข้ามคำแนะนำ"
-              className="rounded-full p-1 text-zinc-400 dark:text-zinc-500 transition hover:bg-zinc-100 dark:hover:bg-[#2a2620] hover:text-zinc-700 dark:hover:text-zinc-200"
+              className="rounded-full p-1 text-zinc-400 dark:text-zinc-400 transition hover:bg-zinc-100 dark:hover:bg-night-raised hover:text-zinc-700 dark:hover:text-zinc-200"
             >
               ✕
             </button>
@@ -554,14 +554,14 @@ export default function Tutorial({
             <button
               type="button"
               onClick={startTutorial}
-              className="flex-1 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 active:scale-[0.98]"
+              className="flex-1 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 active:scale-[0.98]"
             >
               พาแนะนำหน่อย
             </button>
             <button
               type="button"
               onClick={skipTutorial}
-              className="rounded-full border border-zinc-200 dark:border-[#332e27] px-4 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-300 transition hover:border-zinc-400 dark:hover:border-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 active:scale-[0.98]"
+              className="rounded-full border border-zinc-200 dark:border-night-line px-4 py-2 text-sm font-medium text-zinc-600 dark:text-zinc-300 transition hover:border-zinc-400 dark:hover:border-emerald-500 hover:text-zinc-900 dark:hover:text-zinc-100 active:scale-[0.98]"
             >
               ข้ามไปก่อน
             </button>
@@ -635,12 +635,12 @@ export default function Tutorial({
         key={finished ? "done" : `step-${step}`}
         ref={cardRef}
         style={cardStyle}
-        className="animate-tour-in fixed z-[70] flex h-[28rem] max-h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-white/70 dark:border-[#3b352d] bg-white/95 dark:bg-[#1c1a17]/95 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.5)] backdrop-blur-md"
+        className="animate-tour-in fixed z-[70] flex h-[28rem] max-h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-white/70 dark:border-night-line-strong bg-white/95 dark:bg-night-card/95 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.5)] backdrop-blur-md"
       >
         <div className="relative shrink-0 overflow-hidden border-b border-emerald-100 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/40 px-4 pb-3 pt-3.5">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-lg text-white shadow-sm shadow-emerald-600/20">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-lg text-white">
                 🎓
               </span>
               <div>
@@ -656,7 +656,7 @@ export default function Tutorial({
               type="button"
               onClick={close}
               aria-label="ปิดการแนะนำ"
-              className="rounded-full p-1 text-zinc-400 dark:text-zinc-500 transition hover:bg-zinc-100 dark:hover:bg-[#2a2620] hover:text-zinc-700 dark:hover:text-zinc-200"
+              className="rounded-full p-1 text-zinc-400 dark:text-zinc-400 transition hover:bg-zinc-100 dark:hover:bg-night-raised hover:text-zinc-700 dark:hover:text-zinc-200"
             >
               ✕
             </button>
@@ -693,7 +693,7 @@ export default function Tutorial({
               <button
                 type="button"
                 onClick={restart}
-                className="w-full rounded-full bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 active:scale-[0.98]"
+                className="w-full rounded-full bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 active:scale-[0.98]"
               >
                 เริ่มแนะนำใหม่
               </button>
@@ -719,13 +719,13 @@ export default function Tutorial({
         </div>
 
         {!finished && !currentDone ? (
-          <div className="shrink-0 border-t border-zinc-100 dark:border-[#2a2620] bg-zinc-50/70 dark:bg-[#1a1815] px-4 py-2.5">
+          <div className="shrink-0 border-t border-zinc-100 dark:border-night-raised bg-zinc-50/70 dark:bg-night-card px-4 py-2.5">
             {current?.manualLabel ? (
               // ปุ่มเล่าเรื่องอยู่ช่องล่างที่ติดกับกรอบ ไม่ต้องเลื่อนหาภายในการ์ด
               <button
                 type="button"
                 onClick={advance}
-                className="w-full rounded-full bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20 transition hover:bg-emerald-700 active:scale-[0.98]"
+                className="w-full rounded-full bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 active:scale-[0.98]"
               >
                 {current.manualLabel}
               </button>

@@ -29,19 +29,9 @@ const extraOptions = [
 
 const BOOKMARK_KEY = "campalert.bookmarks.v1";
 
-const typeStyles: Record<string, string> = {
-  "พัฒนาทักษะ/เวิร์กชอป": "bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-900",
-  "แนะแนวเรียนต่อ/อาชีพ": "bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-900",
-  "งานเปิดบ้าน/นิทรรศการ": "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900",
-  "เสวนา/สัมมนา": "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-900",
-  "ประกวดแข่งขัน": "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900",
-  "อาสา/อนุรักษ์": "bg-lime-50 dark:bg-lime-950/40 text-lime-700 dark:text-lime-300 border-lime-200 dark:border-lime-900",
-  "ติวสอบ/ทำพอร์ต": "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-900",
-  "จำลองสนามสอบ": "bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-900",
-};
-
-function typeBadge(type: string) {
-  return typeStyles[type] ?? "bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-[#332e27]";
+/** ป้ายประเภทค่ายใช้โทนเขียวโทนเดียว ให้การ์ดดูเรียบ ชื่อประเภทบอกความต่างได้เองอยู่แล้ว */
+function typeBadge() {
+  return "border-transparent bg-emerald-50 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200";
 }
 
 function toggleValue(list: string[], value: string) {
@@ -251,8 +241,8 @@ function Chip({
       aria-pressed={active}
       className={`rounded-full border px-3 py-1.5 text-sm transition-all duration-200 active:scale-95 ${
         active
-          ? "border-zinc-900 bg-zinc-900 text-white shadow-sm dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-900"
-          : "border-zinc-300 dark:border-[#3b352d] bg-white dark:bg-[#1c1a17] text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 dark:hover:border-zinc-400"
+          ? "border-emerald-700 bg-emerald-700 text-white dark:border-emerald-300 dark:bg-emerald-300 dark:text-emerald-950"
+          : "border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 dark:hover:border-emerald-400"
       }`}
     >
       {children}
@@ -279,8 +269,8 @@ function SelectFilter({
       onChange={(event) => onChange(event.target.value)}
       className={`w-full rounded-lg border px-3 py-2.5 text-sm outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:focus:ring-emerald-900/50 ${
         active
-          ? "border-zinc-900 dark:border-zinc-100 bg-white dark:bg-[#1c1a17] font-medium text-zinc-900 dark:text-zinc-100"
-          : "border-zinc-300 dark:border-[#3b352d] bg-white dark:bg-[#1c1a17] text-zinc-600 dark:text-zinc-300"
+          ? "border-emerald-600 dark:border-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 font-medium text-zinc-900 dark:text-zinc-100"
+          : "border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card text-zinc-600 dark:text-zinc-300"
       }`}
     >
       <option value="">{label}</option>
@@ -315,7 +305,7 @@ function BookmarkButton({
       className={`rounded-full border px-2.5 py-1 text-sm leading-none transition active:scale-90 ${
         saved
           ? "animate-pop border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400"
-          : "border-zinc-200 dark:border-[#332e27] bg-white dark:bg-[#1c1a17] text-zinc-400 dark:text-zinc-500 hover:border-amber-300 hover:text-amber-500"
+          : "border-zinc-200 dark:border-night-line bg-white dark:bg-night-card text-zinc-400 dark:text-zinc-400 hover:border-amber-300 hover:text-amber-500"
       }`}
     >
       {saved ? "★" : "☆"}
@@ -336,25 +326,29 @@ function CampCard({
 }) {
   const closed = isPast(camp.deadline, today);
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-[#ebe3d5] dark:border-[#332e27] bg-white dark:bg-[#1c1a17] p-5 shadow-[0_6px_20px_-16px_rgba(72,50,24,0.4)] transition duration-300 hover:-translate-y-0.5 hover:border-[#ded2bd] hover:shadow-[0_14px_30px_-18px_rgba(72,50,24,0.4)]">
+    <article className="group flex h-full flex-col rounded-2xl border border-line dark:border-night-line bg-white dark:bg-night-card p-5 transition-colors duration-200 hover:border-emerald-300 dark:hover:border-emerald-800">
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className={`rounded-full border px-2.5 py-1 text-xs font-medium ${typeBadge(camp.type)}`}
+          className={`rounded-full border px-2.5 py-1 text-xs font-medium ${typeBadge()}`}
         >
           {camp.type}
         </span>
-        <span className="rounded-full border border-zinc-200 dark:border-[#332e27] px-2.5 py-1 text-xs text-zinc-600 dark:text-zinc-300">
+        <span className="rounded-full border border-line dark:border-night-line px-2.5 py-1 text-xs text-zinc-600 dark:text-zinc-300">
           {camp.field}
         </span>
         {camp.certificate ? (
-          <span className="rounded-full border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 text-xs text-emerald-700 dark:text-emerald-300">
+          <span className="rounded-full border border-emerald-200 dark:border-emerald-900 px-2.5 py-1 text-xs text-emerald-700 dark:text-emerald-300">
             มีเกียรติบัตร
           </span>
         ) : null}
         <div className="ml-auto flex items-center gap-2">
           <span
-            className={`text-xs font-medium ${closed ? "text-zinc-400 dark:text-zinc-500" : "text-emerald-600 dark:text-emerald-400"}`}
+            className={`inline-flex items-center gap-1.5 text-xs font-medium ${closed ? "text-zinc-500 dark:text-zinc-400" : "text-emerald-700 dark:text-emerald-300"}`}
           >
+            <span
+              aria-hidden
+              className={`h-1.5 w-1.5 rounded-full ${closed ? "bg-zinc-300 dark:bg-zinc-600" : "bg-emerald-500 dark:bg-emerald-400"}`}
+            />
             {closed ? "ปิดรับแล้ว" : "เปิดรับสมัคร"}
           </span>
           <BookmarkButton
@@ -366,12 +360,12 @@ function CampCard({
         </div>
       </div>
 
-      <h3 className="mt-3 text-base font-semibold leading-snug">{camp.title}</h3>
+      <h3 className="mt-3.5 text-[1.0625rem] font-semibold leading-snug text-zinc-900 dark:text-zinc-50">{camp.title}</h3>
       <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{camp.organizer || "ไม่ระบุผู้จัด"}</p>
 
-      <dl className="mt-3 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
+      <dl className="mt-3 mb-4 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
         <div className="flex gap-2">
-          <dt className="w-16 shrink-0 text-zinc-400 dark:text-zinc-500">วันจัด</dt>
+          <dt className="w-16 shrink-0 text-zinc-400 dark:text-zinc-400">วันจัด</dt>
           <dd>
             {camp.startDate && camp.endDate
               ? formatRange(camp.startDate, camp.endDate)
@@ -379,30 +373,30 @@ function CampCard({
           </dd>
         </div>
         <div className="flex gap-2">
-          <dt className="w-16 shrink-0 text-zinc-400 dark:text-zinc-500">สถานที่</dt>
+          <dt className="w-16 shrink-0 text-zinc-400 dark:text-zinc-400">สถานที่</dt>
           <dd>
             {camp.location || "ไม่ระบุ"}
             {camp.online ? " · ออนไลน์" : ""}
           </dd>
         </div>
         <div className="flex gap-2">
-          <dt className="w-16 shrink-0 text-zinc-400 dark:text-zinc-500">ค่าใช้จ่าย</dt>
+          <dt className="w-16 shrink-0 text-zinc-400 dark:text-zinc-400">ค่าใช้จ่าย</dt>
           <dd>{camp.fee || "ไม่ระบุ"}</dd>
         </div>
         {camp.levels && camp.levels.length > 0 ? (
           <div className="flex gap-2">
-            <dt className="w-16 shrink-0 text-zinc-400 dark:text-zinc-500">ระดับชั้น</dt>
+            <dt className="w-16 shrink-0 text-zinc-400 dark:text-zinc-400">ระดับชั้น</dt>
             <dd>{camp.levels.join(", ")}</dd>
           </div>
         ) : null}
       </dl>
 
-      <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-        <p className="text-base font-medium text-zinc-500 dark:text-zinc-400">
+      <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4 dark:border-night-line">
+        <p className={`text-[0.9375rem] font-semibold ${closed ? "text-zinc-500 dark:text-zinc-400" : "text-emerald-800 dark:text-emerald-200"}`}>
           {camp.deadline ? `ปิดรับ ${formatDayFull(camp.deadline)}` : "ไม่ระบุวันปิดรับ"}
         </p>
         <a
-          className="rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700 active:scale-[0.98]"
+          className="rounded-full bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-800 dark:bg-emerald-300 dark:text-emerald-950 dark:hover:bg-emerald-200 active:scale-[0.98]"
           href={camp.sourceUrl}
           target="_blank"
           rel="noreferrer noopener"
@@ -451,7 +445,7 @@ function Pager({
   }
 
   const buttonClass =
-    "rounded-full border border-zinc-300 dark:border-[#3b352d] bg-white dark:bg-[#1c1a17] px-3 py-1.5 text-sm text-zinc-700 dark:text-zinc-300 transition hover:border-zinc-500 dark:hover:border-zinc-400 hover:shadow-sm active:scale-95 disabled:cursor-not-allowed disabled:opacity-40";
+    "rounded-full border border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card px-3 py-1.5 text-sm text-zinc-700 dark:text-zinc-300 transition hover:border-emerald-500 dark:hover:border-emerald-400 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40";
 
   return (
     <div
@@ -483,12 +477,12 @@ function Pager({
           pattern="[0-9]*"
           aria-label="พิมพ์เลขหน้าที่ต้องการไป"
           title="พิมพ์เลขหน้าแล้วกด Enter"
-          className="w-12 rounded-lg border border-zinc-300 bg-white px-1.5 py-1 text-center text-sm text-zinc-900 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:border-[#3b352d] dark:bg-[#1c1a17] dark:text-zinc-100 dark:focus:ring-emerald-900/50"
+          className="w-12 rounded-lg border border-zinc-300 bg-white px-1.5 py-1 text-center text-sm text-zinc-900 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 dark:border-night-line-strong dark:bg-night-card dark:text-zinc-100 dark:focus:ring-emerald-900/50"
         />
         <span className="text-sm text-zinc-500 dark:text-zinc-400">/ {pageCount}</span>
         <button
           type="submit"
-          className="rounded-lg border border-zinc-300 bg-white px-2 py-1 text-xs font-medium text-zinc-700 transition hover:border-emerald-400 hover:text-emerald-700 active:scale-95 dark:border-[#3b352d] dark:bg-[#1c1a17] dark:text-zinc-300 dark:hover:border-emerald-500 dark:hover:text-emerald-300"
+          className="rounded-lg border border-zinc-300 bg-white px-2 py-1 text-xs font-medium text-zinc-700 transition hover:border-emerald-400 hover:text-emerald-700 active:scale-95 dark:border-night-line-strong dark:bg-night-card dark:text-zinc-300 dark:hover:border-emerald-500 dark:hover:text-emerald-300"
         >
           ไป
         </button>
@@ -992,11 +986,11 @@ export default function CampExplorer({
       <section className="space-y-3">
         {/* แถบค้นหาแบบย่อ: ปกติเห็นแค่ช่องค้นหา กด "ค้นหาละเอียด" ค่อยกางแผงตัวกรองออกมา */}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
-          <label className="flex flex-1 items-center gap-2 rounded-xl border border-zinc-300 dark:border-[#3b352d] bg-white dark:bg-[#1c1a17] px-4 transition focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-100/70 dark:focus-within:ring-emerald-900/40" data-tour="search">
+          <label className="flex flex-1 items-center gap-2 rounded-xl border border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card px-4 transition focus-within:border-emerald-400 focus-within:ring-4 focus-within:ring-emerald-100/70 dark:focus-within:ring-emerald-900/40" data-tour="search">
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
-              className="size-5 shrink-0 text-zinc-400 dark:text-zinc-500"
+              className="size-5 shrink-0 text-zinc-400 dark:text-zinc-400"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -1017,7 +1011,7 @@ export default function CampExplorer({
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="ล้างคำค้น"
-                className="shrink-0 rounded-full px-1 text-zinc-400 dark:text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-200"
+                className="shrink-0 rounded-full px-1 text-zinc-400 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
               >
                 ✕
               </button>
@@ -1031,8 +1025,8 @@ export default function CampExplorer({
             data-tour="advanced"
             className={`flex items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-medium transition-all duration-200 active:scale-[0.98] ${
               showFilters || activeFilterCount > 0
-                ? "border-zinc-900 bg-zinc-900 text-white shadow-sm dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-900"
-                : "border-zinc-300 dark:border-[#3b352d] bg-white dark:bg-[#1c1a17] text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 dark:hover:border-zinc-400 hover:shadow-sm"
+                ? "border-emerald-700 bg-emerald-700 text-white dark:border-emerald-300 dark:bg-emerald-300 dark:text-emerald-950"
+                : "border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 dark:hover:border-emerald-400"
             }`}
           >
             <svg
@@ -1061,7 +1055,7 @@ export default function CampExplorer({
                 key={chip.key}
                 type="button"
                 onClick={chip.clear}
-                className="animate-fade rounded-full border border-zinc-900 bg-zinc-900 px-3 py-1 text-sm text-white transition hover:bg-zinc-800 dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200 active:scale-95"
+                className="animate-fade rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 transition-colors hover:border-emerald-400 dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200 dark:hover:border-emerald-500 active:scale-95"
               >
                 {chip.label} ✕
               </button>
@@ -1077,7 +1071,7 @@ export default function CampExplorer({
         ) : null}
 
         {showFilters ? (
-          <div className="animate-panel overflow-hidden rounded-2xl border border-zinc-200 dark:border-[#332e27] bg-[#f6f4ef] dark:bg-[#181614] shadow-sm" data-tour="filters">
+          <div className="animate-panel overflow-hidden rounded-2xl border border-zinc-200 dark:border-night-line bg-paper dark:bg-night-card shadow-sm" data-tour="filters">
             {/* แท็บเลือกชนิดกิจกรรม เหมือนหน้า search ของ CAMPHUB */}
             <div className="flex items-end gap-2 px-4 pt-3">
               {[
@@ -1099,8 +1093,8 @@ export default function CampExplorer({
                     aria-pressed={active}
                     className={`rounded-t-xl px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
                       active
-                        ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                        : "bg-white/70 dark:bg-[#24211d] text-zinc-600 dark:text-zinc-300 hover:bg-white dark:hover:bg-[#24211d]"
+                        ? "bg-emerald-700 text-white dark:bg-emerald-300 dark:text-emerald-950"
+                        : "bg-white/70 dark:bg-night-raised text-zinc-600 dark:text-zinc-300 hover:bg-white dark:hover:bg-night-raised"
                     }`}
                   >
                     {tab.label}
@@ -1109,7 +1103,7 @@ export default function CampExplorer({
               })}
             </div>
 
-            <div className="space-y-5 border-t border-zinc-200 dark:border-[#332e27] p-4">
+            <div className="space-y-5 border-t border-zinc-200 dark:border-night-line p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <svg
@@ -1130,8 +1124,8 @@ export default function CampExplorer({
                     data-tour="reset"
                     className={`rounded-full border px-3 py-1 text-xs ${
                       activeFilterCount > 0
-                        ? "border-zinc-400 bg-white text-zinc-800 dark:border-zinc-500 dark:bg-[#1c1a17] dark:text-zinc-200"
-                        : "border-zinc-300 dark:border-[#3b352d] bg-white/60 dark:bg-[#1c1a17]/60 text-zinc-500 dark:text-zinc-400"
+                        ? "border-zinc-400 bg-white text-zinc-800 dark:border-zinc-500 dark:bg-night-card dark:text-zinc-200"
+                        : "border-zinc-300 dark:border-night-line-strong bg-white/60 dark:bg-night-card/60 text-zinc-500 dark:text-zinc-400"
                     }`}
                   >
                     ทั้งหมด
@@ -1169,7 +1163,7 @@ export default function CampExplorer({
 
                 <div className="lg:row-span-2">
                   <p className="mb-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">ระดับชั้นที่รับ</p>
-                  <div className="grid gap-1.5 rounded-lg border border-zinc-300 dark:border-[#3b352d] bg-white dark:bg-[#1c1a17] p-3">
+                  <div className="grid gap-1.5 rounded-lg border border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card p-3">
                     {levels.map((level) => (
                       <label
                         key={level}
@@ -1265,11 +1259,11 @@ export default function CampExplorer({
                 </Chip>
               </div>
 
-              <label className="flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-[#3b352d] bg-white dark:bg-[#1c1a17] px-3">
+              <label className="flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card px-3">
                 <svg
                   viewBox="0 0 24 24"
                   aria-hidden="true"
-                  className="size-4 shrink-0 text-zinc-400 dark:text-zinc-500"
+                  className="size-4 shrink-0 text-zinc-400 dark:text-zinc-400"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
@@ -1288,7 +1282,7 @@ export default function CampExplorer({
               </label>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 dark:border-[#332e27] px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 dark:border-night-line px-4 py-3">
               <p className="text-sm text-zinc-600 dark:text-zinc-300">
                 พบ <span className="font-semibold text-emerald-600 dark:text-emerald-400">{filtered.length}</span>{" "}
                 กิจกรรม ที่ตรงเงื่อนไข
@@ -1305,7 +1299,7 @@ export default function CampExplorer({
                   type="button"
                   onClick={() => setShowFilters(false)}
                   data-tour="apply"
-                  className="rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 hover:shadow-md active:scale-[0.98]"
+                  className="rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 active:scale-[0.98]"
                 >
                   ดูผลลัพธ์ทั้งหมด
                 </button>
@@ -1331,12 +1325,12 @@ export default function CampExplorer({
               onChange={goToPage}
               compact
             />
-            <div className="flex rounded-full border border-zinc-300 dark:border-[#3b352d] bg-white dark:bg-[#1c1a17] p-1 text-sm">
+            <div className="flex rounded-full border border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card p-1 text-sm">
               <button
                 type="button"
                 onClick={() => setView("list")}
                 aria-pressed={view === "list"}
-                className={`rounded-full px-3 py-1 transition-colors duration-200 ${view === "list" ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100"}`}
+                className={`rounded-full px-3 py-1 transition-colors duration-200 ${view === "list" ? "bg-emerald-700 text-white dark:bg-emerald-300 dark:text-emerald-950" : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100"}`}
               >
                 รายการ
               </button>
@@ -1345,7 +1339,7 @@ export default function CampExplorer({
                 onClick={() => setView("calendar")}
                 aria-pressed={view === "calendar"}
                 data-tour="calendar"
-                className={`rounded-full px-3 py-1 transition-colors duration-200 ${view === "calendar" ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100"}`}
+                className={`rounded-full px-3 py-1 transition-colors duration-200 ${view === "calendar" ? "bg-emerald-700 text-white dark:bg-emerald-300 dark:text-emerald-950" : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100"}`}
               >
                 ปฏิทิน
               </button>
@@ -1371,7 +1365,7 @@ export default function CampExplorer({
 
       {view === "list" ? (
         filtered.length === 0 ? (
-          <p className="mt-8 rounded-2xl border border-dashed border-zinc-300 dark:border-[#3b352d] p-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
+          <p className="mt-8 rounded-2xl border border-dashed border-zinc-300 dark:border-night-line-strong p-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
             ไม่พบค่ายที่ตรงกับเงื่อนไข ลองล้างตัวกรองหรือเปลี่ยนคำค้น
           </p>
         ) : (
@@ -1402,7 +1396,7 @@ export default function CampExplorer({
             <button
               type="button"
               onClick={() => moveMonth(-1)}
-              className="rounded-full border border-zinc-300 dark:border-[#3b352d] bg-white dark:bg-[#1c1a17] px-3 py-1.5 text-sm transition hover:border-zinc-500 dark:hover:border-zinc-400 hover:shadow-sm active:scale-95"
+              className="rounded-full border border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card px-3 py-1.5 text-sm transition hover:border-emerald-500 dark:hover:border-emerald-400 active:scale-95"
               aria-label="เดือนก่อนหน้า"
             >
               ‹
@@ -1413,7 +1407,7 @@ export default function CampExplorer({
             <button
               type="button"
               onClick={() => moveMonth(1)}
-              className="rounded-full border border-zinc-300 dark:border-[#3b352d] bg-white dark:bg-[#1c1a17] px-3 py-1.5 text-sm transition hover:border-zinc-500 dark:hover:border-zinc-400 hover:shadow-sm active:scale-95"
+              className="rounded-full border border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card px-3 py-1.5 text-sm transition hover:border-emerald-500 dark:hover:border-emerald-400 active:scale-95"
               aria-label="เดือนถัดไป"
             >
               ›
@@ -1446,16 +1440,16 @@ export default function CampExplorer({
                   onClick={() => setSelectedDay(selected ? null : iso)}
                   title={hasConflict ? "มีค่ายที่มาร์กไว้และวันจัดชนกัน" : undefined}
                   data-tour-day={iso}
-                  className={`relative flex h-14 flex-col items-center justify-center rounded-lg border text-sm transition duration-150 hover:scale-[1.04] hover:shadow-sm active:scale-95 ${
+                  className={`relative flex h-14 flex-col items-center justify-center rounded-lg border text-sm transition duration-150 hover:scale-[1.04] active:scale-95 ${
                     selected
-                      ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-200 dark:bg-zinc-100 dark:text-zinc-900"
+                      ? "border-emerald-700 bg-emerald-700 text-white dark:border-emerald-300 dark:bg-emerald-300 dark:text-emerald-950"
                       : hasConflict
                         ? "border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-100"
                         : savedCount > 0
                           ? "border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-100"
                           : count > 0
                             ? "border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100"
-                            : "border-zinc-200 dark:border-[#332e27] bg-white dark:bg-[#1c1a17] text-zinc-700 dark:text-zinc-300"
+                            : "border-zinc-200 dark:border-night-line bg-white dark:bg-night-card text-zinc-700 dark:text-zinc-300"
                   }`}
                 >
                   <span className={isToday ? "font-bold" : ""}>
@@ -1510,7 +1504,7 @@ export default function CampExplorer({
                 : `ค่ายในเดือน${formatMonthLabel(month.year, month.month)}`}
             </p>
             {(selectedDay ? dayCamps : monthCamps).length === 0 ? (
-              <p className="mt-2 rounded-xl border border-dashed border-zinc-300 dark:border-[#3b352d] p-4 text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="mt-2 rounded-xl border border-dashed border-zinc-300 dark:border-night-line-strong p-4 text-sm text-zinc-500 dark:text-zinc-400">
                 ไม่มีค่ายในวันหรือเดือนนี้
               </p>
             ) : (
@@ -1520,7 +1514,7 @@ export default function CampExplorer({
                   return (
                     <li
                       key={camp.id}
-                      className="rounded-xl border border-zinc-200 dark:border-[#332e27] bg-white dark:bg-[#1c1a17] p-3 text-sm"
+                      className="rounded-xl border border-zinc-200 dark:border-night-line bg-white dark:bg-night-card p-3 text-sm"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
@@ -1566,7 +1560,7 @@ export default function CampExplorer({
         </section>
       )}
 
-      <p className="mt-8 text-xs text-zinc-400 dark:text-zinc-500">
+      <p className="mt-8 text-xs text-zinc-400 dark:text-zinc-400">
         รอบนี้ดึงจาก {stats.sourcePages} หน้า CAMPHUB พบลิงก์ {stats.foundLinks} รายการ
         และเก็บเฉพาะที่ยังเปิดรับสมัคร {stats.keptCamps} ค่าย · รีเฟรชวันละครั้ง
       </p>
