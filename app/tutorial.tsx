@@ -60,7 +60,7 @@ const STEPS: Step[] = [
   {
     id: "intro",
     title: "เว็บนี้คืออะไร",
-    body: "ค่ายไหนดี รวมค่ายที่ยังเปิดรับสมัครจาก CAMPHUB ไว้ที่เดียว แต่ละค่ายมีลิงก์กลับไปหน้าต้นฉบับให้กดสมัครเอง\n\nเว็บมีสามระบบหลัก ตัวกรองแบบเดียวกับหน้า search ของ CAMPHUB ที่เราเพิ่มผู้จัดเข้ามาว่าเป็นมหาวิทยาลัยหรือมูลนิธิ, ปฏิทินที่โชว์วันจัดจริงและเตือนวันที่ค่ายชนกัน, กับการแจ้งเตือนผ่าน Discord\n\nเดี๋ยวพาไล่กดทีละอัน ปุ่มที่ให้กดจะมีวงสีเขียว ๆ ส่วนอื่นล็อกไว้ก่อน ขั้นไหนไม่อยากลองกด ข้ามขั้นนี้ ได้เลย หรือจะกด ข้ามทั้งหมด ก็ได้ ถ้ายังไม่สะดวกกด ✕ พักไว้ก่อน กลับมาทำต่อทีหลังได้ตลอด",
+    body: "ค่ายไหนดี รวมค่ายที่ยังเปิดรับสมัครจาก CAMPHUB ไว้ที่เดียว แต่ละค่ายมีลิงก์กลับไปหน้าต้นฉบับให้กดสมัครเอง\n\nเว็บมีสามระบบหลัก ตัวกรองแบบเดียวกับหน้า search ของ CAMPHUB ที่เราเพิ่มผู้จัดเข้ามาว่าเป็นมหาวิทยาลัยหรือมูลนิธิ, ปฏิทินที่โชว์วันจัดจริงและเตือนวันที่ค่ายชนกัน, กับการแจ้งเตือนผ่าน Discord\n\nเดี๋ยวพาไล่กดทีละอัน ปุ่มที่ให้กดจะมีวงสีเขียว ๆ ส่วนอื่นล็อกไว้ก่อน ขั้นไหนไม่อยากลองกด ไปขั้นถัดไป ได้เลย หรือจะกด จบการแนะนำ ก็ได้ ถ้ายังไม่สะดวกกด ✕ พักไว้ก่อน กลับมาทำต่อทีหลังได้ตลอด",
     manualLabel: "เริ่มเลย",
   },
   {
@@ -686,7 +686,7 @@ export default function Tutorial({
                   onClick={skipAll}
                   className="rounded-full px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 transition hover:bg-emerald-100 dark:hover:bg-emerald-900/50"
                 >
-                  ข้ามทั้งหมด
+                  จบการแนะนำ
                 </button>
               ) : null}
               <button
@@ -779,7 +779,7 @@ export default function Tutorial({
                   onClick={advance}
                   className="shrink-0 rounded-full border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-night-card px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 transition hover:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 active:scale-[0.98]"
                 >
-                  ข้ามขั้นนี้ ›
+                  ไปขั้นถัดไป ›
                 </button>
               </div>
             )}
