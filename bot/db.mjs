@@ -24,6 +24,31 @@ async function rest(path, init = {}) {
   return text ? JSON.parse(text) : null;
 }
 
+// Supabase ส่งกลับไม่เกิน 1000 แถวต่อครั้ง เลยต้องดึงทีละหน้าจนครบ
+const PAGE_SIZE = 1000;
+
+async function restAll(path, order) {
+  const out = [];
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const rows =
+      (await rest(`${path}&order=${order}&limit=${PAGE_SIZE}&offset=${offset}`)) ?? [];
+    out.push(...rows);
+    if (rows.length < PAGE_SIZE) return out;
+  }
+}
+
+// ถ้าส่ง discordId มา จะดึงเฉพาะของคนนั้น (ใช้ตอนผู้ใช้พิมพ์คำสั่ง)
+async function loadProfiles(discordId) {
+  const filter = discordId
+    ? `discord_id=eq.${encodeURIComponent(discordId)}`
+    : "discord_id=not.is.null";
+  return restAll(`profiles?select=id,discord_id&${filter}`, "id");
+}
+
+function userFilter(profiles) {
+  return `user_id=in.(${profiles.map((row) => row.id).join(",")})`;
+}
+
 async function userIdForDiscord(discordId) {
   const rows = await rest(
     `profiles?discord_id=eq.${encodeURIComponent(discordId)}&select=id`,
@@ -32,13 +57,17 @@ async function userIdForDiscord(discordId) {
 }
 
 // คืนค่าเป็น { [discordId]: { mode, field, advance } }
-export async function loadDbUsers() {
+export async function loadDbUsers(discordId) {
   if (!hasDb()) return {};
 
-  const [profiles, settings] = await Promise.all([
-    rest("profiles?select=id,discord_id&discord_id=not.is.null"),
-    rest("notification_settings?select=user_id,mode,field,advance"),
-  ]);
+  const profiles = await loadProfiles(discordId);
+  if (discordId && profiles.length === 0) return {};
+  const settings = await restAll(
+    `notification_settings?select=user_id,mode,field,advance${
+      discordId ? `&${userFilter(profiles)}` : ""
+    }`,
+    "user_id",
+  );
 
   const discordById = new Map((profiles ?? []).map((row) => [row.id, row.discord_id]));
   const users = {};
@@ -58,13 +87,15 @@ export async function loadDbUsers() {
 }
 
 // คืนค่าเป็น { [discordId]: [campId, ...] } สำหรับค่ายที่ผู้ใช้มาร์กบนเว็บ
-export async function loadDbBookmarks() {
+export async function loadDbBookmarks(discordId) {
   if (!hasDb()) return {};
 
-  const [profiles, rows] = await Promise.all([
-    rest("profiles?select=id,discord_id&discord_id=not.is.null"),
-    rest("bookmarks?select=user_id,camp_id"),
-  ]);
+  const profiles = await loadProfiles(discordId);
+  if (discordId && profiles.length === 0) return {};
+  const rows = await restAll(
+    `bookmarks?select=user_id,camp_id${discordId ? `&${userFilter(profiles)}` : ""}`,
+    "user_id,camp_id",
+  );
 
   const discordById = new Map((profiles ?? []).map((row) => [row.id, row.discord_id]));
   const out = {};

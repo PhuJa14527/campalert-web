@@ -65,25 +65,37 @@ alter table public.profiles enable row level security;
 alter table public.notification_settings enable row level security;
 alter table public.bookmarks enable row level security;
 
+-- โปรไฟล์: อ่านได้อย่างเดียว ห้ามแก้เอง (กันคนเปลี่ยน discord_id เป็นของคนอื่น)
+-- โปรไฟล์ถูกสร้าง/อัปเดตโดย trigger handle_new_user เท่านั้น
 drop policy if exists "own profile read" on public.profiles;
 create policy "own profile read"
   on public.profiles for select
-  using (auth.uid() = id);
+  using ((select auth.uid()) = id);
 
 drop policy if exists "own profile update" on public.profiles;
-create policy "own profile update"
-  on public.profiles for update
-  using (auth.uid() = id)
-  with check (auth.uid() = id);
 
 drop policy if exists "own settings" on public.notification_settings;
 create policy "own settings"
   on public.notification_settings for all
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
 
 drop policy if exists "own bookmarks" on public.bookmarks;
 create policy "own bookmarks"
   on public.bookmarks for all
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+-- 5) ฟังก์ชัน trigger ไม่ต้องให้ผู้ใช้เรียกผ่าน API
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+
+-- 6) จำกัดความยาวข้อความ กันข้อมูลขยะ
+alter table public.bookmarks
+  drop constraint if exists bookmarks_camp_id_len;
+alter table public.bookmarks
+  add constraint bookmarks_camp_id_len check (char_length(camp_id) between 1 and 200);
+
+alter table public.notification_settings
+  drop constraint if exists notification_settings_field_len;
+alter table public.notification_settings
+  add constraint notification_settings_field_len check (char_length(field) <= 100);
