@@ -777,6 +777,9 @@ export default function CampExplorer({
     (effStatus !== "all" ? 1 : 0) +
     (bookmarkedOnly ? 1 : 0);
 
+  // ปฏิทินจะไฮไลต์วันที่มีค่ายเป็นสีเขียวเฉพาะตอนกำลังกรองหรือค้นหาอยู่
+  const isFiltering = activeFilterCount > 0 || query.trim() !== "";
+
   // นับเฉพาะตัวกรองที่ผู้ใช้เลือกเอง (ไม่นับที่เดาจากคำค้น)
   // ใช้ให้ทัวร์รู้ว่าผู้ใช้ได้ลองกดตัวกรองจริง ๆ แล้วหรือยัง
   const explicitFilterCount =
@@ -1447,7 +1450,7 @@ export default function CampExplorer({
                         ? "border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-red-900 dark:text-red-100"
                         : savedCount > 0
                           ? "border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-100"
-                          : count > 0
+                          : count > 0 && isFiltering
                             ? "border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-100"
                             : "border-zinc-200 dark:border-night-line bg-white dark:bg-night-card text-zinc-700 dark:text-zinc-300"
                   }`}
@@ -1462,7 +1465,9 @@ export default function CampExplorer({
                           ? "text-white/80"
                           : hasConflict
                             ? "text-red-600 dark:text-red-400"
-                            : "text-emerald-700 dark:text-emerald-300"
+                            : savedCount > 0 || isFiltering
+                              ? "text-emerald-700 dark:text-emerald-300"
+                              : "text-zinc-500 dark:text-zinc-400"
                       }`}
                     >
                       {count} ค่าย
@@ -1491,10 +1496,12 @@ export default function CampExplorer({
               <span className="size-2.5 rounded-full border border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/40" />
               วันจัดชนกัน
             </span>
-            <span className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-full border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40" />
-              มีค่าย
-            </span>
+            {isFiltering ? (
+              <span className="flex items-center gap-1.5">
+                <span className="size-2.5 rounded-full border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40" />
+                มีค่ายตรงตัวกรอง
+              </span>
+            ) : null}
           </div>
 
           <div className="mt-6">
