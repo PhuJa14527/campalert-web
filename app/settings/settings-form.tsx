@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SignInButton } from "@/app/account-bar";
 import { deleteMyAccount } from "@/lib/consent";
 import { getSupabase, hasSupabaseConfig } from "@/lib/supabase";
@@ -15,6 +15,9 @@ type Settings = {
   lineEnabled: boolean;
 };
 type LineLink = { displayName: string | null; isFriend: boolean };
+
+// ดึงค่าล่าสุดใหม่เป็นระยะตอนเปิดหน้าค้างไว้ เผื่อเปลี่ยนจากคำสั่งในบอท Discord
+const REFRESH_EVERY_MS = 30_000;
 
 // LINE Official Account ที่ส่งแจ้งเตือน (ใช้ทำลิงก์เพิ่มเพื่อน)
 const LINE_OA_ID = process.env.NEXT_PUBLIC_LINE_OA_ID || "@437igild";
@@ -48,6 +51,14 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
     discordEnabled: true,
     lineEnabled: true,
   });
+  // false = ยังไม่มีแถวการตั้งค่า (ยังไม่เคยตั้ง หรือปิดด้วย /stop ในบอท)
+  const [hasSettings, setHasSettings] = useState(true);
+  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  // แก้ในฟอร์มแล้วยังไม่กดบันทึก: ห้ามเอาค่าจากฐานข้อมูลมาทับ
+  const dirty = useRef(false);
+  // updated_at ของค่าที่โชว์ในฟอร์มอยู่ ใช้เทียบว่ามีคนเปลี่ยนจากที่อื่นไหม
+  const shownUpdatedAt = useRef<string | null>(null);
+  const [remoteChanged, setRemoteChanged] = useState(false);
   const [lineLink, setLineLink] = useState<LineLink | null>(null);
   const [lineBusy, setLineBusy] = useState(false);
   const [lineMessage, setLineMessage] = useState<string | null>(null);
@@ -69,7 +80,8 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
       window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
     }
 
-    void (async () => {
+    async function load() {
+      if (!supabase) return;
       const { data } = await supabase.auth.getSession();
       if (!active) return;
 
@@ -85,7 +97,7 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
       const [settingsRow, bookmarks, lineRow] = await Promise.all([
         supabase
           .from("notification_settings")
-          .select("mode, field, advance, discord_enabled, line_enabled")
+          .select("mode, field, advance, discord_enabled, line_enabled, updated_at")
           .eq("user_id", user.id)
           .maybeSingle(),
         supabase
@@ -101,29 +113,66 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
 
       if (!active) return;
 
-      if (settingsRow.data) {
-        setSettings({
-          mode: settingsRow.data.mode as Mode,
-          field: settingsRow.data.field as string,
-          advance: settingsRow.data.advance as number,
-          discordEnabled: settingsRow.data.discord_enabled !== false,
-          lineEnabled: settingsRow.data.line_enabled !== false,
-        });
+      // อ่านไม่สำเร็จ (เน็ตหลุด ฯลฯ) คงค่าที่แสดงอยู่ไว้
+      if (!settingsRow.error) {
+        const row = settingsRow.data;
+        const nextUpdatedAt = (row?.updated_at as string | undefined) ?? null;
+        if (dirty.current) {
+          // ผู้ใช้กำลังแก้อยู่ แค่บอกว่ามีค่าใหม่จากที่อื่น
+          if (shownUpdatedAt.current !== nextUpdatedAt) setRemoteChanged(true);
+        } else {
+          setHasSettings(Boolean(row));
+          shownUpdatedAt.current = nextUpdatedAt;
+          setUpdatedAt(nextUpdatedAt);
+          setRemoteChanged(false);
+          if (row) {
+            setSettings({
+              mode: row.mode as Mode,
+              field: row.field as string,
+              advance: row.advance as number,
+              discordEnabled: row.discord_enabled !== false,
+              lineEnabled: row.line_enabled !== false,
+            });
+          }
+        }
       }
-      if (lineRow.data) {
-        setLineLink({
-          displayName: (lineRow.data.display_name as string | null) ?? null,
-          isFriend: lineRow.data.is_friend === true,
-        });
+      if (!lineRow.error) {
+        setLineLink(
+          lineRow.data
+            ? {
+                displayName: (lineRow.data.display_name as string | null) ?? null,
+                isFriend: lineRow.data.is_friend === true,
+              }
+            : null,
+        );
       }
-      setBookmarkCount(bookmarks.count ?? 0);
+      if (!bookmarks.error) setBookmarkCount(bookmarks.count ?? 0);
       setStatus("signed");
-    })();
+    }
+
+    void load();
+
+    // กลับมาที่แท็บนี้ (เช่น หลังพิมพ์ /notify ใน Discord) ให้ดึงค่าล่าสุดทันที
+    const refresh = () => {
+      if (document.visibilityState === "visible") void load();
+    };
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    const timer = window.setInterval(refresh, REFRESH_EVERY_MS);
 
     return () => {
       active = false;
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+      window.clearInterval(timer);
     };
   }, []);
+
+  // เปลี่ยนค่าในฟอร์ม = มีของที่ยังไม่บันทึก
+  function edit(change: Partial<Settings>) {
+    dirty.current = true;
+    setSettings((prev) => ({ ...prev, ...change }));
+  }
 
   async function save() {
     const supabase = getSupabase();
@@ -131,6 +180,7 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
     setSaving(true);
     setMessage(null);
 
+    const savedAt = new Date().toISOString();
     const { error } = await supabase.from("notification_settings").upsert(
       {
         user_id: userId,
@@ -139,12 +189,19 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
         advance: settings.advance,
         discord_enabled: settings.discordEnabled,
         line_enabled: settings.lineEnabled,
-        updated_at: new Date().toISOString(),
+        updated_at: savedAt,
       },
       { onConflict: "user_id" },
     );
 
     setSaving(false);
+    if (!error) {
+      dirty.current = false;
+      setHasSettings(true);
+      shownUpdatedAt.current = savedAt;
+      setUpdatedAt(savedAt);
+      setRemoteChanged(false);
+    }
     setMessage(error ? `บันทึกไม่สำเร็จ: ${error.message}` : "บันทึกแล้ว ✅ จะแจ้งเตือนตามนี้");
   }
 
@@ -231,7 +288,36 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
           เข้าสู่ระบบในชื่อ <span className="font-medium text-zinc-800 dark:text-zinc-200">{discordName || "ผู้ใช้ Discord"}</span>
           {" · "}
           <span>มาร์กค่ายไว้ {bookmarkCount} ค่าย</span>
+          {hasSettings && updatedAt ? (
+            <>
+              {" · "}
+              <span>อัปเดตล่าสุด {formatUpdatedAt(updatedAt)}</span>
+            </>
+          ) : null}
         </p>
+
+        {!hasSettings ? (
+          <p className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
+            ตอนนี้ยังไม่ได้ตั้งค่าการแจ้งเตือน (หรือปิดไว้ด้วย /stop ในบอท Discord)
+            เลือกด้านล่างแล้วกดบันทึก หรือพิมพ์ /notify ในบอทเพื่อเปิด
+          </p>
+        ) : null}
+        {remoteChanged ? (
+          <p className="mt-3 rounded-xl border border-sky-300 bg-sky-50 px-3 py-2 text-sm text-sky-900 dark:border-sky-700 dark:bg-sky-950 dark:text-sky-100">
+            มีการเปลี่ยนการตั้งค่าจากที่อื่น (เช่นคำสั่งในบอท Discord) ระหว่างที่คุณแก้อยู่{" "}
+            <button
+              type="button"
+              onClick={() => {
+                dirty.current = false;
+                window.dispatchEvent(new Event("focus"));
+              }}
+              className="font-semibold underline underline-offset-2"
+            >
+              โหลดค่าล่าสุด
+            </button>{" "}
+            หรือกดบันทึกเพื่อใช้ค่าบนหน้านี้
+          </p>
+        ) : null}
 
         <fieldset className="mt-5">
           <legend className="text-sm font-medium">จะให้แจ้งเรื่องอะไร</legend>
@@ -250,7 +336,7 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
                   name="mode"
                   value={mode.id}
                   checked={settings.mode === mode.id}
-                  onChange={() => setSettings((prev) => ({ ...prev, mode: mode.id }))}
+                  onChange={() => edit({ mode: mode.id })}
                   className="sr-only"
                 />
                 <span className="block font-medium">{mode.label}</span>
@@ -271,9 +357,7 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
             <span className="font-medium">สายที่สนใจ</span>
             <select
               value={settings.field}
-              onChange={(event) =>
-                setSettings((prev) => ({ ...prev, field: event.target.value }))
-              }
+              onChange={(event) => edit({ field: event.target.value })}
               className="mt-2 w-full rounded-xl border border-zinc-300 dark:border-night-line-strong bg-white dark:bg-night-card px-3 py-2.5"
             >
               <option value="ทั้งหมด">ทุกสาย</option>
@@ -293,9 +377,7 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
                 min={1}
                 max={14}
                 value={settings.advance}
-                onChange={(event) =>
-                  setSettings((prev) => ({ ...prev, advance: Number(event.target.value) }))
-                }
+                onChange={(event) => edit({ advance: Number(event.target.value) })}
                 className="w-full accent-emerald-600 dark:accent-emerald-400"
               />
               <span className="w-14 shrink-0 rounded-lg border border-zinc-200 dark:border-night-line px-2 py-1 text-center">
@@ -325,9 +407,7 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
                 <input
                   type="checkbox"
                   checked={settings[channel.key]}
-                  onChange={(event) =>
-                    setSettings((prev) => ({ ...prev, [channel.key]: event.target.checked }))
-                  }
+                  onChange={(event) => edit({ [channel.key]: event.target.checked })}
                   className="sr-only"
                 />
                 <span aria-hidden="true">{settings[channel.key] ? "✓" : "○"}</span>
@@ -461,4 +541,15 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
       </section>
     </div>
   );
+}
+
+function formatUpdatedAt(iso: string) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleString("th-TH", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
