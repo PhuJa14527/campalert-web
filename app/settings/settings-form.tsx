@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SignInButton } from "@/app/account-bar";
+import { deleteMyAccount } from "@/lib/consent";
 import { getSupabase, hasSupabaseConfig } from "@/lib/supabase";
 
 type Mode = "new" | "deadline" | "both";
@@ -53,6 +54,8 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
   const [bookmarkCount, setBookmarkCount] = useState(0);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [deleteStep, setDeleteStep] = useState<"idle" | "confirm" | "busy">("idle");
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   useEffect(() => {
     const supabase = getSupabase();
@@ -176,6 +179,22 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
     }
     setLineLink(null);
     setLineMessage("ยกเลิกการเชื่อม LINE แล้ว จะไม่มีข้อความเข้า LINE อีก");
+  }
+
+  async function deleteAccount() {
+    const supabase = getSupabase();
+    if (!supabase) return;
+    setDeleteStep("busy");
+    setDeleteError(null);
+    const failed = await deleteMyAccount(supabase);
+    if (failed) {
+      setDeleteStep("confirm");
+      setDeleteError(failed);
+      return;
+    }
+    // โหลดหน้าใหม่ทั้งหน้า ล้างสถานะบัญชีและค่ายที่มาร์กที่ค้างในหน่วยความจำ
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign("/");
   }
 
   if (!enabled) {
@@ -395,6 +414,50 @@ export default function SettingsForm({ fields }: { fields: string[] }) {
           กดดาวที่การ์ดค่ายในหน้าแรก ค่ายที่มาร์กจะขึ้นในปฏิทิน (จุดสีเหลือง) และส่งไปบอทเพื่อแจ้งเตือน
           ถ้าอยากดูรายการทั้งหมด <Link href="/" className="text-emerald-700 dark:text-emerald-300 underline underline-offset-2">กลับไปหน้าแรก</Link>
         </p>
+      </section>
+
+      <section
+        id="delete"
+        className="scroll-mt-6 rounded-2xl border border-red-200 dark:border-red-900 bg-white dark:bg-night-card p-5 text-sm leading-6 text-zinc-600 dark:text-zinc-300"
+      >
+        <p className="font-semibold text-zinc-900 dark:text-zinc-100">ลบบัญชีและข้อมูลทั้งหมด</p>
+        <p className="mt-1">
+          ลบบัญชี การตั้งค่า ค่ายที่มาร์ก การเชื่อม LINE และบันทึกความยินยอมออกจากระบบทันที
+          ถือเป็นการถอนความยินยอม หลังลบจะไม่มีแจ้งเตือนส่งมาอีก ถ้าอยากใช้ใหม่ก็เข้าสู่ระบบใหม่ได้{" "}
+          <Link href="/privacy" className="text-emerald-700 dark:text-emerald-300 underline underline-offset-2">
+            อ่านเพิ่มเติม
+          </Link>
+        </p>
+        {deleteStep === "idle" ? (
+          <button
+            type="button"
+            onClick={() => setDeleteStep("confirm")}
+            className="mt-3 rounded-full border border-red-300 dark:border-red-800 px-4 py-2 text-sm font-semibold text-red-700 dark:text-red-300 transition hover:bg-red-50 dark:hover:bg-red-950"
+          >
+            ลบบัญชีของฉัน
+          </button>
+        ) : (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="font-medium text-red-700 dark:text-red-300">ลบถาวร กู้คืนไม่ได้ แน่ใจไหม?</span>
+            <button
+              type="button"
+              onClick={() => void deleteAccount()}
+              disabled={deleteStep === "busy"}
+              className="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-50"
+            >
+              {deleteStep === "busy" ? "กำลังลบ…" : "ใช่ ลบทั้งหมด"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setDeleteStep("idle")}
+              disabled={deleteStep === "busy"}
+              className="rounded-full border border-zinc-300 dark:border-night-line-strong px-4 py-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300"
+            >
+              ไม่ลบ
+            </button>
+          </div>
+        )}
+        {deleteError ? <p className="mt-2 text-red-700 dark:text-red-300">{deleteError}</p> : null}
       </section>
     </div>
   );

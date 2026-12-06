@@ -22,7 +22,10 @@ async function writeJson(file, value) {
 }
 
 export async function loadSettings() {
-  return readJson(SETTINGS_FILE, { users: {} });
+  const settings = await readJson(SETTINGS_FILE, { users: {} });
+  // ไฟล์เก่าเคยเก็บชื่อผู้ใช้ Discord ไว้ ไม่จำเป็นต่อการแจ้งเตือน (PDPA: เก็บเท่าที่จำเป็น)
+  for (const user of Object.values(settings.users ?? {})) delete user.name;
+  return settings;
 }
 
 export async function saveSettings(settings) {

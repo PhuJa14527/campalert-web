@@ -17,6 +17,7 @@ import {
 } from "./notify.mjs";
 import {
   deleteDbUser,
+  hasDb,
   loadDbBookmarks,
   loadDbLineUsers,
   loadDbUsers,
@@ -54,6 +55,13 @@ function summaryLines(settings) {
 
 // ปุ่ม "ตั้งค่าบนเว็บ" ใต้ข้อความตอบคำสั่ง (มีเฉพาะเมื่อตั้ง SITE_URL)
 const siteRow = () => linkRow([siteButton("ตั้งค่าบนเว็บ")]);
+
+// แจ้งผู้ใช้ที่ตั้งผ่านบอทอย่างเดียวว่าเก็บอะไร และลบได้อย่างไร (PDPA)
+function privacyNote() {
+  const site = process.env.SITE_URL?.replace(/\/$/, "");
+  const policy = site ? ` อ่านนโยบาย: ${site}/privacy` : "";
+  return `เก็บแค่รหัส Discord กับการตั้งค่านี้ เพื่อส่งแจ้งเตือน · /stop เพื่อลบ${policy}`;
+}
 
 async function refreshData() {
   if (REFRESH_HOURS <= 0) return;
@@ -165,6 +173,11 @@ async function runLineNotifications(camps, newbieIds, today, settings) {
   if (!hasLine()) return;
   const lineUsers = await loadDbLineUsers();
   settings.line ??= {};
+  // ลบสถานะของคนที่เลิกเชื่อม LINE / ปิด LINE / ลบบัญชีไปแล้ว ไม่เก็บไว้เกินจำเป็น
+  const activeLine = new Set(lineUsers.map((user) => user.userId));
+  for (const userId of Object.keys(settings.line)) {
+    if (!activeLine.has(userId)) delete settings.line[userId];
+  }
   console.log(`LINE: ตรวจ ${lineUsers.length} คนที่เชื่อม LINE และเปิดช่องทางไว้`);
 
   for (const user of lineUsers) {
@@ -210,14 +223,32 @@ async function runLineNotifications(camps, newbieIds, today, settings) {
 
 // รวมการตั้งค่าจากฐานข้อมูล (ตั้งบนเว็บ) ทับค่าที่ตั้งผ่านคำสั่ง Discord
 async function usersWithDb(settings) {
-  const users = { ...settings.users };
+  let dbOk = hasDb();
   const [dbUsers, dbBookmarks] = await Promise.all([
     loadDbUsers().catch((error) => {
+      dbOk = false;
       console.log("อ่านการตั้งค่าจากฐานข้อมูลไม่ได้ ใช้ค่าในเครื่องแทน:", error.message);
       return {};
     }),
-    loadDbBookmarks().catch(() => ({})),
+    loadDbBookmarks().catch(() => {
+      dbOk = false;
+      return {};
+    }),
   ]);
+
+  // แถวในเครื่องที่มีแค่ "แจ้งไปแล้ว" ของผู้ใช้เว็บ (ไม่มี mode = ไม่ได้ตั้งผ่าน /notify)
+  // ถ้าผู้ใช้ลบบัญชีหรือเลิกตั้งค่าไปแล้ว ลบทิ้งด้วย ไม่เก็บรหัส Discord ไว้เกินจำเป็น
+  if (dbOk) {
+    let pruned = false;
+    for (const [discordId, user] of Object.entries(settings.users)) {
+      if (user.mode || dbUsers[discordId] || dbBookmarks[discordId]?.length) continue;
+      delete settings.users[discordId];
+      pruned = true;
+    }
+    if (pruned) await saveSettings(settings);
+  }
+
+  const users = { ...settings.users };
 
   for (const [discordId, config] of Object.entries(dbUsers)) {
     users[discordId] = {
@@ -275,7 +306,6 @@ async function handleCommand(interaction) {
           mode,
           field,
           advance,
-          name: interaction.user.username,
           sent: settings.users[interaction.user.id]?.sent ?? {},
         });
 
@@ -306,7 +336,9 @@ async function handleCommand(interaction) {
         infoEmbed(
           "✅ ตั้งค่าแล้ว",
           [...summaryLines(user), "", dmNote],
-          savedToDb ? "บันทึกในบัญชีเว็บแล้ว ดูได้ที่หน้า ตั้งค่าการแจ้งเตือน" : undefined,
+          savedToDb
+            ? "บันทึกในบัญชีเว็บแล้ว ดูได้ที่หน้า ตั้งค่าการแจ้งเตือน"
+            : privacyNote(),
         ),
       ],
       components: siteRow(),
