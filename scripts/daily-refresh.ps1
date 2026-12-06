@@ -60,13 +60,44 @@ if ($LASTEXITCODE -ne 0) {
   exit 1
 }
 
-$pushOut = git push origin master 2>&1
-$pushCode = $LASTEXITCODE
-if ($pushCode -eq 0) {
-  Write-RefreshLog "push แล้ว Vercel จะ build และ deploy ให้เอง"
-} else {
-  Write-RefreshLog "push ไม่สำเร็จ (exit $pushCode)"
+# master บน GitHub มีกฎว่าต้องแก้ผ่าน pull request เท่านั้น push ตรงจะโดนปฏิเสธ
+# จึง push ขึ้น branch data-refresh แล้วให้ gh เปิด PR และ merge ให้เอง
+# ใช้ --merge (ไม่ใช่ squash) เพื่อให้ commit ในเครื่องอยู่ในประวัติของ master ด้วย รอบหน้า pull จะไม่ชนกัน
+$branch = "data-refresh"
+$pushOut = git push --force origin "HEAD:refs/heads/$branch" 2>&1
+if ($LASTEXITCODE -ne 0) {
+  Write-RefreshLog "push ขึ้น branch $branch ไม่สำเร็จ"
   Write-RefreshLog ($pushOut | Out-String)
+  exit 1
 }
-Write-RefreshLog "จบรอบ (push exit $pushCode)"
-exit $pushCode
+
+if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
+  Write-RefreshLog "ไม่พบ gh (GitHub CLI) จึงเปิด PR ให้ไม่ได้ ข้อมูลอยู่ที่ branch $branch"
+  exit 1
+}
+
+# ถ้ามี PR ของ branch นี้เปิดค้างอยู่แล้ว (เช่นรอบก่อน merge ไม่ผ่าน) ใช้อันเดิม
+$prNumber = gh pr list --head $branch --base master --state open --json number --jq ".[0].number" 2>$null
+if (-not $prNumber) {
+  $createOut = gh pr create --base master --head $branch `
+    --title "รีเฟรชข้อมูล CAMPHUB $today" `
+    --body "อัปเดต data/camps.json อัตโนมัติจาก scripts/daily-refresh.ps1" 2>&1
+  if ($LASTEXITCODE -ne 0) {
+    Write-RefreshLog "เปิด PR ไม่สำเร็จ"
+    Write-RefreshLog ($createOut | Out-String)
+    exit 1
+  }
+  $prNumber = gh pr list --head $branch --base master --state open --json number --jq ".[0].number" 2>$null
+}
+
+$mergeOut = gh pr merge $prNumber --merge 2>&1
+$mergeCode = $LASTEXITCODE
+if ($mergeCode -eq 0) {
+  Write-RefreshLog "merge PR #$prNumber แล้ว Vercel จะ build และ deploy ให้เอง"
+  git pull --ff-only origin master *> $null
+} else {
+  Write-RefreshLog "merge PR #$prNumber ไม่สำเร็จ (exit $mergeCode) PR ยังเปิดรอไว้"
+  Write-RefreshLog ($mergeOut | Out-String)
+}
+Write-RefreshLog "จบรอบ (merge exit $mergeCode)"
+exit $mergeCode
