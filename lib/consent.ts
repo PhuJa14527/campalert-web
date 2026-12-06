@@ -5,15 +5,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 // เปลี่ยนเลขนี้เมื่อแก้นโยบายความเป็นส่วนตัวในเรื่องที่ต้องขอความยินยอมใหม่
 export const POLICY_VERSION = "2026-12-06";
 
-export type AgeGroup = "under10-guardian" | "10-19" | "20+";
-
 const PENDING_KEY = "campalert.pendingConsent";
 
-type Pending = { version: string; ageGroup: AgeGroup; at: string };
+type Pending = { version: string; at: string };
 
 // กดยินยอมก่อนไปหน้า Discord แล้วจำไว้ในเครื่อง กลับมาล็อกอินสำเร็จค่อยบันทึกลงบัญชี
-export function rememberConsent(ageGroup: AgeGroup) {
-  const value: Pending = { version: POLICY_VERSION, ageGroup, at: new Date().toISOString() };
+export function rememberConsent() {
+  const value: Pending = { version: POLICY_VERSION, at: new Date().toISOString() };
   try {
     window.localStorage.setItem(PENDING_KEY, JSON.stringify(value));
   } catch {
@@ -32,11 +30,11 @@ function readPending(): Pending | null {
   }
 }
 
-export async function saveConsent(supabase: SupabaseClient, userId: string, ageGroup: AgeGroup) {
+export async function saveConsent(supabase: SupabaseClient, userId: string) {
   const { error } = await supabase
     .from("consents")
     .upsert(
-      { user_id: userId, policy_version: POLICY_VERSION, age_group: ageGroup },
+      { user_id: userId, policy_version: POLICY_VERSION },
       { onConflict: "user_id,policy_version", ignoreDuplicates: true },
     );
   return !error;
@@ -50,7 +48,7 @@ export async function consentStatus(
 ): Promise<"ok" | "missing" | "unknown"> {
   const pending = readPending();
   if (pending) {
-    const saved = await saveConsent(supabase, userId, pending.ageGroup);
+    const saved = await saveConsent(supabase, userId);
     if (saved) {
       window.localStorage.removeItem(PENDING_KEY);
       return "ok";

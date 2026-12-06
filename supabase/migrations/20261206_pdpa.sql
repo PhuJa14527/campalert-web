@@ -2,11 +2,9 @@
 -- รันซ้ำได้ ไม่พัง
 
 -- 1) บันทึกว่าใครกดยินยอมนโยบายฉบับไหน เมื่อไร (ใช้พิสูจน์ความยินยอมตาม PDPA มาตรา 19)
---    age_group: '10-19' = อายุ 10 ถึงต่ำกว่า 20 ปี, '20+' = 20 ปีขึ้นไป, 'under10-guardian' = ผู้ปกครองยินยอมแทน
 create table if not exists public.consents (
   user_id uuid not null references auth.users(id) on delete cascade,
   policy_version text not null check (char_length(policy_version) between 1 and 20),
-  age_group text not null check (age_group in ('under10-guardian', '10-19', '20+')),
   consented_at timestamptz not null default now(),
   primary key (user_id, policy_version)
 );

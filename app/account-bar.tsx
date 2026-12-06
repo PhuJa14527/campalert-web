@@ -18,7 +18,7 @@ function readAccount(session: Session | null): Account | null {
   };
 }
 
-// กดแล้วต้องเลือกช่วงอายุและติ๊กยินยอมก่อน ถึงจะไปหน้า Discord ได้ (PDPA: ความยินยอมต้องชัดเจน)
+// กดแล้วต้องติ๊กยินยอมก่อน ถึงจะไปหน้า Discord ได้ (PDPA: ความยินยอมต้องชัดเจน)
 export function SignInButton({ label = "เข้าสู่ระบบด้วย Discord" }: { label?: string }) {
   const isDefault = label === "เข้าสู่ระบบด้วย Discord";
   const [open, setOpen] = useState(false);
@@ -42,8 +42,8 @@ export function SignInButton({ label = "เข้าสู่ระบบด้�
         <Modal label="ยินยอมก่อนเข้าสู่ระบบ">
           <ConsentForm
             agreeLabel="ยินยอมและเข้าสู่ระบบด้วย Discord"
-            onAgree={(ageGroup) => {
-              rememberConsent(ageGroup);
+            onAgree={() => {
+              rememberConsent();
               signInWithDiscord();
             }}
             onCancel={() => setOpen(false)}
@@ -67,11 +67,11 @@ function ConsentPrompt({ userId, onDone }: { userId: string; onDone: () => void 
         agreeLabel="ยินยอมและใช้งานต่อ"
         cancelLabel="ไม่ยินยอม ออกจากระบบ"
         busy={busy}
-        onAgree={async (ageGroup) => {
+        onAgree={async () => {
           const supabase = getSupabase();
           if (!supabase) return;
           setBusy(true);
-          const ok = await saveConsent(supabase, userId, ageGroup);
+          const ok = await saveConsent(supabase, userId);
           setBusy(false);
           if (ok) onDone();
           else setError("บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง");
