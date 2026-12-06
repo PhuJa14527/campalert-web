@@ -19,7 +19,8 @@ security definer
 set search_path = public
 as $$
 begin
-  insert into public.profiles (id, discord_id, display_name, avatar_url)
+  -- ไม่เก็บรูปโปรไฟล์ (PDPA: เก็บเท่าที่จำเป็น) คอลัมน์ avatar_url คงไว้เพื่อไม่ให้ของเดิมพัง
+  insert into public.profiles (id, discord_id, display_name)
   values (
     new.id,
     new.raw_user_meta_data->>'provider_id',
@@ -27,13 +28,11 @@ begin
       new.raw_user_meta_data->>'user_name',
       new.raw_user_meta_data->>'full_name',
       new.raw_user_meta_data->>'name'
-    ),
-    new.raw_user_meta_data->>'avatar_url'
+    )
   )
   on conflict (id) do update set
     discord_id = excluded.discord_id,
-    display_name = excluded.display_name,
-    avatar_url = excluded.avatar_url;
+    display_name = excluded.display_name;
   return new;
 end;
 $$;
@@ -101,3 +100,4 @@ alter table public.notification_settings
   add constraint notification_settings_field_len check (char_length(field) <= 100);
 
 -- 7) แจ้งเตือนผ่าน LINE: ดู supabase/migrations/20261205_line_alerts.sql
+-- 8) PDPA (บันทึกความยินยอม, เลิกเก็บรูปโปรไฟล์): ดู supabase/migrations/20261206_pdpa.sql
