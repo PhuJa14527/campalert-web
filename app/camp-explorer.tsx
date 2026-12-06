@@ -1535,9 +1535,10 @@ export default function CampExplorer({
                             ) : null}
                           </p>
                           <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                            วันจัด{" "}
                             {camp.startDate && camp.endDate
                               ? formatRange(camp.startDate, camp.endDate)
-                              : "ยังไม่ระบุวันจัด"}{" "}
+                              : "ยังไม่ระบุ"}{" "}
                             · {camp.location || "ไม่ระบุสถานที่"}
                           </p>
                         </div>
