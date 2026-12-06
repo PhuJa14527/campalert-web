@@ -165,10 +165,18 @@ async function runLineNotifications(camps, newbieIds, today, settings) {
   if (!hasLine()) return;
   const lineUsers = await loadDbLineUsers();
   settings.line ??= {};
+  console.log(`LINE: ตรวจ ${lineUsers.length} คนที่เชื่อม LINE และเปิดช่องทางไว้`);
 
   for (const user of lineUsers) {
     const state = settings.line[user.userId] ?? {};
-    const pending = pendingFor({ ...user, sent: state.sent }, camps, newbieIds, today);
+    // ค่ายใหม่นับว่า "ใหม่" แค่รอบเดียว ถ้ารอบนั้นส่ง LINE ไม่สำเร็จ จำไว้ส่งรอบหน้า (retryNew)
+    const newIds = new Set([...newbieIds, ...(state.retryNew ?? [])]);
+    const pending = pendingFor({ ...user, sent: state.sent }, camps, newIds, today);
+    const failed = async () => {
+      const retryNew = pending.filter((item) => item.reason === "new").map((item) => item.camp.id);
+      settings.line[user.userId] = { ...state, retryNew };
+      await saveSettings(settings);
+    };
     if (pending.length === 0) continue;
 
     // ยังไม่เป็นเพื่อนกับ OA = ส่งไม่ถึง เช็คก่อนจะได้ไม่เปลืองโควต้า และอัปเดตสถานะให้หน้าเว็บ
@@ -178,6 +186,7 @@ async function runLineNotifications(camps, newbieIds, today, settings) {
     }
     if (friend === false) {
       console.log(`ข้าม LINE ${user.userId}: ยังไม่ได้เพิ่ม CampAlert เป็นเพื่อน`);
+      await failed();
       continue;
     }
 
@@ -185,6 +194,7 @@ async function runLineNotifications(camps, newbieIds, today, settings) {
       await pushCamps(user.lineUserId, pending);
     } catch (error) {
       console.log(`ส่ง LINE ให้ ${user.userId} ไม่ได้: ${error.message}`);
+      await failed();
       if (error instanceof LineQuotaError) return;
       continue;
     }
@@ -374,6 +384,11 @@ async function main() {
 
   client.once(Events.ClientReady, (readyClient) => {
     console.log(`บอทออนไลน์แล้ว: ${readyClient.user.tag}`);
+    console.log(
+      hasLine()
+        ? "LINE: เปิดใช้งาน (มี LINE_CHANNEL_ACCESS_TOKEN)"
+        : "LINE: ปิดอยู่ ไม่มี LINE_CHANNEL_ACCESS_TOKEN ใน Variables ของ service นี้",
+    );
     startScheduler();
   });
 
