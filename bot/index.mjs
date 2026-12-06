@@ -165,6 +165,7 @@ async function runLineNotifications(camps, newbieIds, today, settings) {
   if (!hasLine()) return;
   const lineUsers = await loadDbLineUsers();
   settings.line ??= {};
+  console.log(`LINE: ตรวจ ${lineUsers.length} คนที่เชื่อม LINE และเปิดช่องทางไว้`);
 
   for (const user of lineUsers) {
     const state = settings.line[user.userId] ?? {};
@@ -374,6 +375,11 @@ async function main() {
 
   client.once(Events.ClientReady, (readyClient) => {
     console.log(`บอทออนไลน์แล้ว: ${readyClient.user.tag}`);
+    console.log(
+      hasLine()
+        ? "LINE: เปิดใช้งาน (มี LINE_CHANNEL_ACCESS_TOKEN)"
+        : "LINE: ปิดอยู่ ไม่มี LINE_CHANNEL_ACCESS_TOKEN ใน Variables ของ service นี้",
+    );
     startScheduler();
   });
 
