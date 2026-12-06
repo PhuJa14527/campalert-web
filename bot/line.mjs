@@ -2,7 +2,7 @@
 // แพ็กเกจฟรีส่งได้ 300 ข้อความต่อเดือน นับ 1 ต่อผู้รับ 1 คนต่อการ push 1 ครั้ง
 // เลยรวมค่ายทั้งหมดของคนหนึ่งในรอบนั้นเป็นการ์ดเลื่อนข้าง (carousel) แล้ว push ครั้งเดียว
 
-import { EMBED_COLOR, campDates, cut, formatDay, validUrl } from "./notify.mjs";
+import { DEADLINE_LABEL, EMBED_COLOR, EVENT_LABEL, campDates, cut, formatDay, validUrl } from "./notify.mjs";
 
 const API = "https://api.line.me/v2/bot";
 const TOKEN = process.env.LINE_CHANNEL_ACCESS_TOKEN;
@@ -47,14 +47,25 @@ function reasonText(reason, advance) {
   return "🆕 ค่ายใหม่เพิ่งเปิดรับสมัคร";
 }
 
-function row(icon, value) {
+function row(icon, value, label) {
   return {
     type: "box",
     layout: "baseline",
     spacing: "sm",
     contents: [
       { type: "text", text: icon, size: "sm", flex: 0 },
-      { type: "text", text: value, size: "sm", color: "#52525b", wrap: true, flex: 1 },
+      label
+        ? {
+            type: "text",
+            size: "sm",
+            wrap: true,
+            flex: 1,
+            contents: [
+              { type: "span", text: `${label}: `, weight: "bold", color: "#27272a" },
+              { type: "span", text: value, color: "#52525b" },
+            ],
+          }
+        : { type: "text", text: value, size: "sm", color: "#52525b", wrap: true, flex: 1 },
     ],
   };
 }
@@ -75,11 +86,11 @@ function uriButton(label, url, primary) {
 export function campBubble(camp, reason, advance) {
   const rows = [
     row("🏷️", cut(`${camp.type} · ${camp.field}`, 80)),
-    row("📅", campDates(camp)),
+    row("📅", campDates(camp), EVENT_LABEL),
+    row("📝", camp.deadline ? formatDay(camp.deadline) : "ไม่ระบุ", DEADLINE_LABEL),
     row("📍", cut(camp.location || "ไม่ระบุสถานที่", 120)),
     row("💰", cut(camp.fee || "ไม่ระบุค่าใช้จ่าย", 80)),
   ];
-  if (camp.deadline) rows.push(row("📝", `ปิดรับสมัคร ${formatDay(camp.deadline)}`));
 
   const buttons = [
     uriButton("ดูบน CAMPHUB", camp.sourceUrl, true),

@@ -103,8 +103,12 @@ export function formatDay(iso) {
   return thaiDate.format(new Date(Date.UTC(year, month - 1, day, 12)));
 }
 
+// ป้ายกำกับวันที่ ใช้ให้ตรงกันทั้ง Discord, LINE และเว็บ จะได้ไม่สับสนว่าเป็นวันจัดหรือวันปิดรับสมัคร
+export const EVENT_LABEL = "วันจัดค่าย";
+export const DEADLINE_LABEL = "วันปิดรับสมัคร";
+
 export function campDates(camp) {
-  if (!camp.startDate || !camp.endDate) return "ยังไม่ระบุวันจัด";
+  if (!camp.startDate || !camp.endDate) return "ยังไม่ระบุ";
   return camp.startDate === camp.endDate
     ? formatDay(camp.startDate)
     : `${formatDay(camp.startDate)} - ${formatDay(camp.endDate)}`;
@@ -113,8 +117,7 @@ export function campDates(camp) {
 // บรรทัดหัวข้อของแต่ละเหตุผลที่แจ้ง
 function reasonLine(camp, reason, advance) {
   if (reason === "deadline") {
-    const day = camp.deadline ? ` (${formatDay(camp.deadline)})` : "";
-    return `⏰ **ปิดรับสมัครในอีก ${advance} วัน**${day}`;
+    return `⏰ **ปิดรับสมัครในอีก ${advance} วัน**`;
   }
   if (reason === "bookmark") {
     return advance <= 0
@@ -129,16 +132,12 @@ export function messageBody(camp, reason, advance) {
   const lines = [
     `**${camp.title}**`,
     `${camp.type} · ${camp.field}`,
-    `จัด ${campDates(camp)} · ${camp.location || "ไม่ระบุสถานที่"}`,
+    `📅 ${EVENT_LABEL}: ${campDates(camp)}`,
+    `📝 ${DEADLINE_LABEL}: ${camp.deadline ? formatDay(camp.deadline) : "ไม่ระบุ"}`,
+    `📍 ${camp.location || "ไม่ระบุสถานที่"}`,
     `ค่าใช้จ่าย ${camp.fee || "ไม่ระบุ"}`,
   ];
-  if (camp.deadline) {
-    lines.push(
-      reason === "deadline"
-        ? `⏰ ปิดรับสมัครในอีก ${advance} วัน (${formatDay(camp.deadline)})`
-        : `ปิดรับสมัคร ${formatDay(camp.deadline)}`,
-    );
-  }
+  if (reason === "deadline") lines.push(`⏰ ปิดรับสมัครในอีก ${advance} วัน`);
   if (reason === "bookmark") {
     lines.push(
       advance <= 0
@@ -193,13 +192,11 @@ export function campEmbed(camp, reason, advance) {
     reasonLine(camp, reason, advance),
     "",
     `🏷️ ${camp.type} · ${camp.field}`,
-    `📅 ${campDates(camp)}`,
+    `📅 **${EVENT_LABEL}:** ${campDates(camp)}`,
+    `📝 **${DEADLINE_LABEL}:** ${camp.deadline ? formatDay(camp.deadline) : "ไม่ระบุ"}`,
     `📍 ${cut(camp.location || "ไม่ระบุสถานที่", 120)}`,
     `💰 ${cut(camp.fee || "ไม่ระบุค่าใช้จ่าย", 80)}`,
   ];
-  if (camp.deadline && reason !== "deadline") {
-    lines.push(`📝 ปิดรับสมัคร ${formatDay(camp.deadline)}`);
-  }
   return {
     color: EMBED_COLOR,
     title: cut(`🏕️ ${camp.title}`, 256),
