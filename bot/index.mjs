@@ -169,7 +169,14 @@ async function runLineNotifications(camps, newbieIds, today, settings) {
 
   for (const user of lineUsers) {
     const state = settings.line[user.userId] ?? {};
-    const pending = pendingFor({ ...user, sent: state.sent }, camps, newbieIds, today);
+    // ค่ายใหม่นับว่า "ใหม่" แค่รอบเดียว ถ้ารอบนั้นส่ง LINE ไม่สำเร็จ จำไว้ส่งรอบหน้า (retryNew)
+    const newIds = new Set([...newbieIds, ...(state.retryNew ?? [])]);
+    const pending = pendingFor({ ...user, sent: state.sent }, camps, newIds, today);
+    const failed = async () => {
+      const retryNew = pending.filter((item) => item.reason === "new").map((item) => item.camp.id);
+      settings.line[user.userId] = { ...state, retryNew };
+      await saveSettings(settings);
+    };
     if (pending.length === 0) continue;
 
     // ยังไม่เป็นเพื่อนกับ OA = ส่งไม่ถึง เช็คก่อนจะได้ไม่เปลืองโควต้า และอัปเดตสถานะให้หน้าเว็บ
@@ -179,6 +186,7 @@ async function runLineNotifications(camps, newbieIds, today, settings) {
     }
     if (friend === false) {
       console.log(`ข้าม LINE ${user.userId}: ยังไม่ได้เพิ่ม CampAlert เป็นเพื่อน`);
+      await failed();
       continue;
     }
 
@@ -186,6 +194,7 @@ async function runLineNotifications(camps, newbieIds, today, settings) {
       await pushCamps(user.lineUserId, pending);
     } catch (error) {
       console.log(`ส่ง LINE ให้ ${user.userId} ไม่ได้: ${error.message}`);
+      await failed();
       if (error instanceof LineQuotaError) return;
       continue;
     }
