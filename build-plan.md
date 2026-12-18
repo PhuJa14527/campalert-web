@@ -69,6 +69,11 @@
   - ทดสอบจาก Vercel function (region iad1) ก็ได้ 403 เหมือนกัน
   - มีแต่เน็ตบ้านซึ่งเป็น IP ผู้ใช้จริงที่เข้าได้ จึงต้องดึงจากเครื่องนี้ และใช้ GitHub เป็นที่เก็บโค้ด + สั่ง deploy เท่านั้น
   - ถ้าอยากให้รีเฟรชได้โดยไม่ต้องเปิดคอม ต้องติดต่อ CAMPHUB ขออนุญาตหรือขอ API แล้วจึงย้ายไปรันบนคลาวด์ได้
+- ปุ่มรีเฟรชของแอดมิน (ไม่ต้องเปิดคอม): หน้า `/admin` ล็อกอินด้วยลิงก์ทางอีเมล เฉพาะอีเมลใน env `ADMIN_EMAILS`
+  - กดรีเฟรชแล้ว iPad เปิดคำสั่งลัด `CampAlert Refresh` ให้ดึงหน้า CAMPHUB จากเน็ตของ iPad เอง (Cloudflare ไม่บล็อก IP บ้าน/มือถือ) แล้วส่ง HTML มาที่ `/api/refresh/<รหัสรอบ>/page`
+  - เว็บแยกข้อมูลด้วย `scripts/camphub-core.mjs` ตัวเดียวกับสคริปต์ในคอม แล้ว `/finish` commit `data/camps.json` ขึ้น branch `data-refresh` เปิด PR และ merge ให้ Vercel deploy (ต้องตั้ง `GITHUB_TOKEN` ใน Vercel)
+  - ตารางที่ใช้: `refresh_runs`, `refresh_pages` (`supabase/migrations/20261218_admin_refresh.sql`) ข้อมูลรายหน้าถูกลบเมื่อจบรอบ
+  - วิธีตั้งคำสั่งลัดอยู่ในหน้า `/admin` (ทำครั้งเดียว)
 - `.github/workflows/ci.yml` ทำหน้าที่แทน: ทุกครั้งที่ push/PR เข้า `master` จะรัน `npm ci` → `tsc --noEmit` → `eslint` → `npm run build` กันโค้ดที่ build ไม่ผ่านหลุดขึ้นเว็บ
 - บอทดิสคอร์ดตั้ง `REFRESH_HOURS=0` ใน `.env.local` ไม่ดึง CAMPHUB ซ้ำเอง ใช้ `data/camps.json` ที่ task รีเฟรชให้ (ลดการยิงเว็บซ้ำ) ก่อนเปิดบอทให้ `git pull` เอาข้อมูลล่าสุดก่อน
 - เว็บโชว์วันที่ดึงล่าสุด + จำนวนลิงก์ที่พบ เพื่อให้รู้ว่าข้อมูลสดแค่ไหน
