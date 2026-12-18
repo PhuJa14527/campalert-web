@@ -13,7 +13,7 @@ function readAccount(session: Session | null): Account | null {
   if (!session) return null;
   const meta = session.user.user_metadata ?? {};
   return {
-    name: meta.user_name ?? meta.full_name ?? meta.name ?? "ผู้ใช้ Discord",
+    name: meta.user_name ?? meta.full_name ?? meta.name ?? session.user.email?.split("@")[0] ?? "ผู้ใช้ Discord",
     avatar: meta.avatar_url ?? null,
   };
 }
