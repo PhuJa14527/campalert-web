@@ -1,0 +1,169 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { getSupabase, hasSupabaseConfig, signOut } from "@/lib/supabase";
+
+type Status = "loading" | "anon" | "not-admin" | "admin";
+
+const card =
+  "rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-card";
+const primaryButton =
+  "w-full rounded-full bg-emerald-700 px-5 py-3 text-base font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-50 dark:bg-emerald-600 dark:hover:bg-emerald-500";
+
+function formatThai(iso: string) {
+  return new Intl.DateTimeFormat("th-TH", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Asia/Bangkok",
+  }).format(new Date(iso));
+}
+
+async function authHeader() {
+  const supabase = getSupabase();
+  const { data } = (await supabase?.auth.getSession()) ?? { data: { session: null } };
+  const token = data.session?.access_token;
+  return token ? { Authorization: `Bearer ${token}` } : null;
+}
+
+function EmailSignIn() {
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    const supabase = getSupabase();
+    if (!supabase || !email.trim()) return;
+    setBusy(true);
+    setError(null);
+    const res = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    if (!res.ok) {
+      setBusy(false);
+      setError("ตอนนี้ส่งลิงก์ไม่ได้ ลองใหม่อีกครั้ง");
+      return;
+    }
+    // ไม่สร้างบัญชีใหม่จากตรงนี้ บัญชีแอดมินถูกสร้างไว้แล้วโดย /api/admin/login
+    await supabase.auth.signInWithOtp({
+      email: email.trim(),
+      options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/admin` },
+    });
+    setBusy(false);
+    setSent(true);
+  }
+
+  if (sent) {
+    return (
+      <div className={card}>
+        <p className="font-semibold">เช็กอีเมลได้เลย</p>
+        <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+          ถ้าอีเมลนี้เป็นแอดมิน จะได้ลิงก์เข้าสู่ระบบภายในไม่กี่นาที
+          เปิดลิงก์ในเครื่องเดียวกับที่ขอ (เช่นใน iPad เครื่องนี้)
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className={card}>
+      <label htmlFor="admin-email" className="text-sm font-semibold">
+        เข้าสู่ระบบแอดมินด้วยอีเมล
+      </label>
+      <input
+        id="admin-email"
+        type="email"
+        required
+        autoComplete="email"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+        className="mt-2 w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-base dark:border-night-line-strong dark:bg-night"
+        placeholder="you@example.com"
+      />
+      <button type="submit" disabled={busy} className={`${primaryButton} mt-4`}>
+        {busy ? "กำลังส่ง…" : "ส่งลิงก์เข้าสู่ระบบ"}
+      </button>
+      {error ? <p className="mt-3 text-sm text-red-700 dark:text-red-300">{error}</p> : null}
+    </form>
+  );
+}
+
+function RefreshCard({ fetchedAt, campCount }: { fetchedAt: string; campCount: number }) {
+  return (
+    <div className={card}>
+      <p className="text-sm text-zinc-500 dark:text-zinc-400">ข้อมูลบนเว็บตอนนี้</p>
+      <p className="mt-1 font-semibold">
+        {campCount} ค่าย · อัปเดต {formatThai(fetchedAt)}
+      </p>
+      <button type="button" disabled className={`${primaryButton} mt-5`}>
+        รีเฟรชข้อมูลตอนนี้
+      </button>
+      <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">กำลังทำส่วนนี้อยู่</p>
+    </div>
+  );
+}
+
+export default function AdminPanel({ fetchedAt, campCount }: { fetchedAt: string; campCount: number }) {
+  const [status, setStatus] = useState<Status>("loading");
+
+  useEffect(() => {
+    const supabase = getSupabase();
+    if (!supabase) return;
+    let active = true;
+
+    async function check() {
+      const headers = await authHeader();
+      if (!headers) {
+        if (active) setStatus("anon");
+        return;
+      }
+      const res = await fetch("/api/admin/me", { headers, cache: "no-store" });
+      const body = (await res.json().catch(() => ({}))) as { admin?: boolean };
+      if (active) setStatus(body.admin ? "admin" : "not-admin");
+    }
+
+    void check();
+    const { data: listener } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT") void check();
+    });
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  if (!hasSupabaseConfig()) {
+    return <p className="text-sm">เว็บนี้ยังไม่ได้ตั้งค่า Supabase</p>;
+  }
+  if (status === "loading") {
+    return <p className="text-sm text-zinc-500 dark:text-zinc-400">กำลังเช็กบัญชี…</p>;
+  }
+  if (status === "anon") return <EmailSignIn />;
+  if (status === "not-admin") {
+    return (
+      <div className={card}>
+        <p className="font-semibold">บัญชีนี้ไม่ใช่แอดมิน</p>
+        <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+          ออกจากระบบแล้วเข้าใหม่ด้วยอีเมลแอดมิน
+        </p>
+        <button type="button" onClick={() => void signOut()} className="mt-3 text-sm underline">
+          ออกจากระบบ
+        </button>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-4">
+      <RefreshCard fetchedAt={fetchedAt} campCount={campCount} />
+      <button type="button" onClick={() => void signOut()} className="text-sm text-zinc-500 underline dark:text-zinc-400">
+        ออกจากระบบแอดมิน
+      </button>
+    </div>
+  );
+}
