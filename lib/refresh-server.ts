@@ -1,9 +1,10 @@
 // ใช้ฝั่งเซิร์ฟเวอร์เท่านั้น: รอบรีเฟรชที่ iPad ดึงหน้า CAMPHUB แล้วส่งมาให้เว็บ
 //
-// ลำดับ (คำสั่งลัดใน iPad เป็นคนเรียก ทุก URL ขึ้นต้นด้วย /api/refresh/<รหัสรอบ>):
-// 1) GET  /urls     ครั้งแรกได้หน้า list ของ CAMPHUB ครั้งที่สองได้หน้าค่ายที่เจอใน list
-// 2) POST /page?url=<หน้าที่ดึงมา>  ส่ง HTML ของหน้านั้น เว็บแยกข้อมูลเก็บไว้
-// 3) POST /finish   รวมเป็น data/camps.json แล้ว commit ขึ้น GitHub ให้ Vercel deploy
+// คำสั่งลัดใน iPad ใช้ลิงก์เดียวทั้งรอบ /api/refresh/<รหัสรอบ> (ไม่ต้องต่อข้อความใน Shortcuts)
+// - GET ครั้งที่ 1 ได้หน้า list ของ CAMPHUB, ครั้งที่ 2 ได้หน้าค่ายที่เจอใน list (บรรทัดละ 1 URL)
+// - POST ส่ง HTML ของหน้าที่ดึงมาทีละหน้า ตามลำดับรายการที่เพิ่งได้ไป เว็บแยกข้อมูลเก็บไว้
+// - GET ครั้งที่ 3 รวมเป็น data/camps.json แล้ว commit ขึ้น GitHub ให้ Vercel deploy คืนข้อความผลลัพธ์
+// (ยังรองรับแบบเดิม /urls, /page?url=, /finish ด้วย)
 import { createHash, randomBytes } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import type { ServerSupabaseConfig } from "@/lib/supabase-server";
@@ -30,6 +31,9 @@ export type RefreshRun = {
   message: string | null;
   pr_url: string | null;
   camp_count: number | null;
+  gets: number;
+  urls: string[] | null;
+  cursor: number;
   created_at: string;
   finished_at: string | null;
 };
@@ -56,7 +60,7 @@ export async function createRun(db: Db, userId: string) {
   return { id: data.id as string, token };
 }
 
-const RUN_COLUMNS = "id, phase, message, pr_url, camp_count, created_at, finished_at";
+const RUN_COLUMNS = "id, phase, message, pr_url, camp_count, gets, urls, cursor, created_at, finished_at";
 
 export async function runByToken(db: Db, token: string) {
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(token)) return null;
@@ -123,6 +127,39 @@ export async function nextUrls(db: Db, run: RefreshRun) {
   }
   if (run.phase === "camps") return [...(await listItems(db, run.id)).keys()];
   return [];
+}
+
+/**
+ * GET ของลิงก์รอบ: ครั้งที่ 1 คืนหน้า list ครั้งที่ 2 คืนหน้าค่าย ครั้งต่อไปจบรอบ
+ * จำรายการที่ส่งไปไว้ เพื่อให้ POST ถัดไปจับคู่ HTML กับหน้าได้ตามลำดับ
+ */
+export async function step(db: Db, run: RefreshRun) {
+  const { data } = await db
+    .from("refresh_runs")
+    .update({ gets: run.gets + 1 })
+    .eq("id", run.id)
+    .eq("gets", run.gets)
+    .select("id");
+  // มีคำขอซ้อนกันมา (ไม่ควรเกิดเพราะคำสั่งลัดทำทีละขั้น) ให้ลองใหม่
+  if (!data?.length) return { kind: "busy" as const };
+
+  if (run.gets >= 2) return { kind: "finish" as const, result: await finish(db, run) };
+  const urls = await nextUrls(db, run);
+  await db.from("refresh_runs").update({ urls, cursor: 0 }).eq("id", run.id);
+  return { kind: "urls" as const, urls };
+}
+
+/** POST ที่ไม่บอก url: ใช้หน้าถัดไปตามลำดับรายการที่ส่งไปล่าสุด */
+export async function claimNextUrl(db: Db, run: RefreshRun) {
+  const urls = run.urls ?? [];
+  if (run.cursor >= urls.length) return null;
+  const { data } = await db
+    .from("refresh_runs")
+    .update({ cursor: run.cursor + 1 })
+    .eq("id", run.id)
+    .eq("cursor", run.cursor)
+    .select("id");
+  return data?.length ? urls[run.cursor] : null;
 }
 
 // Cloudflare ตอบหน้า "Just a moment..." แทนหน้าจริงเมื่อบล็อก
