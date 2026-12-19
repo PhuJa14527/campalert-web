@@ -74,6 +74,7 @@
   - เว็บแยกข้อมูลด้วย `scripts/camphub-core.mjs` ตัวเดียวกับสคริปต์ในคอม แล้ว `/finish` commit `data/camps.json` ขึ้น branch `data-refresh` เปิด PR และ merge ให้ Vercel deploy (ต้องตั้ง `GITHUB_TOKEN` ใน Vercel)
   - ตารางที่ใช้: `refresh_runs`, `refresh_pages` (`supabase/migrations/20261218_admin_refresh.sql`) ข้อมูลรายหน้าถูกลบเมื่อจบรอบ
   - วิธีตั้งคำสั่งลัดอยู่ในหน้า `/admin` (ทำครั้งเดียว)
+  - กดจากเครื่องไหนก็ได้ (คอม, Android): ปุ่ม "ให้คอมที่บ้านรีเฟรช" ฝากคำขอไว้ใน `refresh_runs` (`via = 'pc'`) คอมที่บ้านเช็กทุก 5 นาทีด้วย `scripts/refresh-watch.mjs` แล้วรัน `daily-refresh.ps1` ให้ ตั้งด้วย `npm run task:watch` (ใช้ `.env.local` ตัวเดียวกับบอท) คอมต้องเปิดอยู่ หน้าแอดมินบอกว่าคอมเช็กล่าสุดเมื่อไร (`refresh_watcher`)
 - `.github/workflows/ci.yml` ทำหน้าที่แทน: ทุกครั้งที่ push/PR เข้า `master` จะรัน `npm ci` → `tsc --noEmit` → `eslint` → `npm run build` กันโค้ดที่ build ไม่ผ่านหลุดขึ้นเว็บ
 - บอทดิสคอร์ดตั้ง `REFRESH_HOURS=0` ใน `.env.local` ไม่ดึง CAMPHUB ซ้ำเอง ใช้ `data/camps.json` ที่ task รีเฟรชให้ (ลดการยิงเว็บซ้ำ) ก่อนเปิดบอทให้ `git pull` เอาข้อมูลล่าสุดก่อน
 - เว็บโชว์วันที่ดึงล่าสุด + จำนวนลิงก์ที่พบ เพื่อให้รู้ว่าข้อมูลสดแค่ไหน

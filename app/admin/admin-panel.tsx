@@ -98,7 +98,8 @@ function EmailSignIn() {
 const SHORTCUT_NAME = "CampAlert Refresh";
 
 type Run = {
-  phase: "list" | "camps" | "done" | "failed";
+  phase: "queued" | "running" | "list" | "camps" | "done" | "failed";
+  via: "shortcut" | "pc";
   message: string | null;
   pr_url: string | null;
   created_at: string;
@@ -111,6 +112,20 @@ function shortcutLink(runUrl: string) {
 }
 
 function RunStatus({ run, counts }: { run: Run; counts: Counts | null }) {
+  if (run.phase === "queued") {
+    return (
+      <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+        ส่งคำขอแล้ว รอคอมที่บ้านรับงาน (คอมเช็กทุก 5 นาที ถ้าปิดอยู่จะเริ่มเมื่อเปิดเครื่อง)
+      </p>
+    );
+  }
+  if (run.phase === "running") {
+    return (
+      <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+        คอมที่บ้านกำลังดึงข้อมูล ใช้เวลาราว 5–10 นาที
+      </p>
+    );
+  }
   const running = run.phase === "list" || run.phase === "camps";
   if (running) {
     return (
@@ -137,49 +152,105 @@ function RunStatus({ run, counts }: { run: Run; counts: Counts | null }) {
   );
 }
 
-function RefreshCard({ fetchedAt, campCount }: { fetchedAt: string; campCount: number }) {
-  const [busy, setBusy] = useState(false);
+/** iPad รุ่นใหม่บอกตัวเองว่าเป็น Mac จึงดูจอสัมผัสร่วมด้วย */
+function isAppleMobile() {
+  const ua = navigator.userAgent;
+  return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+function minutesAgo(iso: string) {
+  return Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+}
+
+function PcStatus({ seenAt }: { seenAt: string | null }) {
+  if (!seenAt) {
+    return (
+      <p className="text-xs leading-5 text-amber-700 dark:text-amber-300">
+        ยังไม่ได้ตั้งคอมที่บ้านให้รับคำขอ ดูวิธีตั้งด้านล่าง
+      </p>
+    );
+  }
+  const minutes = minutesAgo(seenAt);
+  return minutes <= 15 ? (
+    <p className="text-xs leading-5 text-emerald-700 dark:text-emerald-300">
+      คอมที่บ้านเปิดอยู่ (เช็กล่าสุด {minutes} นาทีที่แล้ว)
+    </p>
+  ) : (
+    <p className="text-xs leading-5 text-amber-700 dark:text-amber-300">
+      คอมที่บ้านน่าจะปิดหรือหลับอยู่ (เช็กล่าสุด {formatThai(seenAt)}) กดได้ แต่จะเริ่มเมื่อเปิดเครื่อง
+    </p>
+  );
+}
+
+function RefreshCard({
+  fetchedAt,
+  campCount,
+  apple,
+}: {
+  fetchedAt: string;
+  campCount: number;
+  apple: boolean;
+}) {
+  const [busy, setBusy] = useState<"pc" | "shortcut" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [runUrl, setRunUrl] = useState<string | null>(null);
   const [run, setRun] = useState<Run | null>(null);
   const [counts, setCounts] = useState<Counts | null>(null);
+  const [pcSeenAt, setPcSeenAt] = useState<string | null>(null);
 
-  // ดูสถานะรอบล่าสุดเป็นระยะ ระหว่างที่คำสั่งลัดใน iPad ทำงานอยู่
+  async function load() {
+    const headers = await authHeader();
+    if (!headers) return;
+    const res = await fetch("/api/admin/refresh", { headers, cache: "no-store" });
+    if (!res.ok) return;
+    const body = (await res.json()) as { run: Run | null; counts: Counts | null; pcSeenAt: string | null };
+    setRun(body.run);
+    setCounts(body.counts);
+    setPcSeenAt(body.pcSeenAt);
+  }
+
+  // ดูสถานะรอบล่าสุดเป็นระยะ ระหว่างที่คอมที่บ้านหรือคำสั่งลัดทำงานอยู่
   useEffect(() => {
     let active = true;
-    async function load() {
-      const headers = await authHeader();
-      if (!headers) return;
-      const res = await fetch("/api/admin/refresh", { headers, cache: "no-store" });
-      if (!res.ok || !active) return;
-      const body = (await res.json()) as { run: Run | null; counts: Counts | null };
-      setRun(body.run);
-      setCounts(body.counts);
-    }
-    void load();
-    const timer = window.setInterval(() => void load(), 5000);
+    const tick = () => {
+      if (active) void load();
+    };
+    tick();
+    const timer = window.setInterval(tick, 5000);
     return () => {
       active = false;
       window.clearInterval(timer);
     };
   }, []);
 
-  async function start() {
-    setBusy(true);
+  async function start(via: "pc" | "shortcut") {
+    setBusy(via);
     setError(null);
     const headers = await authHeader();
-    const res = headers ? await fetch("/api/admin/refresh", { method: "POST", headers }) : null;
-    const body = res ? ((await res.json().catch(() => ({}))) as { runUrl?: string; error?: string }) : {};
-    setBusy(false);
-    if (!res?.ok || !body.runUrl) {
+    const res = headers
+      ? await fetch("/api/admin/refresh", {
+          method: "POST",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify({ via }),
+        })
+      : null;
+    const body = res
+      ? ((await res.json().catch(() => ({}))) as { runUrl?: string; queued?: boolean; error?: string })
+      : {};
+    setBusy(null);
+    if (!res?.ok || (via === "shortcut" && !body.runUrl)) {
       setError(body.error ?? "เริ่มรีเฟรชไม่สำเร็จ ลองใหม่อีกครั้ง");
       return;
     }
-    setRunUrl(body.runUrl);
-    window.location.href = shortcutLink(body.runUrl);
+    if (via === "pc") {
+      void load();
+      return;
+    }
+    setRunUrl(body.runUrl as string);
+    window.location.href = shortcutLink(body.runUrl as string);
   }
 
-  const running = run?.phase === "list" || run?.phase === "camps";
+  const pcPending = run?.via === "pc" && (run.phase === "queued" || run.phase === "running");
 
   return (
     <div className={card}>
@@ -187,26 +258,73 @@ function RefreshCard({ fetchedAt, campCount }: { fetchedAt: string; campCount: n
       <p className="mt-1 font-semibold">
         {campCount} ค่าย · อัปเดต {formatThai(fetchedAt)}
       </p>
-      <button type="button" disabled={busy} onClick={() => void start()} className={`${primaryButton} mt-5`}>
-        {busy ? "กำลังเตรียม…" : running ? "เริ่มรีเฟรชใหม่" : "รีเฟรชข้อมูลตอนนี้"}
+
+      <button
+        type="button"
+        disabled={busy !== null || pcPending}
+        onClick={() => void start("pc")}
+        className={`${primaryButton} mt-5`}
+      >
+        {busy === "pc" ? "กำลังส่งคำขอ…" : pcPending ? "ส่งคำขอแล้ว รอคอมที่บ้าน" : "ให้คอมที่บ้านรีเฟรช"}
       </button>
-      <p className="mt-2 text-xs leading-5 text-zinc-500 dark:text-zinc-400">
-        กดแล้ว iPad จะเปิดคำสั่งลัด “{SHORTCUT_NAME}” ให้ดึงหน้า CAMPHUB ใช้เวลาราว 5–10 นาที
-        เปิดจอค้างไว้จนขึ้นข้อความว่าเสร็จ
-      </p>
-      {runUrl ? (
-        <a href={shortcutLink(runUrl)} className="mt-3 inline-block text-sm font-semibold text-emerald-700 underline dark:text-emerald-300">
-          ถ้าคำสั่งลัดไม่เปิดเอง แตะที่นี่
-        </a>
+      <div className="mt-2">
+        <PcStatus seenAt={pcSeenAt} />
+      </div>
+
+      {apple ? (
+        <>
+          <button
+            type="button"
+            disabled={busy !== null}
+            onClick={() => void start("shortcut")}
+            className="mt-4 w-full rounded-full border border-emerald-700 px-5 py-3 text-base font-semibold text-emerald-800 transition hover:bg-emerald-50 disabled:opacity-50 dark:border-emerald-500 dark:text-emerald-300 dark:hover:bg-emerald-950"
+          >
+            {busy === "shortcut" ? "กำลังเตรียม…" : "ดึงด้วยเครื่องนี้ (ไม่ต้องเปิดคอม)"}
+          </button>
+          <p className="mt-2 text-xs leading-5 text-zinc-500 dark:text-zinc-400">
+            เปิดคำสั่งลัด “{SHORTCUT_NAME}” ให้ดึงหน้า CAMPHUB ใช้เวลาราว 5–10 นาที เปิดจอค้างไว้จนขึ้นข้อความว่าเสร็จ
+          </p>
+          {runUrl ? (
+            <a
+              href={shortcutLink(runUrl)}
+              className="mt-2 inline-block text-sm font-semibold text-emerald-700 underline dark:text-emerald-300"
+            >
+              ถ้าคำสั่งลัดไม่เปิดเอง แตะที่นี่
+            </a>
+          ) : null}
+        </>
       ) : null}
+
       {error ? <p className="mt-3 text-sm text-red-700 dark:text-red-300">{error}</p> : null}
       {run ? (
         <div className="mt-4 border-t border-line pt-3 dark:border-night-line">
-          <p className="mb-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400">รอบล่าสุด</p>
+          <p className="mb-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+            รอบล่าสุด · {run.via === "pc" ? "คอมที่บ้าน" : "คำสั่งลัด"}
+          </p>
           <RunStatus run={run} counts={counts} />
         </div>
       ) : null}
     </div>
+  );
+}
+
+function PcSetup() {
+  return (
+    <details className={card}>
+      <summary className="cursor-pointer font-semibold">ตั้งคอมที่บ้านให้รับคำขอ (ทำครั้งเดียว)</summary>
+      <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6">
+        <li>
+          เปิด PowerShell ในโฟลเดอร์โปรเจกต์ แล้วพิมพ์ <code>git pull</code>
+        </li>
+        <li>
+          พิมพ์ <code>npm run task:watch</code> คอมจะเช็กทุก 5 นาทีว่ามีคนกดรีเฟรชจากเว็บไหม
+        </li>
+        <li>รีโหลดหน้านี้ ภายใน 5 นาทีจะขึ้นว่า “คอมที่บ้านเปิดอยู่”</li>
+      </ol>
+      <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+        ใช้ไฟล์ .env.local ตัวเดียวกับบอท (ต้องมี SUPABASE_SERVICE_ROLE_KEY) คอมต้องเปิดอยู่และไม่หลับถึงจะรับคำขอได้
+      </p>
+    </details>
   );
 }
 
@@ -253,6 +371,11 @@ function ShortcutSetup() {
 
 export default function AdminPanel({ fetchedAt, campCount }: { fetchedAt: string; campCount: number }) {
   const [status, setStatus] = useState<Status>("loading");
+  // ปุ่มคำสั่งลัดโชว์เฉพาะ iPad/iPhone (รู้ได้หลังโหลดในเบราว์เซอร์เท่านั้น)
+  const [apple, setApple] = useState(false);
+  useEffect(() => {
+    queueMicrotask(() => setApple(isAppleMobile()));
+  }, []);
 
   useEffect(() => {
     const supabase = getSupabase();
@@ -302,8 +425,9 @@ export default function AdminPanel({ fetchedAt, campCount }: { fetchedAt: string
   }
   return (
     <div className="space-y-4">
-      <RefreshCard fetchedAt={fetchedAt} campCount={campCount} />
-      <ShortcutSetup />
+      <RefreshCard fetchedAt={fetchedAt} campCount={campCount} apple={apple} />
+      <PcSetup />
+      {apple ? <ShortcutSetup /> : null}
       <button type="button" onClick={() => void signOut()} className="text-sm text-zinc-500 underline dark:text-zinc-400">
         ออกจากระบบแอดมิน
       </button>

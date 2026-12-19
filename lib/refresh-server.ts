@@ -27,7 +27,9 @@ const RUN_TTL_MS = 2 * 60 * 60 * 1000;
 
 export type RefreshRun = {
   id: string;
-  phase: "list" | "camps" | "done" | "failed";
+  phase: "queued" | "running" | "list" | "camps" | "done" | "failed";
+  /** shortcut = iPad ดึงเอง, pc = รอคอมที่บ้านดึง (scripts/refresh-watch.mjs) */
+  via: "shortcut" | "pc";
   message: string | null;
   pr_url: string | null;
   camp_count: number | null;
@@ -53,14 +55,40 @@ export async function createRun(db: Db, userId: string) {
   const token = randomBytes(24).toString("base64url");
   const { data, error } = await db
     .from("refresh_runs")
-    .insert({ token_hash: hashToken(token), created_by: userId })
+    .insert({ token_hash: hashToken(token), created_by: userId, via: "shortcut" })
     .select("id")
     .single();
   if (error) throw new Error(error.message);
   return { id: data.id as string, token };
 }
 
-const RUN_COLUMNS = "id, phase, message, pr_url, camp_count, gets, urls, cursor, created_at, finished_at";
+/** ขอให้คอมที่บ้านรีเฟรช ถ้ามีคำขอค้างอยู่แล้วใช้อันเดิม (กดหลายครั้งก็รันรอบเดียว) */
+export async function queuePcRun(db: Db, userId: string) {
+  const { data: existing } = await db
+    .from("refresh_runs")
+    .select("id")
+    .eq("via", "pc")
+    .in("phase", ["queued", "running"])
+    .limit(1);
+  if (existing?.length) return;
+  const { error } = await db.from("refresh_runs").insert({
+    // ไม่มีใครใช้รหัสนี้ แต่คอลัมน์บังคับให้มี
+    token_hash: hashToken(randomBytes(24).toString("base64url")),
+    created_by: userId,
+    via: "pc",
+    phase: "queued",
+  });
+  if (error) throw new Error(error.message);
+}
+
+/** คอมที่บ้านเช็กคำขอล่าสุดเมื่อไร (null = ยังไม่เคยตั้ง) */
+export async function watcherSeenAt(db: Db) {
+  const { data } = await db.from("refresh_watcher").select("seen_at").eq("id", 1).maybeSingle();
+  return (data?.seen_at as string | undefined) ?? null;
+}
+
+const RUN_COLUMNS =
+  "id, phase, via, message, pr_url, camp_count, gets, urls, cursor, created_at, finished_at";
 
 export async function runByToken(db: Db, token: string) {
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(token)) return null;
