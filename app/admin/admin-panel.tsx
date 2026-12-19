@@ -210,21 +210,21 @@ function RefreshCard({ fetchedAt, campCount }: { fetchedAt: string; campCount: n
   );
 }
 
-// ทุกช่อง URL ใช้ตัวแปร Shortcut Input ตัวเดียว ไม่ต้องพิมพ์หรือต่อข้อความ
-// วิธีเลือก: แตะคำว่า URL สีฟ้าในแอ็คชัน แล้วเลือก Shortcut Input (อินพุตคำสั่งลัด) จากเมนูที่เด้งขึ้นมา
 const SETUP_STEPS: { action: string; detail: string }[] = [
-  { action: "Repeat (ทำซ้ำ)", detail: "ตั้งเป็น 2 ครั้ง แล้วลากขั้น 2–6 ไปไว้ข้างใน" },
-  { action: "Get Contents of URL (รับเนื้อหาของ URL)", detail: "แตะ URL แล้วเลือก Shortcut Input" },
-  { action: "Split Text (แยกข้อความ)", detail: "แยกด้วย New Lines (บรรทัดใหม่)" },
-  { action: "Repeat with Each (ทำซ้ำกับแต่ละรายการ)", detail: "ลากขั้น 5–6 ไปไว้ข้างใน" },
-  { action: "Get Contents of URL", detail: "แตะ URL แล้วเลือก Repeat Item (รายการที่ทำซ้ำ)" },
+  { action: "Repeat (ทำซ้ำ)", detail: "ตั้งเป็น 2 ครั้ง ขั้น 2–8 อยู่ข้างใน" },
+  { action: "Text (ข้อความ)", detail: "ใส่ตัวแปร Shortcut Input (อินพุตคำสั่งลัด) แล้วพิมพ์ต่อท้ายว่า /urls" },
+  { action: "Get Contents of URL (รับเนื้อหาของ URL)", detail: "URL = ข้อความจากขั้น 2" },
+  { action: "Split Text (แยกข้อความ)", detail: "แยกเนื้อหาจากขั้น 3 ด้วย New Lines (บรรทัดใหม่)" },
+  { action: "Repeat with Each (ทำซ้ำกับแต่ละรายการ)", detail: "วนรายการจากขั้น 4 ขั้น 6–8 อยู่ข้างใน" },
+  { action: "Get Contents of URL", detail: "URL = Repeat Item (รายการที่ทำซ้ำ)" },
+  { action: "Text", detail: "Shortcut Input ต่อด้วย /page?url= ต่อด้วย Repeat Item" },
   {
     action: "Get Contents of URL",
-    detail:
-      "แตะ URL แล้วเลือก Shortcut Input · แตะลูกศร > เพื่อเปิดตัวเลือก: Method = POST · Request Body = File · แตะ File แล้วเลือก Contents of URL (ผลของขั้น 5)",
+    detail: "URL = ข้อความจากขั้น 7 · Method = POST · Request Body = File · File = เนื้อหาจากขั้น 6",
   },
-  { action: "Get Contents of URL", detail: "(ไว้ใต้ลูปทั้งสอง) แตะ URL แล้วเลือก Shortcut Input" },
-  { action: "Show Result (แสดงผลลัพธ์)", detail: "จะขึ้นข้อความว่าอัปเดตสำเร็จหรือติดอะไร" },
+  { action: "Text", detail: "(นอกลูปทั้งสองแล้ว) Shortcut Input ต่อด้วย /finish" },
+  { action: "Get Contents of URL", detail: "URL = ข้อความจากขั้น 9 · Method = POST" },
+  { action: "Show Result (แสดงผลลัพธ์)", detail: "แสดงเนื้อหาจากขั้น 10" },
 ];
 
 function ShortcutSetup() {
@@ -233,8 +233,7 @@ function ShortcutSetup() {
       <summary className="cursor-pointer font-semibold">ตั้งคำสั่งลัดใน iPad (ทำครั้งเดียว)</summary>
       <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
         เปิดแอป Shortcuts (คำสั่งลัด) → กด + → ตั้งชื่อว่า <b>{SHORTCUT_NAME}</b> ให้ตรงทุกตัวอักษร
-        แล้วแตะ ⓘ เปิด Show in Share Sheet (ให้มีตัวแปร Shortcut Input) และตั้ง “If there’s no input” เป็น Continue
-        จากนั้นเพิ่มแอ็คชันตามลำดับนี้ ทุกช่อง URL ไม่ต้องพิมพ์อะไร ให้แตะคำว่า URL สีฟ้า แล้วเลือกจากเมนู
+        แล้วเพิ่มแอ็คชันตามลำดับนี้
       </p>
       <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6">
         {SETUP_STEPS.map((step) => (
